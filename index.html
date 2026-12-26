@@ -549,6 +549,39 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .snip-ov{position:absolute;inset:0;z-index:50;cursor:crosshair;background:rgba(0,0,0,.28)}
 .snip-hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(10,14,30,.85);color:#fff;border-radius:99px;padding:7px 16px;font-size:13px;pointer-events:none}
 .snip-box{position:absolute;border:2px solid #4f8cff;background:rgba(79,140,255,.18);pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
+/* ---- Chirp + crop dialog ---- */
+.ct-crop2{position:relative;overflow:hidden;margin:0 auto;box-shadow:0 0 0 3px var(--accent);touch-action:none;cursor:grab;background:#000;flex:none}.ct-crop2 canvas{display:block;width:100%;height:100%}
+.cdlg{align-items:center;gap:12px}.cdlg input[type=range]{width:240px}.cdlg .row{margin-top:auto}
+.soc{background:var(--panel);color:var(--text)}.soc-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.soc-top{display:flex;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.soc-logo{font:700 18px var(--font-display);color:var(--accent)}
+.soc .seg{background:rgba(127,127,127,.2)}.soc .seg button{color:var(--text)}.soc .seg button.on{background:var(--accent);color:#fff}
+.soc-body{flex:1;min-height:0;overflow:auto}.soc-grow{flex:1}
+.soc-comp{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.soc-row{display:flex;gap:10px;align-items:flex-start}
+.soc-row textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:9px 12px;font:14px var(--font-ui);outline:0}.soc-row textarea:focus{border-color:var(--accent)}
+.soc-row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.soc-prev{display:flex;gap:10px;align-items:center}.soc-prev img{width:96px;height:96px;border-radius:8px;background:#000}
+.soc-ctl{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.soc-post{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+.soc-pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.soc-ph{display:flex;gap:8px;align-items:baseline}.soc-ph small{color:var(--muted);font-size:11px}
+.soc-pt{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.soc-pi img{width:192px;height:192px;max-width:100%;border-radius:10px;background:#000;display:block;image-rendering:auto}
+.soc-pi.loading{width:192px;height:192px;max-width:100%;border-radius:10px;background:rgba(127,127,127,.2)}
+.soc-act{display:flex;gap:6px}
+.soc-act button{display:flex;gap:5px;align-items:center;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:99px;font:12px var(--font-ui)}
+.soc-act button:hover{background:rgba(127,127,127,.18)}.soc-act button.on{color:#ef4444}
+.soc-cm{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.soc-c{display:flex;gap:8px;align-items:flex-start;font-size:13px}.soc-c small{color:var(--muted);font-size:10.5px}
+.soc-cf{display:flex;gap:6px}.soc-cf input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;background:var(--panel2);color:var(--text);padding:7px 12px;font:13px var(--font-ui);outline:0}
+.soc-prof{border-bottom:1px solid var(--line)}
+.soc-ban{height:110px;background:linear-gradient(135deg,var(--accent),#7dd3fc) center/cover no-repeat}
+.soc-pr{display:flex;gap:12px;align-items:flex-end;padding:0 14px 12px;margin-top:-36px;flex-wrap:wrap}
+.soc-pr #pav .av{box-shadow:0 0 0 4px var(--panel)}
+.soc-pn{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}.soc-pn b{font-size:18px}.soc-pn small{color:var(--muted)}
+.soc-pbtn{display:flex;gap:6px;flex-wrap:wrap}
+.vd-hint{font-size:11.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
 <div id="os">
 <section id="power" class="stage on"><a class="backbtn" href="https://sites.google.com/view/sloppitygamesio/gameselection" target="_blank" rel="noopener noreferrer">&larr; Back</a><div class="deluxebox" id="deluxebox" hidden><a class="btn" id="deluxe" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Play Winux 10 Deluxe</a><small>More features: fullscreen mode and real web pages inside the Real Browser. This version still works, but Google Sites limits it.</small></div><div><button class="pbtn" id="pbtn" aria-label="Power on"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><p>Press to power on <b>Winux 10</b></p><small>Sound on for the full experience. Everything here is pretend.</small></div></section>
@@ -570,7 +603,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 (function(){
 /* ===== EDITION SETTINGS =====
    DELUXE_URL: where the "Winux 10 Deluxe" button on the Google Sites version sends people.
-   Change it to your own page (for example your GitHub Pages address). No shit~~ And i also want to suck dick~ UwU */
+   Change it to your own page (for example your GitHub Pages address). I want to suck dick~ UwU */
 const DELUXE_URL='https://sloppitygamesio.github.io/Winux10Deluxe/';
 const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
 const onGoogle=/(^|\.)(google|googleusercontent|googleapis|gstatic)\.com$/i.test(location.hostname)||(()=>{try{return [...(location.ancestorOrigins||[])].some(o=>/(^|[/.])google(usercontent)?\.com/i.test(o))}catch(e){return false}})();
@@ -630,6 +663,7 @@ sound:'<rect x="3" y="3" width="26" height="26" rx="8" fill="#7c5cff"/><path d="
 skull:'<circle cx="16" cy="14" r="10" fill="#f1f5f9"/><rect x="10" y="20" width="12" height="8" rx="2" fill="#f1f5f9"/><circle cx="12" cy="14" r="3" fill="#111"/><circle cx="20" cy="14" r="3" fill="#111"/><path d="M14.5 21v6M17.5 21v6" stroke="#111" stroke-width="1.4"/>'
 });
 Object.assign(IC,{
+social:'<rect x="3" y="3" width="26" height="26" rx="7" fill="#1d9bf0"/><path d="M8 10a2 2 0 012-2h12a2 2 0 012 2v7a2 2 0 01-2 2h-6l-4 3.5V19h-2a2 2 0 01-2-2z" fill="#fff"/><path d="M16 16.6s-3.4-2-3.4-4.1c0-1 .8-1.7 1.7-1.7.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.7 1.7 1.7 0 2.1-3.4 4.1-3.4 4.1z" fill="#ef4444"/>',
 snip:'<rect x="3" y="5" width="26" height="20" rx="4" fill="#e8eefc"/><path d="M7 9h6M7 9v6M25 21h-6M25 21v-6" stroke="#4f8cff" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="11" cy="24" r="3.4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="21" cy="24" r="3.4" fill="none" stroke="#ef4444" stroke-width="2"/><path d="M13 21.5L22 11M19 21.5L10 11" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>',
 file:'<path d="M8 3h11l6 6v20H8z" fill="#eef2fa" stroke="#b8c2d6"/><path d="M19 3v6h6" fill="#d5dcec"/><rect x="11" y="15" width="11" height="2" rx="1" fill="#9aa8c2"/><rect x="11" y="20" width="8" height="2" rx="1" fill="#9aa8c2"/>',
 chat:'<path d="M4 7a4 4 0 014-4h12a4 4 0 014 4v8a4 4 0 01-4 4h-6l-5 4v-4H8a4 4 0 01-4-4z" fill="#4f8cff"/><path d="M13 15a4 4 0 014-4h7a4 4 0 014 4v6a4 4 0 01-4 4h-1v3.5l-4.5-3.5H17a4 4 0 01-4-4z" fill="#34d399"/><circle cx="10" cy="11" r="1.3" fill="#fff"/><circle cx="14" cy="11" r="1.3" fill="#fff"/><circle cx="18" cy="11" r="1.3" fill="#fff"/>',
@@ -718,8 +752,8 @@ $('#lform').addEventListener('submit',e=>{e.preventDefault();const pw=$('#pw');i
 $('#lrestart').onclick=restart;$('#loff').onclick=async()=>{await powerDownSeq('Shutting down...');await blackSleep();show('power')};
 $('#srestart').onclick=restart;$('#soff').onclick=shutdown;$('#ssleep').onclick=goSleep;$('#lsleep').onclick=goSleep;
 /* start menu, icons, context menu */
-const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['shield','Winux Shield'],['welcome','Welcome']];
-const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['bin','Recycle Bin']];
+const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['shield','Winux Shield'],['welcome','Welcome']];
+const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['bin','Recycle Bin']];
 $('#smgrid').innerHTML=APPLIST.map(([id,l])=>`<button class="sm-item" data-app="${id}">${svg(id==='welcome'?'welcome':id,30)}<span>${l}</span></button>`).join('');
 function closeStart(q){const was=$('#start').classList.contains('on');$('#start').classList.remove('on');$('#startbtn').classList.remove('on');if(was&&!q)play('start_menu_close')}
 $('#startbtn').onclick=()=>{if($('#start').classList.contains('on')){closeStart();return}$('#start').classList.add('on');$('#startbtn').classList.add('on');play('start_menu_open')};
@@ -773,11 +807,11 @@ el.addEventListener('click',()=>{if(!getSelection().toString())inp.focus()});
 pr('Winux 10 Terminal 0.1. Type "help".');
 const w=createWindow({title:'Terminal',icon:'terminal',w:560,h:360,node:el});setTimeout(()=>inp.focus(),50);return w}
 function appSettings(){
-const el=mk(`<div class="app pane"><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Wallpapers you upload stay in this browser. They are never uploaded anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
+const el=mk(`<div class="app pane"><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Pick any picture from your Winux files. To bring one from your PC, upload it in Files first. Nothing is sent anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
 const p1=$('#sw1',el),p2=$('#sw2',el);
 function paint(){p1.innerHTML=WALLS.map((w,i)=>`<button class="${i===state.wall?'on':''}${w.custom?' cw':''}" data-w="${i}" style="background:${w.css}">${w.n}${w.custom?'<i data-rm="'+i+'" title="Remove" aria-label="Remove wallpaper">\u00d7</i>':''}</button>`).join('')+'<button class="up" data-up="1">Upload your own</button>';
 p2.innerHTML=ACCENTS.map((a,i)=>`<button data-a="${i}" aria-label="${a[0]}" style="background:linear-gradient(135deg,${a[1]},${a[2]})"></button>`).join('')}
-el.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){removeWall(+rm.dataset.rm).then(paint);return}if(e.target.closest('[data-up]')){$('#wup',el).click();return}const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]');if(w){setWall(+w.dataset.w);paint()}if(a)setAccent(+a.dataset.a);if(e.target.id==='pl')chime();const sb=e.target.closest('[data-s]');if(sb)({usbc:()=>{play('USBConnect');toast('USB drive','Connected: PRETEND_DRIVE (E:)')},usbd:()=>{play('USBDisconnect');toast('USB drive','Safely removed.')},usbe:()=>{play('USBError');toast('USB drive','The device malfunctioned. Try turning it around. Then around again.')},bl:()=>{play('battery_low');toast('Battery','20% remaining. Plug in your imagination.')},bvl:()=>{play('battery_very_low');toast('Battery','5% remaining. Save your pretend work.')}})[sb.dataset.s]()});
+el.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){removeWall(+rm.dataset.rm).then(paint);return}if(e.target.closest('[data-up]')){pickImg().then(async n=>{if(!n)return;const i=await addWallFromBlob(n.b);if(i>=0){paint();toast('Wallpaper set','Saved in this browser only.',3200,'Notification')}});return}const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]');if(w){setWall(+w.dataset.w);paint()}if(a)setAccent(+a.dataset.a);if(e.target.id==='pl')chime();const sb=e.target.closest('[data-s]');if(sb)({usbc:()=>{play('USBConnect');toast('USB drive','Connected: PRETEND_DRIVE (E:)')},usbd:()=>{play('USBDisconnect');toast('USB drive','Safely removed.')},usbe:()=>{play('USBError');toast('USB drive','The device malfunctioned. Try turning it around. Then around again.')},bl:()=>{play('battery_low');toast('Battery','20% remaining. Plug in your imagination.')},bvl:()=>{play('battery_very_low');toast('Battery','5% remaining. Save your pretend work.')}})[sb.dataset.s]()});
 $('#mut',el).checked=state.muted;$('#mut',el).onchange=e=>{state.muted=e.target.checked;updateTray()};
 paint();
 const dk=$('#dk',el),sec=$('#sec',el),bs=$('#batst',el),wup=$('#wup',el);dk.checked=!!prefs.dark;sec.checked=!!prefs.secret;
@@ -786,7 +820,7 @@ wup.onchange=async()=>{const f=wup.files[0];wup.value='';if(!f)return;const i=aw
 const sd=()=>{dk.checked=!!prefs.dark},sb2=()=>{bs.textContent='Battery: '+batText()};darkSubs.add(sd);batSubs.add(sb2);sb2();
 return createWindow({title:'Settings',icon:'settings',w:540,h:520,node:el,onclose:()=>{darkSubs.delete(sd);batSubs.delete(sb2)}})}
 function appWelcome(){
-const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Your files are real: make, edit and delete them in <b>Files</b> and <b>Notepad</b>, and drag icons around the desktop. Snip your screen with <b>Snipping Tool</b>.</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
+const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Your files are real: make, edit and delete them in <b>Files</b> and <b>Notepad</b>, and drag icons around the desktop. Snip your screen with <b>Snipping Tool</b>.</li><li>Post, like, comment and follow people on <b>Chirp</b> (needs internet).</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
 el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openApp(b.dataset.o)});
 return createWindow({title:'Welcome',icon:'welcome',w:460,h:380,node:el})}
 function appShield(){
@@ -1123,7 +1157,7 @@ async function photoAdd(blob){const rec={id:newId(),t:Date.now(),blob};await DB.
 async function photoDel(id){await DB.del('photos',id);photos=photos.filter(p=>p.id!==id);photoNotify()}
 /* ---------- Photos app ---------- */
 function appPhotos(){
-const el=mk(`<div class="app ph"><div class="ph-top"><button class="sbtn" data-a="imp">Import pictures</button><button class="sbtn" data-a="cam">Open Camera</button><span id="pc"></span></div><div class="ph-grid" id="pg"></div><input type="file" accept="image/*" multiple hidden></div>`);
+const el=mk(`<div class="app ph"><div class="ph-top"><button class="sbtn" data-a="imp">Import from Winux files</button><button class="sbtn" data-a="cam">Open Camera</button><span id="pc"></span></div><div class="ph-grid" id="pg"></div><input type="file" accept="image/*" multiple hidden></div>`);
 const grid=$('#pg',el),file=$('input',el);let urls=[],view=null;
 function paint(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('#pc',el).textContent=photos.length?photos.length+(photos.length===1?' picture':' pictures')+'. Stored only in this browser, never uploaded.':'Stored only in this browser, never uploaded.';
 grid.innerHTML='';if(!photos.length){grid.append(mk(`<div class="ph-empty">No pictures yet.<br>Take one with the Camera app, or import some from your device.</div>`));return}
@@ -1136,7 +1170,7 @@ else if(a==='wall'){const i=await addWallFromBlob(p.blob);if(i>=0)toast('Wallpap
 else if(a==='del'){await photoDel(p.id);toast('Deleted','Removed from Photos.',2600)}});el.append(v)}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 file.onchange=async()=>{let n=0;for(const f of file.files){if(!/^image\//.test(f.type))continue;try{let b=f;if(f.size>6e6)b=await fitImage(f,2400,2400,.88);await photoAdd(b);n++}catch(e){}}file.value='';if(n)toast('Photos','Imported '+n+(n===1?' picture':' pictures')+'. They stay in this browser.',3800,'Notification')};
-el.addEventListener('click',e=>{const b=e.target.closest('.ph-top [data-a]');if(!b)return;if(b.dataset.a==='imp')file.click();else openApp('camera')});
+el.addEventListener('click',e=>{const b=e.target.closest('.ph-top [data-a]');if(!b)return;if(b.dataset.a==='imp'){pickImg().then(async n=>{if(n){await photoAdd(n.b);toast('Photos','Imported "'+n.n+'". It stays in this browser.',3200,'Notification')}})}else openApp('camera')});
 photoSubs.add(paint);paint();
 return createWindow({title:'Photos',icon:'photos',w:600,h:460,node:el,onclose:()=>{photoSubs.delete(paint);urls.forEach(u=>URL.revokeObjectURL(u))}})}
 /* ---------- Camera / Photo Booth ---------- */
@@ -1167,8 +1201,8 @@ $('#cfx',el).innerHTML=CAMFX.map(f=>`<button data-f="${f[0]}" class="${f[0]===fx
 function stop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null;live.hidden=true}
 function setMsg(h){msg.innerHTML=h;msg.hidden=!h}
 function useFallback(why){fallback=true;stop();vid.hidden=true;shut.className='shutter file';shut.textContent=mode>1?'Add pictures':'Take / choose picture';shut.disabled=false;
-setMsg(`<b>Live camera is not available here</b><span>${esc(why)}</span><span>You can still use your device's camera: ${mode>1?'add up to 4 pictures':'take or pick a picture'} and turn it into a photo booth ${mode>1?'strip':'shot'}.</span><div class="row"><button class="sbtn" id="mfc" style="background:#fff;color:#111">Use device camera</button><button class="sbtn" id="mfp" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">Choose from files</button></div><button class="sbtn" id="mretry" style="background:none;color:#9fb3d9;border:0;text-decoration:underline">Try the live camera again</button>`);
-$('#mfc',el).onclick=()=>fcam.click();$('#mfp',el).onclick=()=>fpick.click();$('#mretry',el).onclick=()=>startCam()}
+setMsg(`<b>Live camera is not available here</b><span>${esc(why)}</span><span>You can still use your device's camera: ${mode>1?'add up to 4 pictures':'take or pick a picture'} and turn it into a photo booth ${mode>1?'strip':'shot'}.</span><div class="row"><button class="sbtn" id="mfc" style="background:#fff;color:#111">Use device camera</button><button class="sbtn" id="mfp" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">Choose from Winux files</button></div><button class="sbtn" id="mretry" style="background:none;color:#9fb3d9;border:0;text-decoration:underline">Try the live camera again</button>`);
+$('#mfc',el).onclick=()=>fcam.click();$('#mfp',el).onclick=()=>pickImg().then(n=>{if(n)addFiles([n.b])});$('#mretry',el).onclick=()=>startCam()}
 async function startCam(){markDlg();fallback=false;vid.hidden=false;shut.className='shutter';shut.textContent='';setMsg('<b>Starting camera...</b><span>Your browser may ask for permission.</span>');
 try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser or view does not offer camera access.');
 const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -1263,13 +1297,14 @@ const chCreds=()=>{try{const c=JSON.parse(localStorage.getItem(CH_KEY)||'null');
 const chSaveCreds=c=>{try{c?localStorage.setItem(CH_KEY,JSON.stringify(c)):localStorage.removeItem(CH_KEY)}catch(e){}};
 const chTime=t=>{const d=new Date(+t||0);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
 /* profile pictures: fetched on demand and cached */
-const pfpCache=new Map(),pfpWait=new Map();let chCtx=null;
+const pfpCache=new Map(),pfpWait=new Map(),pfpAt=new Map();let chCtx=null;
+const pfpFresh=k=>pfpCache.has(k)&&Date.now()-(pfpAt.get(k)||0)<(pfpCache.get(k)?120000:20000);
 const pfpOk=v=>typeof v==='string'&&v.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v);
-function paintAv(k,u){$$('.av[data-k="'+k+'"]').forEach(s=>{if(u){s.style.backgroundImage='url("'+u+'")';s.textContent=''}})}
-function loadPfp(k){if(pfpCache.has(k))return Promise.resolve(pfpCache.get(k));if(pfpWait.has(k))return pfpWait.get(k);if(!chCtx)return Promise.resolve(null);
-const p=(async()=>{try{const{M,db}=chCtx;const s=await tmo(M.get(M.ref(db,CH_R+'/pfp/'+k)),10000);const v=s.exists()?s.val():null;const u=pfpOk(v)?v:null;pfpCache.set(k,u);paintAv(k,u);return u}catch(e){return null}finally{pfpWait.delete(k)}})();pfpWait.set(k,p);return p}
-function avEl(name,size){const n=chSafe(name),k=chKey(n);const s=document.createElement('span');s.className='av';s.dataset.k=k;if(size)s.style.setProperty('--s',size+'px');let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;s.style.background='hsl('+(h%360)+',55%,48%)';s.textContent=n[0].toUpperCase();
-if(pfpCache.has(k)){const u=pfpCache.get(k);if(u){s.style.backgroundImage='url("'+u+'")';s.textContent=''}}else loadPfp(k);return s}
+function paintAv(k,u){$$('.av[data-k="'+k+'"]').forEach(s=>{if(u){s.style.backgroundImage='url("'+u+'")';s.style.backgroundSize='cover';s.style.backgroundPosition='center';s.style.backgroundRepeat='no-repeat';s.textContent=''}})}
+function loadPfp(k){if(pfpFresh(k))return Promise.resolve(pfpCache.get(k));if(pfpWait.has(k))return pfpWait.get(k);if(!chCtx)return Promise.resolve(null);
+const p=(async()=>{try{const{M,db}=chCtx;const s=await tmo(M.get(M.ref(db,CH_R+'/pfp/'+k)),10000);const v=s.exists()?s.val():null;const u=pfpOk(v)?v:null;pfpCache.set(k,u);pfpAt.set(k,Date.now());paintAv(k,u);return u}catch(e){return null}finally{pfpWait.delete(k)}})();pfpWait.set(k,p);return p}
+function avEl(name,size){const n=chSafe(name),k=chKey(n);const s=document.createElement('span');s.className='av';s.dataset.k=k;if(size)s.style.setProperty('--s',size+'px');let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;s.style.backgroundColor='hsl('+(h%360)+',55%,48%)';s.textContent=n[0].toUpperCase();
+if(pfpCache.has(k)){const u=pfpCache.get(k);if(u){s.style.backgroundImage='url("'+u+'")';s.style.backgroundSize='cover';s.style.backgroundPosition='center';s.textContent=''}}if(!pfpFresh(k))loadPfp(k);return s}
 function appChat(){
 const el=mk(`<div class="app chat" data-v="list"><div class="ct-gate"></div><div class="ct-main" hidden><aside class="side"><div class="me"><div><b></b><small>You</small></div><button class="sbtn" data-a="me">Profile</button></div><div class="nav"><button class="crow on" data-room="public"><span class="nm"># Public room</span></button><h5>Friends</h5><div id="cf"></div><h5 id="crh">Requests</h5><div id="cr"></div></div><form class="addf"><input type="text" maxlength="16" placeholder="Add friend by username" aria-label="Add friend by username" autocomplete="off" spellcheck="false"><button class="sbtn">Add</button></form><p class="addmsg" id="cam"></p></aside><section class="pane"><div class="phead"><button class="sbtn back" data-a="back">Back</button><b id="cpt"></b><small id="cps"></small></div><div class="msgs" id="cms"></div><form class="send"><input type="text" maxlength="300" placeholder="Type a message" aria-label="Message" autocomplete="off"><button class="btn">Send</button></form></section></div><div class="ct-modal" hidden></div></div>`);
 const gate=$('.ct-gate',el),main=$('.ct-main',el),modal=$('.ct-modal',el),msgs=$('#cms',el);
@@ -1335,31 +1370,14 @@ const closeModal=()=>{modal.hidden=true;modal.innerHTML=''};
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 function profileCard(name){const n=chSafe(name),k=chKey(n),self=k===mk0,x=friends[k];const c=mk(`<div class="ct-card"><div id="pa"></div><h3></h3><p id="ps"></p><div class="ct-btns" id="pb"></div></div>`);$('#pa',c).append(avEl(n,96));$('h3',c).textContent=n;
 const b=$('#pb',c),add=(t,f,cls)=>{const q=document.createElement('button');q.className=cls||'sbtn';q.textContent=t;q.onclick=f;b.append(q)};
-if(self){$('#ps',c).textContent='This is you.';add('Change picture',()=>pick.click(),'btn');add('Release name and sign out',()=>releaseConfirm(c));}
+if(self){$('#ps',c).textContent='This is you.';add('Change picture',()=>{closeModal();changePfp(M,db,mk0)},'btn');add('Release name and sign out',()=>releaseConfirm(c));}
 else if(x&&x.s==='friend'){$('#ps',c).textContent='Friends';add('Message',()=>{closeModal();openRoom(k)},'btn');add('Remove friend',async()=>{await unfriend(k);closeModal();if(room===k)openRoom('public')})}
 else if(x&&x.s==='in'){$('#ps',c).textContent='Wants to be your friend';add('Accept',async()=>{await accept(k);closeModal()},'btn')}
 else if(x&&x.s==='out'){$('#ps',c).textContent='Friend request sent'}
 else add('Add friend',async()=>{closeModal();await addFriend(n)},'btn');
 add('Close',closeModal);return c}
 function releaseConfirm(c){const b=$('#pb',c);b.innerHTML='';$('#ps',c).textContent='This frees your username so anyone can claim it, and deletes your picture and friend links. Sure?';const y=document.createElement('button');y.className='btn';y.textContent='Yes, release it';y.onclick=release;const n=document.createElement('button');n.className='sbtn';n.textContent='Cancel';n.onclick=closeModal;b.append(y,n)}
-async function release(){try{const s=await M.get(P('users/'+mk0));if(!s.exists()||s.val().h!==await chSha(me.t))throw new Error('not yours');await Promise.all(Object.keys(friends).map(k=>M.remove(P('friends/'+k+'/'+mk0))));await M.remove(P('friends/'+mk0));await M.remove(P('lastmsg/'+mk0));await M.remove(P('pfp/'+mk0));await M.remove(P('users/'+mk0));chSaveCreds(null);pfpCache.delete(mk0);closeModal();teardown();me=null;friends={};lastmsg=null;$('.me .av',el)&&$('.me .av',el).remove();start()}catch(e){toast('Chat','Could not release the name right now.',4000,'USBError')}}
-/* picture: choose, crop to a square, shrink to 300x300 */
-const pick=document.createElement('input');pick.type='file';pick.accept='image/*';pick.hidden=true;el.append(pick);
-pick.onchange=async()=>{const f=pick.files[0];pick.value='';if(!f)return;try{const img=await loadImg(f);cropper(img)}catch(e){toast('Picture','That file could not be read as a picture.',4000,'USBError')}};
-function cropper(img){const V=260,iw=img.naturalWidth,ih=img.naturalHeight,base=Math.max(V/iw,V/ih);let z=1,cx=iw/2,cy=ih/2;
-const c=mk(`<div class="ct-card"><h3>Crop your picture</h3><p>Drag to move, use the slider to zoom. It will be saved as 300 x 300.</p><div class="ct-crop"><canvas width="${V}" height="${V}"></canvas></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="ct-btns"><button class="btn" id="cap">Apply</button><button class="sbtn" id="ccx">Cancel</button></div></div>`);
-const cv=$('canvas',c),g=cv.getContext('2d');
-const clamp=()=>{const s=base*z,h=V/s/2;cx=Math.max(h,Math.min(iw-h,cx));cy=Math.max(h,Math.min(ih-h,cy))};
-const draw=(ctx,size)=>{const s=base*z,w=V/s;ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.drawImage(img,cx-w/2,cy-w/2,w,w,0,0,size,size)};
-const paint=()=>{clamp();draw(g,V)};paint();
-let d=null;cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.parentNode.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{if(!d)return;const s=base*z;cx-=(e.clientX-d.x)/s;cy-=(e.clientY-d.y)/s;d={x:e.clientX,y:e.clientY};paint()});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{d=null;cv.parentNode.style.cursor=''}));
-cv.addEventListener('wheel',e=>{e.preventDefault();z=Math.max(1,Math.min(4,z*(e.deltaY<0?1.08:.93)));$('input',c).value=z;paint()},{passive:false});
-$('input',c).oninput=e=>{z=+e.target.value;paint()};
-$('#ccx',c).onclick=closeModal;
-$('#cap',c).onclick=async()=>{const b=$('#cap',c);b.disabled=true;b.textContent='Applying...';try{const o=document.createElement('canvas');o.width=o.height=300;draw(o.getContext('2d'),300);const url=o.toDataURL('image/jpeg',.82);if(!pfpOk(url))throw new Error('bad');await tmo(M.set(P('pfp/'+mk0),url),12000);pfpCache.set(mk0,url);paintAv(mk0,url);closeModal();toast('Profile picture','Updated. It is 300 x 300.',3600,'Notification')}catch(e){b.disabled=false;b.textContent='Apply';toast('Profile picture','Could not save it. Check your connection.',4200,'USBError')}};
-openModal(c)}
+async function release(){try{const s=await M.get(P('users/'+mk0));if(!s.exists()||s.val().h!==await chSha(me.t))throw new Error('not yours');await Promise.all(Object.keys(friends).map(k=>M.remove(P('friends/'+k+'/'+mk0))));await M.remove(P('friends/'+mk0));await M.remove(P('lastmsg/'+mk0));await M.remove(P('pfp/'+mk0));await M.remove(P('banner/'+mk0));await M.remove(P('users/'+mk0));chSaveCreds(null);pfpCache.delete(mk0);closeModal();teardown();me=null;friends={};lastmsg=null;$('.me .av',el)&&$('.me .av',el).remove();start()}catch(e){toast('Chat','Could not release the name right now.',4000,'USBError')}}
 /* ---- clicks ---- */
 el.addEventListener('click',e=>{const t=e.target;let b;
 if(b=t.closest('[data-acc]')){accept(b.dataset.acc);return}
@@ -1370,8 +1388,9 @@ if(b=t.closest('.me .av')){openModal(profileCard(me.n));return}
 if(b=t.closest('.crow .av')){const k=b.dataset.k;const f=friends[k];if(f){openModal(profileCard(f.n));return}}
 if(b=t.closest('[data-room]')){const r=b.dataset.room;if(r!==room||el.dataset.v==='list')openRoom(r)}});
 function teardown(){roomUnsub&&roomUnsub();roomUnsub=null;unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];roomTok++}
+const pfpTimer=setInterval(()=>{if(closed||!chCtx)return;const seen=new Set();$$('.av[data-k]',el).forEach(a=>seen.add(a.dataset.k));seen.forEach(k=>{if(k!==mk0&&!pfpFresh(k))loadPfp(k)})},20000);
 start();
-return createWindow({title:'Winux Chat',icon:'chat',w:720,h:520,node:el,onclose:()=>{closed=true;teardown()}})}
+return createWindow({title:'Winux Chat',icon:'chat',w:720,h:520,node:el,onclose:()=>{closed=true;clearInterval(pfpTimer);teardown()}})}
 Object.assign(APPMAP,{chat:appChat});
 /* ================= Winux file system (saved in this browser) ================= */
 const VFS=new Map(),fsSubs=new Set();let vClip={ids:[],cut:false};
@@ -1426,13 +1445,13 @@ el.onsubmit=e=>{e.preventDefault();fin(i.value)};el.addEventListener('click',e=>
 function askYes(title,msg,ok){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);w.close()};const el=mk(`<div class="app pane dq"><p style="margin:0;line-height:1.5">${esc(msg)}</p><div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">${esc(ok||'OK')}</button></div></div>`);el.addEventListener('click',e=>{if(e.target.closest('[data-ok]'))fin(true);else if(e.target.closest('[data-x]'))fin(false)});const w=dlgWin(title,el,380,170,()=>{if(!done){done=true;res(false)}})})}
 /* open / save picker */
 function vPick(mode,o){o=o||{};return new Promise(res=>{let cur=o.start||'documents',sel=null,done=false;const save=mode==='save';
-const el=mk(`<div class="app pane vd"><div class="vd-path"></div><div class="vd-list"></div>${save?'<input type="text" class="vd-name" maxlength="60" aria-label="File name" placeholder="File name">':''}<div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">${save?'Save':'Open'}</button></div></div>`);
+const el=mk(`<div class="app pane vd"><div class="vd-path"></div><div class="vd-list"></div><div class="vd-hint">Need a file from your PC? Upload it in <button class="sbtn" data-files="1">Files</button> first.</div>${save?'<input type="text" class="vd-name" maxlength="60" aria-label="File name" placeholder="File name">':''}<div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">${save?'Save':'Open'}</button></div></div>`);
 const nm=$('.vd-name',el),ok=$('[data-ok]',el);if(nm)nm.value=o.name||'';
 const fin=v=>{if(done)return;done=true;res(v);w.close()};
 function paint(){$('.vd-path',el).innerHTML='';const ch=[['root','Home'],...vChain(cur).map(n=>[n.id,n.n])];ch.forEach(([id,n],i)=>{const b=document.createElement('button');b.className='sbtn';b.textContent=n;b.dataset.go=id;$('.vd-path',el).append(b)});
 const L=$('.vd-list',el);L.innerHTML='';vKids(cur).filter(n=>n.k==='dir'||!o.kinds||o.kinds.includes(n.k)).forEach(n=>{const b=document.createElement('button');b.className='vd-row'+(sel===n.id?' on':'');b.dataset.id=n.id;b.innerHTML=svg(n.k==='dir'?'files':n.k,22)+'<span></span>';$('span',b).textContent=n.n;L.append(b)});if(!L.children.length)L.innerHTML='<p class="st" style="padding:10px">Nothing here.</p>';
 const ex=save&&nm&&nm.value.trim()?vKids(cur).find(n=>n.k!=='dir'&&n.n.toLowerCase()===vClean(nm.value).toLowerCase()):null;ok.textContent=save?(ex?'Replace':'Save'):'Open'}
-el.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),r=e.target.closest('.vd-row');if(e.target.closest('[data-x]'))return fin(null);
+el.addEventListener('click',e=>{if(e.target.closest('[data-files]')){appFiles(cur);return}const g=e.target.closest('[data-go]'),r=e.target.closest('.vd-row');if(e.target.closest('[data-x]'))return fin(null);
 if(g){cur=g.dataset.go;sel=null;paint();return}
 if(r){const n=VFS.get(r.dataset.id);if(n.k==='dir'){cur=n.id;sel=null;paint()}else{sel=n.id;if(save&&nm)nm.value=n.n;paint();if(e.detail>=2&&!save)fin({id:n.id})}return}
 if(e.target.closest('[data-ok]')){if(save){const name=vClean(nm.value);if(!name){nm.focus();return}const ex=vKids(cur).find(n=>n.k!=='dir'&&n.n.toLowerCase()===name.toLowerCase());fin({pid:cur,name,existing:ex||null})}else if(sel)fin({id:sel})}});
@@ -1469,7 +1488,7 @@ el.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b
 return createWindow({title:n.n+' - Viewer',icon:'img',w:520,h:420,node:el,onclose:()=>URL.revokeObjectURL(u)})}
 /* ---- Files app ---- */
 function appFiles(start){
-const el=mk(`<div class="app vf" tabindex="-1"><div class="vf-bar"><button class="sbtn" data-a="back" aria-label="Back">&#8592;</button><button class="sbtn" data-a="up" aria-label="Up one folder">&#8593;</button><div class="vf-crumbs"></div><button class="sbtn" data-a="nf">New folder</button><button class="sbtn" data-a="nt">New text file</button><button class="sbtn" data-a="imp">Import</button></div><div class="vf-body"><aside></aside><main class="vf-grid" tabindex="0"></main></div><div class="vf-status"></div><div class="vf-menu" hidden></div><input type="file" multiple hidden></div>`);
+const el=mk(`<div class="app vf" tabindex="-1"><div class="vf-bar"><button class="sbtn" data-a="back" aria-label="Back">&#8592;</button><button class="sbtn" data-a="up" aria-label="Up one folder">&#8593;</button><div class="vf-crumbs"></div><button class="sbtn" data-a="nf">New folder</button><button class="sbtn" data-a="nt">New text file</button><button class="sbtn" data-a="imp">Upload from PC</button><button class="sbtn" data-a="dl">Download</button></div><div class="vf-body"><aside></aside><main class="vf-grid" tabindex="0"></main></div><div class="vf-status"></div><div class="vf-menu" hidden></div><input type="file" multiple hidden></div>`);
 let cur=start==='Recycle Bin'?'trash':(start&&(VFS.has(start)||start==='root'))?start:'documents',hist=[],sel=new Set(),last=null;
 const grid=$('.vf-grid',el),menu=$('.vf-menu',el),fin=$('input[type=file]',el);
 const items=()=>vKids(cur);const inTrash=()=>cur==='trash'||vInside(cur,'trash');
@@ -1491,7 +1510,7 @@ else{for(const id of ids)await vTrash(id);sel.clear();toast('Files',ids.length>1
 async function rename(){const id=[...sel][0],n=VFS.get(id);if(!n||n.sys)return;const v=await askName('Rename','New name',n.n);if(v&&v.trim())await vRename(id,v)}
 async function mkNew(k){const v=await askName(k==='dir'?'New folder':'New text file','Name',k==='dir'?'New folder':'New text file.txt');if(!v||!vClean(v))return;let nm=vClean(v);if(k==='txt'&&!/\.[a-z0-9]+$/i.test(nm))nm+='.txt';const n=await vNew(cur,{n:nm,k,c:k==='txt'?'':undefined});sel=new Set([n.id]);paint()}
 function openSel(){const n=VFS.get([...sel][0]);if(!n)return;if(inTrash()){toast('Files','Restore it first to open it.',2800);return}if(n.k==='dir')go(n.id);else openNode(n)}
-const bar={back:()=>{if(hist.length)go(hist.pop(),false)},up:()=>{const n=VFS.get(cur);if(cur!=='root')go(n&&n.p!=='trash'?n.p:'root')},nf:()=>mkNew('dir'),nt:()=>mkNew('txt'),imp:()=>fin.click(),empty:async()=>{if(await askYes('Empty Recycle Bin','Permanently delete everything in the Recycle Bin?','Empty bin')){await vEmptyTrash();sel.clear();toast('Files','Recycle Bin emptied.',2400)}}};
+const bar={back:()=>{if(hist.length)go(hist.pop(),false)},up:()=>{const n=VFS.get(cur);if(cur!=='root')go(n&&n.p!=='trash'?n.p:'root')},nf:()=>mkNew('dir'),nt:()=>mkNew('txt'),imp:()=>fin.click(),dl:()=>{const ns=[...sel].map(id=>VFS.get(id)).filter(n=>n&&n.k!=='dir');if(!ns.length){toast('Files','Select a file to download first.',3000);return}ns.slice(0,5).forEach(exportNode)},empty:async()=>{if(await askYes('Empty Recycle Bin','Permanently delete everything in the Recycle Bin?','Empty bin')){await vEmptyTrash();sel.clear();toast('Files','Recycle Bin emptied.',2400)}}};
 fin.onchange=async()=>{const f=[...fin.files];fin.value='';if(f.length)await importFiles(f,inTrash()?'documents':cur)};
 /* menu */
 function showMenu(e,list){menu.innerHTML='';list.forEach(([t,f])=>{if(!t){menu.append(mk('<hr>'));return}const b=document.createElement('button');b.textContent=t;b.onclick=ev=>{ev.stopPropagation();menu.hidden=true;f()};menu.append(b)});const r=el.getBoundingClientRect();menu.hidden=false;menu.style.left=Math.max(4,Math.min(e.clientX-r.left,r.width-190))+'px';menu.style.top=Math.max(4,Math.min(e.clientY-r.top,r.height-menu.offsetHeight-6))+'px'}
@@ -1499,8 +1518,8 @@ const hideMenu=()=>{menu.hidden=true};
 grid.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();const b=e.target.closest('.vi');
 if(b){if(!sel.has(b.dataset.id)){sel=new Set([b.dataset.id]);paint()}const one=sel.size===1,n=VFS.get([...sel][0]);
 if(inTrash())showMenu(e,[['Restore',async()=>{for(const id of [...sel])await vRestore(id);sel.clear();vNotify()}],['Delete forever',del]]);
-else showMenu(e,[...(one?[['Open',openSel],['Rename',rename]]:[]),['Cut',()=>clipSet(true)],['Copy',()=>clipSet(false)],...(one&&n.k!=='dir'&&n.k!=='exe'?[['Save to device',()=>exportNode(n)]]:[]),[],['Delete',del]])}
-else{sel.clear();paint();if(inTrash())showMenu(e,[['Empty Recycle Bin',bar.empty]]);else showMenu(e,[['New folder',()=>mkNew('dir')],['New text file',()=>mkNew('txt')],['Import from device',bar.imp],...(vClip.ids.length?[['Paste',paste]]:[])])}});
+else showMenu(e,[...(one?[['Open',openSel],['Rename',rename]]:[]),['Cut',()=>clipSet(true)],['Copy',()=>clipSet(false)],...(one&&n.k!=='dir'&&n.k!=='exe'?[['Download to your PC',()=>exportNode(n)]]:[]),[],['Delete',del]])}
+else{sel.clear();paint();if(inTrash())showMenu(e,[['Empty Recycle Bin',bar.empty]]);else showMenu(e,[['New folder',()=>mkNew('dir')],['New text file',()=>mkNew('txt')],['Upload from your PC',bar.imp],...(vClip.ids.length?[['Paste',paste]]:[])])}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.vf-menu'))hideMenu()});
 /* clicks */
 el.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),g=e.target.closest('[data-go]'),b=e.target.closest('.vi');
@@ -1557,8 +1576,8 @@ $('#desktop').addEventListener('contextmenu',e=>{if(e.target.closest('.win,#task
 if(b){dsel=b.dataset.key;$$('.dicon',ibox).forEach(x=>x.classList.toggle('sel',x===b));
 if(b.dataset.app){ctxShow(e,[['Open',()=>openApp(b.dataset.app)]]);return}
 const n=VFS.get(b.dataset.f);if(!n)return;
-ctxShow(e,[['Open',()=>openNode(n)],['Rename',async()=>{const v=await askName('Rename','New name',n.n);if(v&&v.trim())await vRename(n.id,v)}],...(n.k!=='dir'&&n.k!=='exe'?[['Save to device',()=>exportNode(n)]]:[]),['Cut',()=>{vClip={ids:[n.id],cut:true}}],['Copy',()=>{vClip={ids:[n.id],cut:false}}],[],['Delete',async()=>{await vTrash(n.id);toast('Recycle Bin','Moved to the Recycle Bin.',2400)}]]);return}
-ctxShow(e,[['New folder',()=>deskNew('dir')],['New text document',()=>deskNew('txt')],['Import files from device',()=>deskFiles.click()],...(vClip.ids.length?[['Paste',async()=>{for(const id of vClip.ids){if(vClip.cut)await vMove(id,'desktop');else await vCopy(id,'desktop')}if(vClip.cut)vClip={ids:[],cut:false}}]]:[]),[],['Open Files',()=>appFiles('desktop')],['Snipping Tool',()=>openApp('snip')],['Open Terminal',()=>openApp('terminal')],[],['Reset icon positions',()=>{prefs.ipos={};savePrefs();layoutIcons()}],['Next wallpaper',()=>setWall((state.wall+1)%WALLS.length)],['Refresh',renderIcons],['Personalize',()=>openApp('settings')]])});
+ctxShow(e,[['Open',()=>openNode(n)],['Rename',async()=>{const v=await askName('Rename','New name',n.n);if(v&&v.trim())await vRename(n.id,v)}],...(n.k!=='dir'&&n.k!=='exe'?[['Download to your PC',()=>exportNode(n)]]:[]),['Cut',()=>{vClip={ids:[n.id],cut:true}}],['Copy',()=>{vClip={ids:[n.id],cut:false}}],[],['Delete',async()=>{await vTrash(n.id);toast('Recycle Bin','Moved to the Recycle Bin.',2400)}]]);return}
+ctxShow(e,[['New folder',()=>deskNew('dir')],['New text document',()=>deskNew('txt')],['Upload files from your PC',()=>deskFiles.click()],...(vClip.ids.length?[['Paste',async()=>{for(const id of vClip.ids){if(vClip.cut)await vMove(id,'desktop');else await vCopy(id,'desktop')}if(vClip.cut)vClip={ids:[],cut:false}}]]:[]),[],['Open Files',()=>appFiles('desktop')],['Snipping Tool',()=>openApp('snip')],['Open Terminal',()=>openApp('terminal')],[],['Reset icon positions',()=>{prefs.ipos={};savePrefs();layoutIcons()}],['Next wallpaper',()=>setWall((state.wall+1)%WALLS.length)],['Refresh',renderIcons],['Personalize',()=>openApp('settings')]])});
 /* drop real files onto the desktop */
 $('#desktop').addEventListener('dragover',e=>{if(e.dataTransfer&&e.dataTransfer.types.includes('Files')&&!e.target.closest('.win'))e.preventDefault()});
 $('#desktop').addEventListener('drop',e=>{if(e.target.closest('.win'))return;if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();importFiles([...e.dataTransfer.files],'desktop')}});
@@ -1632,6 +1651,122 @@ else if(a==='keep'){await photoAdd(blob);toast('Photos','Kept in Photos. Stored 
 el.addEventListener('click',e=>{if(e.target.closest('[data-a=new]'))snap()});
 w=createWindow({title:'Snipping Tool',icon:'snip',w:660,h:500,node:el,className:'snip-ignore',onclose:()=>{snipWin=null}});snipWin=w;return w}
 Object.assign(APPMAP,{snip:appSnip});
+/* ================= image helpers: bilinear shrink + JPEG squeeze ================= */
+function shrinkTo(src,w,h){const sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;let cv=document.createElement('canvas');cv.width=sw;cv.height=sh;cv.getContext('2d').drawImage(src,0,0);
+const step=(from,tw,th)=>{const n=document.createElement('canvas');n.width=Math.max(1,tw);n.height=Math.max(1,th);const x=n.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low';x.drawImage(from,0,0,n.width,n.height);return n};
+while(cv.width/2>=w&&cv.height/2>=h)cv=step(cv,Math.floor(cv.width/2),Math.floor(cv.height/2));return step(cv,w,h)}
+function squeeze(cv,maxChars,minQ){let q=.88,u=cv.toDataURL('image/jpeg',q);while(u.length>maxChars&&q>minQ+.001){q=Math.max(minQ,q-.05);u=cv.toDataURL('image/jpeg',q)}return u}
+function fitSquare(img,S,maxChars,minQ){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.min(S/iw,S/ih),w=Math.max(1,Math.round(iw*k)),h=Math.max(1,Math.round(ih*k));const sm=shrinkTo(img,w,h);const o=document.createElement('canvas');o.width=o.height=S;const x=o.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,S,S);x.drawImage(sm,Math.round((S-w)/2),Math.round((S-h)/2));return squeeze(o,maxChars,minQ)}
+const imgOk=(v,max)=>typeof v==='string'&&v.length<(max||90000)&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v);
+async function pickImg(){const r=await vPick('open',{kinds:['img'],start:'pictures'});return r?VFS.get(r.id):null}
+/* crop dialog: drag and zoom, then it is shrunk (bilinear), turned into a JPEG and squeezed */
+function cropDialog(img,o){return new Promise(res=>{let done=false;const V=o.vw,H=o.vh,iw=img.naturalWidth,ih=img.naturalHeight,base=Math.max(V/iw,H/ih);let z=1,cx=iw/2,cy=ih/2;
+const fin=v=>{if(done)return;done=true;res(v);w.close()};
+const el=mk(`<div class="app pane cdlg"><p class="st" style="margin:0;text-align:center">Drag to move and use the slider to zoom. It is saved as ${o.ow} x ${o.oh} and compressed to save space.</p><div class="ct-crop2" style="width:${V}px;height:${H}px;border-radius:${o.round?'50%':'10px'}"><canvas width="${V}" height="${H}"></canvas></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">Apply</button></div></div>`);
+const cv=$('canvas',el),g=cv.getContext('2d');
+const clamp=()=>{const s=base*z,hw=V/s/2,hh=H/s/2;cx=Math.max(hw,Math.min(iw-hw,cx));cy=Math.max(hh,Math.min(ih-hh,cy))};
+const draw=(ctx,W,Hh)=>{const s=base*z,sw=V/s,sh=H/s;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,Hh);ctx.drawImage(img,cx-sw/2,cy-sh/2,sw,sh,0,0,W,Hh)};
+const paint=()=>{clamp();draw(g,V,H)};paint();let d=null;
+cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!d)return;const s=base*z;cx-=(e.clientX-d.x)/s;cy-=(e.clientY-d.y)/s;d={x:e.clientX,y:e.clientY};paint()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{d=null}));
+cv.addEventListener('wheel',e=>{e.preventDefault();z=Math.max(1,Math.min(4,z*(e.deltaY<0?1.08:.93)));$('input',el).value=z;paint()},{passive:false});
+$('input',el).oninput=e=>{z=+e.target.value;paint()};
+el.addEventListener('click',e=>{if(e.target.closest('[data-x]'))fin(null);else if(e.target.closest('[data-ok]')){const big=document.createElement('canvas');big.width=o.ow*4;big.height=o.oh*4;draw(big.getContext('2d'),big.width,big.height);fin(squeeze(shrinkTo(big,o.ow,o.oh),o.max,o.minQ))}});
+const w=dlgWin(o.title,el,Math.max(300,V+60),H+190,()=>{if(!done){done=true;res(null)}})})}
+const bannerCache=new Map(),bannerAt=new Map();
+function loadBanner(k){if(bannerCache.has(k)&&Date.now()-(bannerAt.get(k)||0)<(bannerCache.get(k)?120000:20000))return Promise.resolve(bannerCache.get(k));if(!chCtx)return Promise.resolve(null);const{M,db}=chCtx;return tmo(M.get(M.ref(db,CH_R+'/banner/'+k)),10000).then(s=>{const v=s.exists()?s.val():null,u=imgOk(v,40000)?v:null;bannerCache.set(k,u);bannerAt.set(k,Date.now());return u}).catch(()=>null)}
+async function changePfp(M,db,key){const n=await pickImg();if(!n)return;let img;try{img=await loadImg(n.b)}catch(e){toast('Picture','That file could not be read as a picture.',4000,'USBError');return}
+const url=await cropDialog(img,{title:'Crop your picture',vw:260,vh:260,ow:64,oh:64,round:true,max:4200,minQ:.35});if(!url)return;
+try{await tmo(M.set(M.ref(db,CH_R+'/pfp/'+key),url),12000);pfpCache.set(key,url);pfpAt.set(key,Date.now());paintAv(key,url);toast('Profile picture','Updated (64 x 64, about '+Math.round(url.length*.75/1024*10)/10+' KB).',3800,'Notification')}catch(e){toast('Profile picture','Could not save it. Check your connection and the database rules.',4600,'USBError')}}
+async function changeBanner(M,db,key,done){const n=await pickImg();if(!n)return;let img;try{img=await loadImg(n.b)}catch(e){toast('Banner','That file could not be read as a picture.',4000,'USBError');return}
+const url=await cropDialog(img,{title:'Crop your banner',vw:288,vh:108,ow:128,oh:48,round:false,max:5200,minQ:.3});if(!url)return;
+try{await tmo(M.set(M.ref(db,CH_R+'/banner/'+key),url),12000);bannerCache.set(key,url);bannerAt.set(key,Date.now());toast('Banner','Updated (128 x 48, about '+Math.round(url.length*.75/1024*10)/10+' KB).',3800,'Notification');done&&done()}catch(e){toast('Banner','Could not save it. Check your connection and the database rules.',4600,'USBError')}}
+/* ================= Chirp (mini social network) ================= */
+const HEART='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.2C14 6.2 15.5 5 17.5 5 21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const BUBBLE='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1h-9l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z" fill="currentColor"/></svg>';
+const SOC_TEXT_MAX=30,SOC_IMG_MAX=2;
+const dayKey=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())};
+const ago=t=>{const s=Math.max(0,(Date.now()-(+t||0))/1000);return s<60?'just now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':Math.floor(s/86400)+'d'};
+function appSocial(){
+const el=mk(`<div class="app soc"><div class="ct-gate"></div><div class="soc-main" hidden><div class="soc-top"><b class="soc-logo">Chirp</b><span class="seg" id="snav"><button data-v="feed" class="on">Feed</button><button data-v="me">My profile</button></span></div><div class="soc-body"></div></div></div>`);
+const gate=$('.ct-gate',el),main=$('.soc-main',el),body=$('.soc-body',el);
+let M=null,db=null,me=null,mk0=null,closed=false,sort='recent',onlyFol=false,feed=[],byId=new Map(),follows=new Set(),likes=new Set(),oldestKey=null,pendingImg=null,view={t:'feed'},lastAct=0,quota={p:0,i:0};
+const P=p=>M.ref(db,CH_R+'/'+p),gm=h=>{main.hidden=true;gate.hidden=false;gate.innerHTML=h};
+const offline=()=>gm(`<div class="ct-card"><h3>Chirp is offline</h3><p>Could not reach the chat server. It needs internet${DELUXE?'.':' and a page that is allowed to load it. The limited Google Sites version may block it, so try <b>Winux 10 Deluxe</b>.'}</p><button class="btn" id="sr">Try again</button></div>`);
+async function boot(){gm('<div class="ct-card"><h3>Chirp</h3><p>Connecting...</p></div>');
+try{const f=await chLoad();M=f.M;db=f.db;chCtx=f}catch(e){if(!closed){offline();$('#sr',el).onclick=boot}return}
+const c=chCreds();if(!c){claimUI('');return}
+try{const s=await tmo(M.get(P('users/'+chKey(c.n))),10000);if(s.exists()&&s.val()&&s.val().h===await chSha(c.t)){ready(c);return}chSaveCreds(null);claimUI(s.exists()?'That username now belongs to someone else. Pick a new one.':'')}catch(e){offline();$('#sr',el).onclick=boot}}
+function claimUI(note){gm(`<form class="ct-card" id="cform"><h3>Pick a username</h3><p>Chirp uses the same username and picture as Winux Chat. 3 to 16 letters, numbers or underscores. Once you claim it, nobody else can use it.</p><input type="text" id="cn" maxlength="16" placeholder="Username" aria-label="Username" autocomplete="off" spellcheck="false"><p id="cst">${esc(note)}</p><button class="btn" id="cgo" disabled>Claim username</button></form>`);
+const inp=$('#cn',el),st=$('#cst',el),go=$('#cgo',el);let t=null,tok=0,good=false;const say=(m,c)=>{st.textContent=m;st.className=c||''};
+inp.oninput=()=>{good=false;go.disabled=true;clearTimeout(t);const v=inp.value.trim();if(!v){say('');return}if(!chFree(v)){say(chOk(v)?'That name is reserved.':'Use 3 to 16 letters, numbers or underscores.','ct-bad');return}say('Checking...');const my=++tok;t=setTimeout(async()=>{try{const s=await tmo(M.get(P('users/'+chKey(v))),10000);if(my!==tok)return;if(s.exists())say('"'+v+'" is already taken.','ct-bad');else{good=true;go.disabled=false;say('"'+v+'" is available.','ct-ok')}}catch(e){if(my===tok)say('Could not check. Try again.','ct-bad')}},350)};
+$('#cform',el).onsubmit=async e=>{e.preventDefault();const v=inp.value.trim();if(!good||!chFree(v))return;go.disabled=true;say('Claiming...');try{const token=chRand(),h=await chSha(token);const r=await tmo(M.runTransaction(P('users/'+chKey(v)),cur=>cur===null?{n:v,h,t:Date.now()}:undefined),12000);if(!r.committed){say('Someone just took "'+v+'". Try another.','ct-bad');return}const c={n:v,t:token};chSaveCreds(c);ready(c)}catch(err){say('Could not claim that name. Check your connection and the database rules.','ct-bad')}};inp.focus()}
+async function ready(c){me={n:c.n};mk0=chKey(c.n);gate.hidden=true;main.hidden=false;
+try{const[f,l]=await Promise.all([tmo(M.get(P('social/follows/'+mk0)),10000),tmo(M.get(P('social/mylikes/'+mk0)),10000)]);follows=new Set(Object.keys(f.val()||{}));likes=new Set(Object.keys(l.val()||{}))}catch(e){}
+nav('feed')}
+function nav(v,u){$$('#snav button',el).forEach(b=>b.classList.toggle('on',(v==='me'&&b.dataset.v==='me'&&(!u||chKey(u)===mk0))||(v==='feed'&&b.dataset.v==='feed')));if(v==='feed')renderFeed();else renderProfile(u||me.n)}
+/* ---- feed ---- */
+function renderFeed(){view={t:'feed'};pendingImg=null;body.innerHTML='';
+const comp=mk(`<div class="soc-comp"><div class="soc-row"><div id="ca"></div><textarea maxlength="280" rows="2" placeholder="What's happening?" aria-label="Write a post"></textarea></div><div class="soc-prev" hidden><img alt="Picture to post"><button class="sbtn" data-a="rmimg">Remove picture</button></div><div class="soc-row2"><button class="sbtn" data-a="addimg">Add picture</button><span class="st" id="cq"></span><span class="soc-grow"></span><span class="st" id="cc">0/280</span><button class="btn" data-a="post">Post</button></div></div>`);
+$('#ca',comp).append(avEl(me.n,40));const ta=$('textarea',comp);ta.addEventListener('input',()=>{$('#cc',comp).textContent=ta.value.length+'/280'});body.append(comp);
+body.append(mk(`<div class="soc-ctl"><span class="seg" id="ssort"><button data-s="recent" class="${sort==='recent'?'on':''}">Recent</button><button data-s="random" class="${sort==='random'?'on':''}">Random</button><button data-s="popular" class="${sort==='popular'?'on':''}">Popular</button></span><label class="switch"><input type="checkbox" id="sfol" ${onlyFol?'checked':''}> Following only</label><button class="sbtn" data-a="refresh">Refresh</button></div>`));
+body.append(mk('<div class="soc-list" id="slist"><p class="st" style="padding:12px">Loading posts...</p></div>'));loadQuota();loadFeed()}
+async function loadQuota(){try{const s=await tmo(M.get(P('social/quota/'+mk0+'/'+dayKey())),10000);const v=s.val();quota=v&&typeof v==='object'?{p:+v.p||0,i:+v.i||0}:{p:0,i:0}}catch(e){}paintQuota()}
+function paintQuota(){const q=$('#cq',el);if(q)q.textContent='Left today: '+Math.max(0,SOC_TEXT_MAX-quota.p)+' text posts, '+Math.max(0,SOC_IMG_MAX-quota.i)+' pictures'}
+const okPost=(id,d)=>d&&chOk(String(d.u))&&typeof d.m==='string'&&typeof d.t==='number'?{id,u:String(d.u),t:d.t,m:d.m.slice(0,280),lc:Math.max(0,+d.lc||0),cc:Math.max(0,+d.cc||0),im:d.im?1:0}:null;
+async function loadFeed(){try{const s=await tmo(M.get(M.query(P('social/posts'),M.limitToLast(150))),12000);feed=[];byId=new Map();let ok=null;s.forEach(c=>{const p=okPost(c.key,c.val());if(p){feed.push(p);byId.set(p.id,p)}if(!ok||c.key<ok)ok=c.key});oldestKey=ok;drawFeed()}catch(e){const l=$('#slist',el);if(l)l.innerHTML='<p class="st" style="padding:12px">Could not load posts. Check your connection and the database rules.</p>'}}
+function drawFeed(){const l=$('#slist',el);if(!l||view.t!=='feed')return;let a=feed.filter(p=>!onlyFol||follows.has(chKey(p.u))||chKey(p.u)===mk0);
+if(sort==='recent')a.sort((x,y)=>y.t-x.t||(x.id<y.id?1:-1));else if(sort==='popular')a.sort((x,y)=>(y.lc*2+y.cc)-(x.lc*2+x.cc)||y.t-x.t);else{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+l.innerHTML='';if(!a.length){l.innerHTML='<p class="st" style="padding:14px;line-height:1.6">'+(onlyFol?'Nothing from people you follow yet.':'No posts yet. Be the first to post!')+'</p>';return}a.slice(0,80).forEach(p=>l.append(card(p)))}
+const piCache=new Map();
+function loadPostImg(id){if(piCache.has(id))return Promise.resolve(piCache.get(id));return tmo(M.get(P('social/postimg/'+id)),10000).then(s=>{const v=s.exists()?s.val():null,u=imgOk(v,30000)?v:null;if(u)piCache.set(id,u);return u}).catch(()=>null)}
+function card(p){const c=document.createElement('article');c.className='soc-post';c.dataset.id=p.id;c.innerHTML='<div class="soc-av"></div><div class="soc-pb"><div class="soc-ph"><button class="xcn" data-u="1"></button><small></small></div><div class="soc-pt"></div><div class="soc-pi" hidden></div><div class="soc-act"><button data-act="like"></button><button data-act="cm"></button><button data-act="del" hidden>Delete</button></div><div class="soc-cm" hidden></div></div>';
+$('.soc-av',c).append(avEl(p.u,40));const nb=$('[data-u]',c);nb.textContent=p.u;nb.dataset.u=p.u;const sm=$('small',c);sm.textContent=ago(p.t);sm.title=new Date(p.t).toLocaleString();$('.soc-pt',c).textContent=p.m;paintAct(c,p);if(chKey(p.u)===mk0)$('[data-act=del]',c).hidden=false;
+if(p.im){const h=$('.soc-pi',c);h.hidden=false;h.classList.add('loading');loadPostImg(p.id).then(u=>{if(u){const i=new Image();i.alt='Picture in post';i.src=u;h.innerHTML='';h.append(i);h.classList.remove('loading')}else h.hidden=true})}return c}
+function paintAct(c,p){const l=$('[data-act=like]',c);l.classList.toggle('on',likes.has(p.id));l.innerHTML=HEART+'<span></span>';$('span',l).textContent=p.lc;l.setAttribute('aria-label','Like');const m=$('[data-act=cm]',c);m.innerHTML=BUBBLE+'<span></span>';$('span',m).textContent=p.cc;m.setAttribute('aria-label','Comments')}
+const throttle=()=>{if(Date.now()-lastAct<1200)return true;lastAct=Date.now();return false};
+async function post(){const ta=$('.soc-comp textarea',el),text=ta.value.trim().slice(0,280),img=pendingImg;if(!text&&!img){return}if(throttle())return;const btn=$('[data-a=post]',el);btn.disabled=true;
+try{const day=dayKey();const r=await tmo(M.runTransaction(P('social/quota/'+mk0+'/'+day),cur=>{cur=cur&&typeof cur==='object'?cur:{p:0,i:0};const p=+cur.p||0,i=+cur.i||0;if(img){if(i>=SOC_IMG_MAX)return;return{p,i:i+1}}if(p>=SOC_TEXT_MAX)return;return{p:p+1,i}}),12000);
+if(!r.committed){toast('Daily limit reached',img?'You can post '+SOC_IMG_MAX+' pictures per day. Try a text post, or come back tomorrow.':'You can make '+SOC_TEXT_MAX+' text posts per day. Come back tomorrow.',5200,'USBError');loadQuota();return}
+const ref=M.push(P('social/posts'));const id=ref.key;if(img)await tmo(M.set(P('social/postimg/'+id),img),12000);await tmo(M.set(ref,{u:me.n,t:Date.now(),m:text,lc:0,cc:0,im:img?1:0}),12000);
+ta.value='';$('#cc',el).textContent='0/280';pendingImg=null;$('.soc-prev',el).hidden=true;if(img)piCache.set(id,img);const np={id,u:me.n,t:Date.now(),m:text,lc:0,cc:0,im:img?1:0};feed.push(np);byId.set(id,np);if(sort==='recent')drawFeed();else{sort='recent';$$('#ssort button',el).forEach(b=>b.classList.toggle('on',b.dataset.s==='recent'));drawFeed()}
+loadQuota();prune()}catch(e){toast('Post not sent','Check your connection and the database rules.',4200,'USBError')}finally{btn.disabled=false}}
+async function prune(){try{if(!oldestKey||Math.random()>.1)return;const s=await M.get(M.query(P('social/posts'),M.orderByKey(),M.endBefore(oldestKey),M.limitToFirst(40)));const ks=[];s.forEach(c=>{ks.push(c.key)});for(const k of ks)await Promise.all([M.remove(P('social/posts/'+k)),M.remove(P('social/postimg/'+k)),M.remove(P('social/comments/'+k))])}catch(e){}}
+async function addPic(){const n=await pickImg();if(!n)return;try{const img=await loadImg(n.b);pendingImg=fitSquare(img,128,6500,.3);const pv=$('.soc-prev',el);$('img',pv).src=pendingImg;pv.hidden=false}catch(e){toast('Picture','That file could not be read as a picture.',4000,'USBError')}}
+async function like(c,p){const had=likes.has(p.id);if(had){likes.delete(p.id);p.lc=Math.max(0,p.lc-1)}else{likes.add(p.id);p.lc++}paintAct(c,p);
+try{if(had){await M.remove(P('social/mylikes/'+mk0+'/'+p.id))}else await M.set(P('social/mylikes/'+mk0+'/'+p.id),true);await M.runTransaction(P('social/posts/'+p.id+'/lc'),n=>Math.max(0,(+n||0)+(had?-1:1)))}catch(e){if(had){likes.add(p.id);p.lc++}else{likes.delete(p.id);p.lc=Math.max(0,p.lc-1)}paintAct(c,p);toast('Like not saved','Check your connection.',3000,'USBError')}}
+async function comments(c,p){const box=$('.soc-cm',c);if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<p class="st">Loading...</p>';
+const draw=async()=>{let items=[];try{const s=await tmo(M.get(M.query(P('social/comments/'+p.id),M.limitToLast(50))),10000);s.forEach(x=>{const d=x.val();if(d&&chOk(String(d.u))&&typeof d.m==='string')items.push({u:String(d.u),t:+d.t||0,m:d.m.slice(0,200)})})}catch(e){}
+box.innerHTML='';items.forEach(d=>{const r=document.createElement('div');r.className='soc-c';r.append(avEl(d.u,26));const b=document.createElement('div');const n=document.createElement('button');n.className='xcn';n.dataset.u=d.u;n.textContent=d.u;const t=document.createElement('small');t.textContent=' '+ago(d.t);const m=document.createElement('div');m.className='xct';m.textContent=d.m;b.append(n,t,m);r.append(b);box.append(r)});if(!items.length)box.append(mk('<p class="st">No comments yet.</p>'));
+const f=mk(`<form class="soc-cf"><input type="text" maxlength="200" placeholder="Write a comment" aria-label="Comment"><button class="btn">Send</button></form>`);f.onsubmit=async e=>{e.preventDefault();const i=$('input',f),v=i.value.trim().slice(0,200);if(!v||throttle())return;i.value='';try{await tmo(M.set(M.push(P('social/comments/'+p.id)),{u:me.n,t:Date.now(),m:v}),10000);await M.runTransaction(P('social/posts/'+p.id+'/cc'),n=>(+n||0)+1);p.cc++;paintAct(c,p);draw()}catch(x){i.value=v;toast('Comment not sent','Check your connection.',3000,'USBError')}};box.append(f)};draw()}
+async function delPost(c,p){if(!await askYes('Delete post','Delete this post for everyone?','Delete'))return;try{await Promise.all([M.remove(P('social/posts/'+p.id)),M.remove(P('social/postimg/'+p.id)),M.remove(P('social/comments/'+p.id))]);feed=feed.filter(x=>x.id!==p.id);c.remove()}catch(e){toast('Chirp','Could not delete it right now.',3000,'USBError')}}
+/* ---- profiles ---- */
+async function renderProfile(name){view={t:'profile',u:name};const k=chKey(name),self=k===mk0;body.innerHTML='<p class="st" style="padding:14px">Loading profile...</p>';
+let u=null;try{const s=await tmo(M.get(P('users/'+k)),10000);u=s.exists()?s.val():null}catch(e){}
+if(view.u!==name)return;if(!u){body.innerHTML='<p class="st" style="padding:14px">No user called "'+esc(name)+'".</p>';return}const n=chSafe(u.n);
+const [fg,fr]=await Promise.all([tmo(M.get(P('social/follows/'+k)),10000).catch(()=>null),tmo(M.get(P('social/followers/'+k)),10000).catch(()=>null)]);
+const cnt=s=>s&&s.val()?Object.keys(s.val()).length:0;let nFollowers=cnt(fr);const nFollowing=cnt(fg);
+body.innerHTML='';const hd=mk(`<div class="soc-prof"><div class="soc-ban" id="pban"></div><div class="soc-pr"><div id="pav"></div><div class="soc-pn"><b></b><small></small></div><span class="soc-grow"></span><div class="soc-pbtn"></div></div></div>`);
+$('#pav',hd).append(avEl(n,76));$('b',hd).textContent=n;const sm=$('small',hd),setC=()=>{sm.textContent=nFollowers+(nFollowers===1?' follower':' followers')+' \u00b7 '+nFollowing+' following'};setC();
+const pb=$('.soc-pbtn',hd),add=(t,f,cls)=>{const b=document.createElement('button');b.className=cls||'sbtn';b.textContent=t;b.onclick=f;pb.append(b);return b};
+loadBanner(k).then(url=>{if(url)$('#pban',hd).style.backgroundImage='url("'+url+'")'});
+if(self){add('Change picture',()=>changePfp(M,db,k));add('Change banner',()=>changeBanner(M,db,k,()=>renderProfile(name)))}
+else{const fb=add(follows.has(k)?'Unfollow':'Follow',async()=>{fb.disabled=true;try{if(follows.has(k)){follows.delete(k);nFollowers=Math.max(0,nFollowers-1);await M.remove(P('social/follows/'+mk0+'/'+k));await M.remove(P('social/followers/'+k+'/'+mk0))}else{follows.add(k);nFollowers++;await M.set(P('social/follows/'+mk0+'/'+k),true);await M.set(P('social/followers/'+k+'/'+mk0),true)}fb.textContent=follows.has(k)?'Unfollow':'Follow';setC()}catch(e){toast('Chirp','Could not update. Check your connection.',3000,'USBError')}finally{fb.disabled=false}},'btn')}
+body.append(hd);const list=mk('<div class="soc-list"><p class="st" style="padding:12px">Loading posts...</p></div>');body.append(list);
+try{const s=await tmo(M.get(M.query(P('social/posts'),M.orderByChild('u'),M.equalTo(n))),12000);const a=[];s.forEach(c=>{const p=okPost(c.key,c.val());if(p){a.push(p);if(!byId.has(p.id))byId.set(p.id,p)}});a.sort((x,y)=>y.t-x.t);if(view.u!==name)return;list.innerHTML='';if(!a.length)list.innerHTML='<p class="st" style="padding:14px">No posts yet.</p>';a.slice(0,50).forEach(p=>list.append(card(p)))}catch(e){list.innerHTML='<p class="st" style="padding:12px">Could not load posts.</p>'}}
+/* ---- clicks ---- */
+el.addEventListener('click',e=>{const t=e.target;let b;
+if(b=t.closest('#snav [data-v]')){nav(b.dataset.v);return}
+if(b=t.closest('#ssort [data-s]')){sort=b.dataset.s;$$('#ssort button',el).forEach(x=>x.classList.toggle('on',x===b));drawFeed();return}
+if(b=t.closest('[data-a]')){const a=b.dataset.a;if(a==='post')post();else if(a==='addimg')addPic();else if(a==='rmimg'){pendingImg=null;$('.soc-prev',el).hidden=true}else if(a==='refresh'){$('#slist',el).innerHTML='<p class="st" style="padding:12px">Loading posts...</p>';loadFeed()}return}
+if(b=t.closest('[data-act]')){const c=b.closest('.soc-post'),p=byId.get(c.dataset.id);if(!p)return;const a=b.dataset.act;if(a==='like')like(c,p);else if(a==='cm')comments(c,p);else if(a==='del')delPost(c,p);return}
+if(b=t.closest('.xcn[data-u]')){nav('me',b.dataset.u);return}
+if(b=t.closest('.soc-av .av,.soc-c .av')){const q=b.dataset.k;if(q&&chOk(q)){const post=b.closest('.soc-post');const u=post?byId.get(post.dataset.id).u:q;nav('me',u)}}});
+el.addEventListener('change',e=>{if(e.target.id==='sfol'){onlyFol=e.target.checked;drawFeed()}});
+boot();
+return createWindow({title:'Chirp',icon:'social',w:640,h:600,node:el,onclose:()=>{closed=true}})}
+Object.assign(APPMAP,{social:appSocial});
 /* ---------- fullscreen (Deluxe): Esc shuts the PC down ---------- */
 let fsActive=false;
 const curStage=()=>STAGES.find(x=>$('#'+x).classList.contains('on'));
