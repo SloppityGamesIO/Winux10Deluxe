@@ -614,7 +614,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 (function(){
 /* ===== EDITION SETTINGS =====
    DELUXE_URL: where the "Winux 10 Deluxe" button on the Google Sites version sends people.
-   Change it to your own page (for example your GitHub Pages address). I need someone to suck my dick...~ >w< */
+   Change it to your own page (for example your GitHub Pages address). I want someone to stroke my dick so bad~ >w< */
 const DELUXE_URL='https://sloppitygamesio.github.io/Winux10Deluxe/';
 const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
 const onGoogle=/(^|\.)(google|googleusercontent|googleapis|gstatic)\.com$/i.test(location.hostname)||(()=>{try{return [...(location.ancestorOrigins||[])].some(o=>/(^|[/.])google(usercontent)?\.com/i.test(o))}catch(e){return false}})();
@@ -1822,7 +1822,7 @@ function setAvImg(el,u){el.style.backgroundImage='url("'+u+'")';el.classList.add
 /* lock screen */
 let lk={mode:'main',other:false,busy:false,migCb:null};
 function lockRender(){const f=$('#lform'),a=acStore.get();lk.migCb=null;
-if(lk.mode==='reg'){f.innerHTML=`<div class="avatar">+</div><h2>Create account</h2><input id="lu" type="text" maxlength="16" placeholder="Choose a username" autocomplete="username" aria-label="Username"><div class="lk-st" id="lst"></div><input id="pw" type="password" placeholder="Password (6 or more characters)" autocomplete="new-password" aria-label="Password"><input id="pw2" type="password" placeholder="Repeat password" autocomplete="new-password" aria-label="Repeat password"><div class="lk-err" id="lerr" role="alert"></div><button class="btn" id="lgo" type="submit" disabled>Register</button><button class="lk-link" type="button" id="lback">I already have an account</button><small>Your username is also your Chirp and chat name. Your files stay on this device.</small>`;bindReg()}
+if(lk.mode==='reg'){f.innerHTML=`<div class="avatar">+</div><h2>Create account</h2><input id="lu" type="text" maxlength="16" placeholder="Choose a username" autocomplete="off" aria-label="Username"><div class="lk-st" id="lst"></div><input id="pw" type="password" placeholder="Password (6 or more characters)" autocomplete="off" aria-label="Password"><input id="pw2" type="password" placeholder="Repeat password" autocomplete="off" aria-label="Repeat password"><div class="lk-err" id="lerr" role="alert"></div><button class="btn" id="lgo" type="submit" disabled>Register</button><button class="lk-link" type="button" id="lback">I already have an account</button><small>Your username is also your Chirp and chat name. Your files stay on this device.</small>`;bindReg()}
 else if(a&&!lk.other){f.innerHTML=`<div class="avatar" id="lav" data-k="${chKey(a.n)}">${esc(a.n[0].toUpperCase())}</div><h2></h2><input id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password"><div class="lk-err" id="lerr" role="alert"></div><button class="btn" type="submit">Sign in</button><button class="lk-link" type="button" id="lsw">Not you? Use another account</button><details class="lk-more"><summary>Other options</summary><div><button class="lk-link" type="button" id="lreg">Create an account</button><button class="lk-ghost" type="button" id="lguest">Guest account</button></div></details>`;$('h2',f).textContent=a.n;if(a.pfp)setAvImg($('#lav'),a.pfp);acPfp(chKey(a.n))}
 else{f.innerHTML=`<div class="avatar">?</div><h2>Sign in</h2><input id="lu" type="text" maxlength="16" placeholder="Username" autocomplete="username" aria-label="Username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password"><div class="lk-err" id="lerr" role="alert"></div><button class="btn" type="submit">Sign in</button><button class="lk-link" type="button" id="lreg">Register</button><button class="lk-ghost" type="button" id="lguest">Continue as guest</button><small>Accounts keep your Chirp and chat profile on every device. Files stay on this one.</small>`}
 setTimeout(()=>{const i=$('#lu')||$('#pw');i&&i.focus()},30)}
@@ -1892,6 +1892,7 @@ const markDlg=()=>{dlgAt=Date.now()};
 document.addEventListener('click',e=>{const t=e.target;if(t&&t.closest&&t.closest('input[type=file],a[target=_blank],a[download]'))markDlg()},true);
 window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())markDlg()},60));
 document.addEventListener('visibilitychange',markDlg);
+['focusin','pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=password],#lform input'))markDlg()},true));
 document.addEventListener('pointerdown',()=>{if(needFs&&DELUXE&&!(document.fullscreenElement||document.webkitFullscreenElement)){needFs=false;goFull()}},true);
 function fsChange(){const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){fsActive=true;return}if(!fsActive)return;fsActive=false;
 if(Date.now()-dlgAt<4000){needFs=true;return}const st=curStage();if(DELUXE&&st&&st!=='power'&&st!=='off')escShutdown()}
