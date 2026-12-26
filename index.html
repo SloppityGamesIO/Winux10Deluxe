@@ -508,6 +508,47 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .ct-crop canvas{display:block;width:260px;height:260px}
 .ct-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .ct-card input[type=range]{width:220px}
+/* ---- v6: file system, desktop icons, snipping ---- */
+#icons{display:block;padding:0}
+.dicon{position:absolute;touch-action:none}
+.dicon.drag{z-index:5;opacity:.85;pointer-events:none;transition:none}
+.dicon.dropt{background:rgba(59,130,246,.45);border-color:rgba(150,185,255,.8)}
+.dicon .th{width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,.8);box-shadow:0 6px 14px rgba(0,0,0,.35);background:#fff}
+.dicon span{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;text-align:center;line-height:1.2}
+#ctx hr{border:0;border-top:1px solid rgba(255,255,255,.22);margin:4px 6px}
+.vf{background:var(--panel);color:var(--text);position:absolute}
+.vf-bar{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.vf-crumbs{flex:1;min-width:120px;display:flex;gap:1px;align-items:center;overflow:hidden;font-size:12.5px;white-space:nowrap}
+.vf-crumbs button{border:0;background:none;color:var(--text);padding:3px 6px;border-radius:6px;cursor:pointer;font:inherit}.vf-crumbs button:hover{background:rgba(127,127,127,.2)}
+.vf-body{flex:1;min-height:0;display:flex}
+.vf aside{width:140px;flex:none;background:var(--panel2);border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.vf aside button{text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text);font:inherit}.vf aside button:hover{background:rgba(127,127,127,.18)}.vf aside button.on{background:var(--accent);color:#fff}.vf aside button.drop{outline:2px dashed var(--accent)}
+.vf-grid{flex:1;min-width:0;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;align-content:start;outline:0;-webkit-user-select:none;user-select:none}
+.vi{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid transparent;background:none;border-radius:8px;padding:8px 4px;font:12px var(--font-ui);color:var(--text);cursor:default;word-break:break-word;text-align:center;align-self:start}
+.vi:hover{background:rgba(127,127,127,.14)}.vi.sel{background:rgba(59,130,246,.28);border-color:rgba(100,150,255,.6)}.vi.drop{outline:2px dashed var(--accent)}.vi.cut{opacity:.45}
+.vi .th{width:46px;height:46px;border-radius:6px;object-fit:cover;background:#fff}
+.vf-status{padding:4px 10px;font-size:11px;color:var(--muted);background:var(--panel2);border-top:1px solid var(--line)}
+.vf-menu{position:absolute;z-index:9;min-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vf-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 10px;font:13px var(--font-ui);color:var(--text);cursor:pointer}.vf-menu button:hover{background:var(--accent);color:#fff}.vf-menu hr{border:0;border-top:1px solid var(--line);margin:4px}
+.dq{gap:12px}.dq input{border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);padding:8px 10px;font:14px var(--font-ui);outline:0}.dq input:focus{border-color:var(--accent)}.dq label{font-weight:600}.dq .row{margin-top:auto}
+.vd{gap:8px}.vd-path{display:flex;gap:4px;flex-wrap:wrap}.vd-list{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--panel2)}
+.vd-row{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;color:var(--text);padding:5px 8px;border-radius:6px;cursor:pointer;text-align:left;font:13px var(--font-ui)}.vd-row:hover{background:rgba(127,127,127,.18)}.vd-row.on{background:var(--accent);color:#fff}
+.vd-name{border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);padding:8px 10px;font:14px var(--font-ui);outline:0}
+.vimg{background:#05070d;color:#fff}.vimg-v{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.vimg-v img{max-width:100%;max-height:100%;object-fit:contain}
+.snip{background:var(--panel);color:var(--text)}
+.sn-bar{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.sn-bar select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:6px 8px;font:13px var(--font-ui)}
+.sn-stage{flex:1;min-height:0;display:flex;flex-direction:column}
+.sn-empty{margin:auto;text-align:center;max-width:300px;color:var(--muted);line-height:1.6;padding:16px}.sn-empty b{color:var(--text);font-size:16px}
+.sn-ed{flex:1;min-height:0;display:flex;flex-direction:column}
+.sn-tools{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sn-tools .seg{background:rgba(127,127,127,.2)}.sn-tools .seg button{color:var(--text)}.sn-tools .seg button.on{background:var(--accent);color:#fff}.sn-tools .pcols{display:flex;gap:4px}
+.sn-cv{flex:1;min-height:0;overflow:auto;padding:10px;display:grid;place-items:center;background:repeating-conic-gradient(rgba(127,127,127,.15) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.sn-wrap{position:relative;width:100%;box-shadow:0 6px 22px rgba(0,0,0,.4)}.sn-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.sn-wrap canvas.i{touch-action:none;cursor:crosshair}
+.snip .cam-res{background:var(--panel2);border-top:1px solid var(--line)}.snip .cam-res .sbtn{background:var(--panel);color:var(--text);border-color:var(--line)}
+.snip-ov{position:absolute;inset:0;z-index:50;cursor:crosshair;background:rgba(0,0,0,.28)}
+.snip-hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(10,14,30,.85);color:#fff;border-radius:99px;padding:7px 16px;font-size:13px;pointer-events:none}
+.snip-box{position:absolute;border:2px solid #4f8cff;background:rgba(79,140,255,.18);pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
 </style>
 <div id="os">
 <section id="power" class="stage on"><a class="backbtn" href="https://sites.google.com/view/sloppitygamesio/gameselection" target="_blank" rel="noopener noreferrer">&larr; Back</a><div class="deluxebox" id="deluxebox" hidden><a class="btn" id="deluxe" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Play Winux 10 Deluxe</a><small>More features: fullscreen mode and real web pages inside the Real Browser. This version still works, but Google Sites limits it.</small></div><div><button class="pbtn" id="pbtn" aria-label="Power on"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><p>Press to power on <b>Winux 10</b></p><small>Sound on for the full experience. Everything here is pretend.</small></div></section>
@@ -529,7 +570,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 (function(){
 /* ===== EDITION SETTINGS =====
    DELUXE_URL: where the "Winux 10 Deluxe" button on the Google Sites version sends people.
-   Change it to your own page (for example your GitHub Pages address). no shit sherlock~ UwU */
+   Change it to your own page (for example your GitHub Pages address). No shit~~ And i also want to suck dick~ UwU */
 const DELUXE_URL='https://sloppitygamesio.github.io/Winux10Deluxe/';
 const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
 const onGoogle=/(^|\.)(google|googleusercontent|googleapis|gstatic)\.com$/i.test(location.hostname)||(()=>{try{return [...(location.ancestorOrigins||[])].some(o=>/(^|[/.])google(usercontent)?\.com/i.test(o))}catch(e){return false}})();
@@ -589,6 +630,8 @@ sound:'<rect x="3" y="3" width="26" height="26" rx="8" fill="#7c5cff"/><path d="
 skull:'<circle cx="16" cy="14" r="10" fill="#f1f5f9"/><rect x="10" y="20" width="12" height="8" rx="2" fill="#f1f5f9"/><circle cx="12" cy="14" r="3" fill="#111"/><circle cx="20" cy="14" r="3" fill="#111"/><path d="M14.5 21v6M17.5 21v6" stroke="#111" stroke-width="1.4"/>'
 });
 Object.assign(IC,{
+snip:'<rect x="3" y="5" width="26" height="20" rx="4" fill="#e8eefc"/><path d="M7 9h6M7 9v6M25 21h-6M25 21v-6" stroke="#4f8cff" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="11" cy="24" r="3.4" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="21" cy="24" r="3.4" fill="none" stroke="#ef4444" stroke-width="2"/><path d="M13 21.5L22 11M19 21.5L10 11" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>',
+file:'<path d="M8 3h11l6 6v20H8z" fill="#eef2fa" stroke="#b8c2d6"/><path d="M19 3v6h6" fill="#d5dcec"/><rect x="11" y="15" width="11" height="2" rx="1" fill="#9aa8c2"/><rect x="11" y="20" width="8" height="2" rx="1" fill="#9aa8c2"/>',
 chat:'<path d="M4 7a4 4 0 014-4h12a4 4 0 014 4v8a4 4 0 01-4 4h-6l-5 4v-4H8a4 4 0 01-4-4z" fill="#4f8cff"/><path d="M13 15a4 4 0 014-4h7a4 4 0 014 4v6a4 4 0 01-4 4h-1v3.5l-4.5-3.5H17a4 4 0 01-4-4z" fill="#34d399"/><circle cx="10" cy="11" r="1.3" fill="#fff"/><circle cx="14" cy="11" r="1.3" fill="#fff"/><circle cx="18" cy="11" r="1.3" fill="#fff"/>',
 camera:'<rect x="2.5" y="8" width="27" height="19" rx="5" fill="#3a4258"/><path d="M11 8l1.6-3h6.8L21 8z" fill="#3a4258"/><circle cx="16" cy="17.5" r="7" fill="#1b2133"/><circle cx="16" cy="17.5" r="4.6" fill="#4f8cff"/><circle cx="14.3" cy="15.8" r="1.4" fill="#fff" opacity=".8"/><circle cx="25" cy="12" r="1.3" fill="#ff6b6b"/>',
 photos:'<rect x="3" y="4" width="26" height="24" rx="5" fill="#fff"/><circle cx="21.5" cy="11" r="3" fill="#ffc83d"/><path d="M3 24l8-9 6 6 4-4 8 8v1a3 3 0 01-3 3H6a3 3 0 01-3-3z" fill="#34c38f"/><path d="M3 26l7-6 5 4 4-3 10 8" fill="none" stroke="#1f9d70" stroke-width="1.2"/>',
@@ -675,35 +718,17 @@ $('#lform').addEventListener('submit',e=>{e.preventDefault();const pw=$('#pw');i
 $('#lrestart').onclick=restart;$('#loff').onclick=async()=>{await powerDownSeq('Shutting down...');await blackSleep();show('power')};
 $('#srestart').onclick=restart;$('#soff').onclick=shutdown;$('#ssleep').onclick=goSleep;$('#lsleep').onclick=goSleep;
 /* start menu, icons, context menu */
-const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['shield','Winux Shield'],['welcome','Welcome']];
-const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['bin','Recycle Bin']];
+const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['shield','Winux Shield'],['welcome','Welcome']];
+const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['bin','Recycle Bin']];
 $('#smgrid').innerHTML=APPLIST.map(([id,l])=>`<button class="sm-item" data-app="${id}">${svg(id==='welcome'?'welcome':id,30)}<span>${l}</span></button>`).join('');
 function closeStart(q){const was=$('#start').classList.contains('on');$('#start').classList.remove('on');$('#startbtn').classList.remove('on');if(was&&!q)play('start_menu_close')}
 $('#startbtn').onclick=()=>{if($('#start').classList.contains('on')){closeStart();return}$('#start').classList.add('on');$('#startbtn').classList.add('on');play('start_menu_open')};
 $('#smgrid').addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b){closeStart();openApp(b.dataset.app)}});
-function renderIcons(){const box=$('#icons');box.innerHTML='';DESK.forEach(([id,l])=>box.append(mk(`<button class="dicon" data-app="${id}">${svg(state.infected.has('banana')?'banana':id,44)}<span>${l}</span></button>`)))}
-$('#icons').addEventListener('click',e=>{const b=e.target.closest('.dicon');$$('.dicon').forEach(x=>x.classList.toggle('sel',x===b));if(b&&(e.detail>=2||matchMedia('(pointer:coarse)').matches))openApp(b.dataset.app)});
-$('#desktop').addEventListener('contextmenu',e=>{if(e.target.closest('.win,#taskbar,#start'))return;e.preventDefault();const c=$('#ctx');c.innerHTML='<button data-c="r">Refresh</button><button data-c="w">Next wallpaper</button><button data-c="t">Open Terminal</button><button data-c="s">Personalize</button>';const r=$('#desktop').getBoundingClientRect();c.style.display='block';c.classList.remove('on');void c.offsetWidth;c.classList.add('on');c.style.left=Math.min(e.clientX-r.left,r.width-200)+'px';c.style.top=Math.min(e.clientY-r.top,r.height-190)+'px'});
-$('#ctx').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('#ctx').style.display='none';({r:renderIcons,w:()=>setWall((state.wall+1)%WALLS.length),t:()=>openApp('terminal'),s:()=>openApp('settings')})[b.dataset.c]()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#startbtn'))closeStart();if(!e.target.closest('#ctx'))$('#ctx').style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeStart();$('#ctx').style.display='none'}});
 $('#trshield').onclick=()=>openApp('shield');
 $('#trvol').onclick=()=>{state.muted=!state.muted;updateTray();if(!state.muted)ding()};
 /* ---------- apps ---------- */
-const FS={
-'Desktop':[{n:'readme.txt',k:'txt',c:'Welcome to Winux 10! Everything here is pretend, including the viruses.'}],
-'Documents':[{n:'resume_final_FINAL_v7.txt',k:'txt',c:'RESUME (FINAL v7)\n\nSkills: pressing Ctrl+S nervously, turning things off and on again, opening 40 tabs.\nExperience: 10 years of "it works on my machine".'},{n:'todo.txt',k:'txt',c:'TODO\n[x] Install Winux\n[ ] Do not download anything called free_ram\n[ ] Touch grass'},{n:'diary.txt',k:'txt',c:'Dear diary, today I opened Surfy and nothing bad happened. Yet.'}],
-'Downloads':[{n:'definitely_not_a_virus.exe',k:'exe',v:'banana'},{n:'free_ram_16TB.exe',k:'exe',v:'popups'},{n:'graphics_driver_v9.exe',k:'exe',v:'glitch'},{n:'red_pill_setup.exe',k:'exe',v:'matrix'},{n:'DO_NOT_RUN.exe',k:'exe',v:'bsod'},{n:'WEMZ.exe',k:'exe',v:'wemz'},{n:'meltdown_screensaver.exe',k:'exe',v:'melt'},{n:'gravity_patch.exe',k:'exe',v:'gravity'},{n:'mirror_driver.exe',k:'exe',v:'flip'},{n:'run_me.sh',k:'exe',v:'forkbomb'},{n:'invoice_final.exe',k:'exe',v:'ransom'},{n:'APOCALYPSE.exe',k:'exe',v:'apocalypse'}],
-'Pictures':[{n:'cat.png',k:'img'},{n:'sunset.png',k:'img'},{n:'meme_v2.png',k:'img'}],
-'Recycle Bin':[{n:'homework_final.txt',k:'txt',c:'The dog ate my homework. Then it was recycled.'},{n:'old_meme.png',k:'img'}]};
-const findFile=n=>{for(const d in FS){const f=FS[d].find(x=>x.n===n);if(f)return f}};
-function appNotepad(text,name){
-const el=mk(`<div class="app"><div class="np-bar"><button class="sbtn" data-a="new">New</button><button class="sbtn" data-a="save">Save</button><label><input type="checkbox" checked> Word wrap</label></div><textarea spellcheck="false" aria-label="Text editor"></textarea><div class="np-stat"></div></div>`);
-const ta=$('textarea',el),st=$('.np-stat',el);ta.value=text===undefined?'Welcome to Winux 10 Notepad.\nType here. Nothing is saved anywhere real.':text;
-const up=()=>st.textContent=ta.value.length+' characters';up();ta.addEventListener('input',up);
-$('input',el).onchange=e=>ta.style.whiteSpace=e.target.checked?'pre-wrap':'pre';
-el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='new'){ta.value='';up()}else toast('Notepad','Saved (pretend).')});
-return createWindow({title:(name||'Untitled')+' - Notepad',icon:'notepad',w:520,h:360,node:el})}
 function appCalc(){
 const el=mk(`<div class="app calc"><div class="cd"><small></small><b>0</b></div><div class="ck"></div></div>`);
 const keys=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];
@@ -726,11 +751,10 @@ function appTerm(){
 const el=mk(`<div class="app term"><div class="out"></div><div class="line"><span class="ps">guest@winux:~$</span><input spellcheck="false" autocomplete="off" aria-label="Terminal input"></div></div>`);
 const out=$('.out',el),inp=$('input',el),hist=[];let hi=0;
 const pr=t=>{out.append(document.createTextNode(t+'\n'));el.scrollTop=el.scrollHeight};
-const start=Date.now();
+const start=Date.now();let cwd='root';const psTxt=()=>'guest@winux:'+(cwd==='root'?'~':'~/'+vChain(cwd).map(n=>n.n).join('/'))+'$';
+const TF=termFiles(pr,()=>cwd,id=>{cwd=id;$('.ps',el).textContent=psTxt()});
 const CM={
-help:()=>'Commands: help, ls, cat <file>, whoami, date, echo, clear, neofetch, uname, ping <host>, fortune, hack, virus [list|run <name>], usb, sleep, reboot, shutdown',
-ls:()=>'Desktop  Documents  Downloads  Pictures\n'+Object.values(FS).flat().map(f=>f.n).join('  '),
-cat:a=>{const f=findFile(a[0]);return f?(f.c||'[binary file, please do not]'):'cat: '+(a[0]||'')+': No such file'},
+help:()=>'Commands: help, ls, cd, pwd, cat <file>, mkdir, touch, rm, mv, cp, edit <file>, echo text > file, whoami, date, echo, clear, neofetch, uname, ping <host>, fortune, hack, virus [list|run <name>], usb, sleep, reboot, shutdown',
 whoami:()=>'guest',date:()=>new Date().toString(),echo:a=>a.join(' '),uname:()=>'Winux 10 pretend-kernel 10.0.19045 x86_pretend',
 fortune:()=>rnd(['You will open another tab today.','A wise user backs up. A wiser user also does not click that.','The cloud is just someone else\'s computer.']),
 neofetch:()=>`  ,--.     guest@winux\n / /\\ \\    -----------\n \\ \\/ /    OS: Winux 10 "Penguin"\n  \\__/     Host: Imaginary PC 9000\n           Uptime: ${Math.max(1,Math.round((Date.now()-start)/60000))} min\n           Shell: wsh 0.1\n           Memory: 640 KB / 64 GB`,
@@ -738,35 +762,16 @@ ping:async a=>{const h=a[0]||'localhost';pr('PING '+h+' ...');for(let i=0;i<3;i+
 hack:async()=>{for(const l of['Connecting to the mainframe...','Bypassing firewall (it said yes)...','Downloading the internet... 37%','Access granted. Nothing happened.']){await sleep(500);pr(l)}return ''},
 virus:a=>{if(a[0]==='run'&&VIRUSES[a[1]]){startInstall(a[1]);return 'Launching installer for '+a[1]+'...'}return 'Pretend viruses: '+Object.keys(VIRUSES).join(', ')+'\nRun one with: virus run <name>'},
 usb:async()=>{play('USBConnect');pr('USB device connected.');await sleep(1800);play('USBDisconnect');pr('USB device removed.');await sleep(1200);play('USBError');return 'USB device malfunctioned. Classic.'},sleep:()=>{setTimeout(goSleep,300);return 'Sleeping...'},reboot:()=>{restart();return 'Rebooting...'},shutdown:()=>{shutdown();return 'Bye.'}};
+Object.assign(CM,TF);
 async function run(line){const p=line.trim().split(/\s+/),c=p[0];if(!c)return;
 if(c==='clear'){out.textContent='';return}
 if(c==='sudo'){pr('guest is not in the sudoers file. This incident will be reported to nobody.');return}
 if(CM[c]){const r=await CM[c](p.slice(1));if(r)pr(r)}else pr(c+': command not found. Try "help".')}
-inp.addEventListener('keydown',async e=>{if(e.key==='Enter'){const v=inp.value;inp.value='';pr('guest@winux:~$ '+v);if(v.trim()){hist.push(v);hi=hist.length}await run(v)}
+inp.addEventListener('keydown',async e=>{if(e.key==='Enter'){const v=inp.value;inp.value='';pr(psTxt()+' '+v);if(v.trim()){hist.push(v);hi=hist.length}await run(v)}
 else if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi]}else if(e.key==='ArrowDown'){inp.value=hi<hist.length-1?hist[++hi]:'';hi=Math.min(hi,hist.length)}});
 el.addEventListener('click',()=>{if(!getSelection().toString())inp.focus()});
 pr('Winux 10 Terminal 0.1. Type "help".');
 const w=createWindow({title:'Terminal',icon:'terminal',w:560,h:360,node:el});setTimeout(()=>inp.focus(),50);return w}
-function appImage(name){
-const c=document.createElement('canvas');c.width=360;c.height=260;c.style.cssText='width:100%;height:100%;object-fit:contain;background:#111';const x=c.getContext('2d');
-let s=0;for(const ch of name)s=(s*31+ch.charCodeAt(0))%360;
-const g=x.createLinearGradient(0,0,360,260);g.addColorStop(0,`hsl(${s},70%,60%)`);g.addColorStop(1,`hsl(${(s+80)%360},70%,35%)`);x.fillStyle=g;x.fillRect(0,0,360,260);
-if(name.startsWith('cat')){x.fillStyle='#f0a050';x.beginPath();x.arc(180,140,70,0,7);x.fill();[[125,95,150,55,170,100],[235,95,210,55,190,100]].forEach(t=>{x.beginPath();x.moveTo(t[0],t[1]);x.lineTo(t[2],t[3]);x.lineTo(t[4],t[5]);x.fill()});
-x.fillStyle='#222';[155,205].forEach(a=>{x.beginPath();x.arc(a,130,8,0,7);x.fill()});x.fillRect(176,150,8,6);x.strokeStyle='#222';x.lineWidth=2;[[-1,0],[-1,10],[1,0],[1,10]].forEach(([d,o])=>{x.beginPath();x.moveTo(180+d*15,158+o/2);x.lineTo(180+d*65,152+o);x.stroke()})}
-else{for(let i=0;i<7;i++){x.fillStyle=`hsla(${(s+i*40)%360},80%,70%,.45)`;x.beginPath();x.arc(50+i*43,60+((i*53)%140),30+i*5,0,7);x.fill()}}
-return createWindow({title:name+' - Viewer',icon:'img',w:420,h:320,node:c})}
-function openFile(f){if(state.infected.has('ransom')){warnSound();toast('Encrypted','This file is locked by WannaBanana (pretend).');return}if(f.k==='txt')appNotepad(f.c,f.n);else if(f.k==='img')appImage(f.n);else if(f.k==='exe'){
-const el=mk(`<div class="pbody">${svg('warn',34)}<div><b>Winux can't verify this program.</b><p style="margin:6px 0 10px">${esc(f.n)} wants to run. Looks suspicious, honestly.</p><div class="row"><button class="sbtn" data-r="0">Cancel</button><button class="sbtn" data-r="1">Run anyway</button></div></div></div>`);
-play('UserAccountControl');const w=createWindow({title:'Run program?',icon:'warn',w:380,h:170,node:el,noMax:true});
-el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;w.close();if(b.dataset.r==='1')startInstall(f.v)})}}
-function appFiles(start){
-const el=mk(`<div class="app fl"><aside></aside><main></main></div>`);let cur=start||'Documents';
-function paint(){$('aside',el).innerHTML=Object.keys(FS).map(d=>`<button class="${d===cur?'on':''}" data-d="${d}">${d}</button>`).join('')+(cur==='Recycle Bin'?'<button data-e="1">Empty bin</button>':'');
-$('main',el).innerHTML=FS[cur].length?FS[cur].map((f,i)=>`<button class="fi" data-i="${i}">${svg(state.infected.has('ransom')?'skull':f.k,38)}<span>${esc(state.infected.has('ransom')?f.n+'.banana':f.n)}</span></button>`).join(''):'<p style="color:#5d6b80;grid-column:1/-1">This folder is empty.</p>'}
-el.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),em=e.target.closest('[data-e]'),i=e.target.closest('[data-i]');
-if(d){cur=d.dataset.d;paint()}else if(em){FS['Recycle Bin']=[];paint();toast('Files','Recycle Bin emptied.')}
-else if(i&&(e.detail>=2||matchMedia('(pointer:coarse)').matches))openFile(FS[cur][+i.dataset.i])});
-paint();return createWindow({title:'Files',icon:'files',w:620,h:400,node:el})}
 function appSettings(){
 const el=mk(`<div class="app pane"><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Wallpapers you upload stay in this browser. They are never uploaded anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
 const p1=$('#sw1',el),p2=$('#sw2',el);
@@ -781,7 +786,7 @@ wup.onchange=async()=>{const f=wup.files[0];wup.value='';if(!f)return;const i=aw
 const sd=()=>{dk.checked=!!prefs.dark},sb2=()=>{bs.textContent='Battery: '+batText()};darkSubs.add(sd);batSubs.add(sb2);sb2();
 return createWindow({title:'Settings',icon:'settings',w:540,h:520,node:el,onclose:()=>{darkSubs.delete(sd);batSubs.delete(sb2)}})}
 function appWelcome(){
-const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
+const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Your files are real: make, edit and delete them in <b>Files</b> and <b>Notepad</b>, and drag icons around the desktop. Snip your screen with <b>Snipping Tool</b>.</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
 el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openApp(b.dataset.o)});
 return createWindow({title:'Welcome',icon:'welcome',w:460,h:380,node:el})}
 function appShield(){
@@ -795,8 +800,8 @@ return createWindow({title:'Winux Shield',icon:'shield',w:460,h:300,node:el,clas
 /* ---------- more apps ---------- */
 let uidc=0;
 const cpuLoad=()=>Math.min(100,Math.round(6+Math.random()*7+state.infected.size*14+(state.load||0)));
-function appPaint(){
-const el=mk(`<div class="app paint"><div class="np-bar"><span class="pcols"></span><input type="range" min="2" max="40" value="6" aria-label="Brush size"><button class="sbtn" data-a="e">Eraser</button><button class="sbtn" data-a="c">Clear</button></div><div class="pcv"><canvas></canvas></div></div>`);
+function appPaint(node){let fnode=node||null;
+const el=mk(`<div class="app paint"><div class="np-bar"><button class="sbtn" data-a="open">Open</button><button class="sbtn" data-a="save">Save</button><button class="sbtn" data-a="saveas">Save as</button><span class="pcols"></span><input type="range" min="2" max="40" value="6" aria-label="Brush size"><button class="sbtn" data-a="e">Eraser</button><button class="sbtn" data-a="c">Clear</button></div><div class="pcv"><canvas></canvas></div></div>`);
 const cols=['#111827','#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7'];let col=cols[0],size=6,erase=false;
 cols.forEach(c=>{const b=mk(`<button class="cdot" aria-label="Colour ${c}" style="background:${c}"></button>`);b.onclick=()=>{col=c;erase=false};$('.pcols',el).append(b)});
 const cv=$('canvas',el),box=$('.pcv',el),ctx=cv.getContext('2d');
@@ -808,8 +813,11 @@ cv.addEventListener('pointerdown',e=>{d=true;[lx,ly]=pos(e);cv.setPointerCapture
 cv.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pos(e);ctx.strokeStyle=erase?'#fff':col;ctx.lineWidth=size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();lx=x;ly=y});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>d=false));
 $('input',el).oninput=e=>size=+e.target.value;
-el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='c'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}else erase=true});
-const w=createWindow({title:'Paint',icon:'paint',w:640,h:460,node:el});setTimeout(fit,30);return w}
+async function loadPic(n){try{const im=await loadImg(n.b);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const k=Math.min(cv.width/im.naturalWidth,cv.height/im.naturalHeight,1),iw=im.naturalWidth*k,ih=im.naturalHeight*k;ctx.drawImage(im,(cv.width-iw)/2,(cv.height-ih)/2,iw,ih);fnode=n;setTitle(w,n.n+' - Paint')}catch(e){toast('Paint','Could not open that picture.',3200,'USBError')}}
+async function savePic(as){const blob=await toPng(cv);if(!blob)return;if(fnode&&!as&&VFS.has(fnode.id)&&fnode.p!=='trash'){await vWrite(fnode.id,{b:blob});toast('Paint','Saved "'+fnode.n+'".',2400);return}
+const r=await vPick('save',{kinds:['img'],start:'pictures',name:fnode?fnode.n:'drawing.png'});if(!r)return;let nm=r.name;if(!/\.png$/i.test(nm))nm=nm.replace(/\.[a-z0-9]+$/i,'')+'.png';const ex=vKids(r.pid).find(n=>n.k==='img'&&n.n.toLowerCase()===nm.toLowerCase());if(ex){await vWrite(ex.id,{b:blob});fnode=ex}else fnode=await vNew(r.pid,{n:nm,k:'img',b:blob});setTitle(w,fnode.n+' - Paint');toast('Paint','Saved "'+fnode.n+'" in '+vName(fnode.p)+'.',2800)}
+el.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='c'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}else if(a==='open'){const r=await vPick('open',{kinds:['img'],start:'pictures'});if(r)loadPic(VFS.get(r.id))}else if(a==='save')savePic(false);else if(a==='saveas')savePic(true);else erase=true});
+const w=createWindow({title:'Paint',icon:'paint',w:700,h:480,node:el});setTimeout(()=>{fit();if(node)loadPic(node)},40);return w}
 function appSnake(){
 const el=mk(`<div class="app snk"><div class="sinfo"><b>Score <span class="sc">0</span></b><span>Arrows, WASD, swipe or buttons</span></div><canvas width="320" height="320" tabindex="0" aria-label="Snake game"></canvas><div class="dpad"><button class="u" data-d="u" aria-label="Up">&#9650;</button><button class="l" data-d="l" aria-label="Left">&#9664;</button><button class="d" data-d="d" aria-label="Down">&#9660;</button><button class="r" data-d="r" aria-label="Right">&#9654;</button></div><button class="sbtn" data-a="r">Restart</button></div>`);
 const cv=$('canvas',el),x=cv.getContext('2d'),N=16,S=20;let sn,dir,nd,food,score,alive;
@@ -1081,8 +1089,8 @@ const prefs=(()=>{let p={};try{p=JSON.parse(localStorage.getItem(PK)||'{}')||{}}
 const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}};
 const fmtDate=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())};
 /* IndexedDB (falls back to memory) */
-const DB={h:null,mem:{photos:[],walls:[]},
-open(){if(!this.h)this.h=new Promise(res=>{try{const r=indexedDB.open('winux10',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('photos',{keyPath:'id'});d.createObjectStore('walls',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});return this.h},
+const DB={h:null,mem:{photos:[],walls:[],fs:[]},
+open(){if(!this.h)this.h=new Promise(res=>{try{const r=indexedDB.open('winux10',2);r.onupgradeneeded=()=>{const d=r.result;['photos','walls','fs'].forEach(x=>{if(!d.objectStoreNames.contains(x))d.createObjectStore(x,{keyPath:'id'})})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});return this.h},
 async all(s){const d=await this.open();if(!d)return this.mem[s].slice();return new Promise(res=>{try{const q=d.transaction(s).objectStore(s).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res(this.mem[s].slice())}catch(e){res(this.mem[s].slice())}})},
 async put(s,o){const m=this.mem[s],i=m.findIndex(x=>x.id===o.id);if(i<0)m.push(o);else m[i]=o;const d=await this.open();if(!d)return;return new Promise(res=>{try{const t=d.transaction(s,'readwrite');t.objectStore(s).put(o);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})},
 async del(s,id){this.mem[s]=this.mem[s].filter(x=>x.id!==id);const d=await this.open();if(!d)return;return new Promise(res=>{try{const t=d.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}};
@@ -1094,9 +1102,9 @@ async function fitImage(blob,mw,mh,q){const i=await loadImg(blob),s=Math.min(1,m
 /* saving to the real device (downloads capability, with a plain-link fallback) */
 let DL=null;
 try{if(window.claude&&window.claude.use)Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d||null}).catch(()=>{})}catch(e){}
-async function saveFile(name,blob){
+async function saveFile(name,blob){markDlg();
 if(DL){try{await DL.save({filename:name,data:blob});toast('Saved to your device','"'+name+'" was handed to your browser. Nothing was uploaded.',5200,'Notification');return true}
-catch(e){const c=e&&e.code;const m={declined:'Save cancelled.',rate_limited:'A save prompt is already open. Try again in a moment.',host_unavailable:'This app cannot save files. Open the page in a browser to save.',too_large:'That file is too large.'}[c]||'Saving is not available in this view.';toast('Not saved',m,4800,'USBError');return false}}
+catch(e){const c=e&&e.code;const m={declined:'Save cancelled.',rate_limited:'A save prompt is already open. Try again in a moment.',host_unavailable:'This app cannot save files. Open the page in a browser to save.',rejected_extension:'That file type cannot be saved from here.',too_large:'That file is too large.'}[c]||'Saving is not available in this view.';toast('Not saved',m,4800,'USBError');return false}}
 try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saving...','If nothing downloads, this view blocks saving. Open the page in a browser tab.',5200);return true}catch(e){toast('Not saved','Saving is not available in this view.',4800,'USBError');return false}}
 /* ---------- dark mode ---------- */
 function setDark(on,quiet){prefs.dark=!!on;savePrefs();$('#os').classList.toggle('dark',!!on);updateTray();darkSubs.forEach(f=>f());if(!quiet)play('Notification',.5,300)}
@@ -1161,7 +1169,7 @@ function setMsg(h){msg.innerHTML=h;msg.hidden=!h}
 function useFallback(why){fallback=true;stop();vid.hidden=true;shut.className='shutter file';shut.textContent=mode>1?'Add pictures':'Take / choose picture';shut.disabled=false;
 setMsg(`<b>Live camera is not available here</b><span>${esc(why)}</span><span>You can still use your device's camera: ${mode>1?'add up to 4 pictures':'take or pick a picture'} and turn it into a photo booth ${mode>1?'strip':'shot'}.</span><div class="row"><button class="sbtn" id="mfc" style="background:#fff;color:#111">Use device camera</button><button class="sbtn" id="mfp" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">Choose from files</button></div><button class="sbtn" id="mretry" style="background:none;color:#9fb3d9;border:0;text-decoration:underline">Try the live camera again</button>`);
 $('#mfc',el).onclick=()=>fcam.click();$('#mfp',el).onclick=()=>fpick.click();$('#mretry',el).onclick=()=>startCam()}
-async function startCam(){fallback=false;vid.hidden=false;shut.className='shutter';shut.textContent='';setMsg('<b>Starting camera...</b><span>Your browser may ask for permission.</span>');
+async function startCam(){markDlg();fallback=false;vid.hidden=false;shut.className='shutter';shut.textContent='';setMsg('<b>Starting camera...</b><span>Your browser may ask for permission.</span>');
 try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser or view does not offer camera access.');
 const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});
 if(closed){s.getTracks().forEach(t=>t.stop());return}stream=s;vid.srcObject=s;try{await vid.play()}catch(e){}vid.style.filter=CAMFX.find(f=>f[0]===fx)[2];setMsg('');live.hidden=false;shut.disabled=false}
@@ -1365,18 +1373,284 @@ function teardown(){roomUnsub&&roomUnsub();roomUnsub=null;unsubs.forEach(u=>{try
 start();
 return createWindow({title:'Winux Chat',icon:'chat',w:720,h:520,node:el,onclose:()=>{closed=true;teardown()}})}
 Object.assign(APPMAP,{chat:appChat});
+/* ================= Winux file system (saved in this browser) ================= */
+const VFS=new Map(),fsSubs=new Set();let vClip={ids:[],cut:false};
+const vNotify=()=>fsSubs.forEach(f=>{try{f()}catch(e){}});
+const vPut=n=>{n.m=Date.now();return DB.put('fs',n)};
+const vKind=name=>{const e=(String(name).split('.').pop()||'').toLowerCase();return /^(txt|md|json|csv|log|js|css|html|htm|xml|ini|cfg|yml|yaml|bat|sh|py)$/.test(e)?'txt':/^(png|jpe?g|gif|webp|bmp|avif|svg)$/.test(e)?'img':'file'};
+const vKids=pid=>[...VFS.values()].filter(n=>n.p===pid&&!n.hid).sort((a,b)=>(a.k==='dir'?0:1)-(b.k==='dir'?0:1)||a.n.localeCompare(b.n,undefined,{numeric:true,sensitivity:'base'}));
+function vUnique(pid,name,skip){const sib=[...VFS.values()].filter(n=>n.p===pid&&n.id!==skip).map(n=>n.n.toLowerCase());if(!sib.includes(name.toLowerCase()))return name;const i=name.lastIndexOf('.'),b=i>0?name.slice(0,i):name,x=i>0?name.slice(i):'';for(let k=2;;k++){const t=b+' ('+k+')'+x;if(!sib.includes(t.toLowerCase()))return t}}
+const vClean=s=>String(s||'').replace(/[\\\/:*?"<>|\u0000-\u001f]/g,'').trim().slice(0,60);
+async function vNew(pid,o){const n={id:o.id||newId(),p:pid,n:vUnique(pid,vClean(o.n)||'Untitled'),k:o.k,c:o.c,b:o.b,v:o.v,sys:o.sys,hid:o.hid,ct:Date.now(),s:o.k==='txt'?String(o.c||'').length:(o.b&&o.b.size)||0};VFS.set(n.id,n);vNotify();await vPut(n);return n}
+async function vWrite(id,o){const n=VFS.get(id);if(!n)return;if(o.c!==undefined){n.c=o.c;n.s=String(o.c).length}if(o.b){n.b=o.b;n.s=o.b.size;thumbDrop(id)}VFS.set(id,n);vNotify();await vPut(n)}
+async function vRename(id,name){const n=VFS.get(id),nm=vClean(name);if(!n||n.sys||!nm)return false;n.n=vUnique(n.p,nm,id);vNotify();await vPut(n);return true}
+const vInside=(id,anc)=>{for(let n=VFS.get(id);n;n=VFS.get(n.p)){if(n.id===anc)return true}return false};
+async function vMove(id,pid){const n=VFS.get(id);if(!n||n.sys||id===pid||(pid!=='root'&&!VFS.has(pid))||vInside(pid,id))return false;n.p=pid;n.n=vUnique(pid,n.n,id);delete n.op;vNotify();await vPut(n);return true}
+async function vTrash(id){const n=VFS.get(id);if(!n||n.sys)return;n.op=n.p;n.p='trash';n.n=vUnique('trash',n.n,id);thumbDrop(id);vNotify();await vPut(n)}
+async function vRestore(id){const n=VFS.get(id);if(!n)return;const t=VFS.get(n.op);n.p=t&&t.p!=='trash'?n.op:'documents';delete n.op;n.n=vUnique(n.p,n.n,id);vNotify();await vPut(n)}
+async function vPurge(id){const kids=[...VFS.values()].filter(x=>x.p===id);for(const k of kids)await vPurge(k.id);VFS.delete(id);thumbDrop(id);await DB.del('fs',id)}
+async function vCopy(id,pid){const n=VFS.get(id);if(!n)return;const c=await vNew(pid,{n:n.n,k:n.k,c:n.c,b:n.b,v:n.v});if(n.k==='dir')for(const k of vKids(id))await vCopy(k.id,c.id);return c}
+async function vEmptyTrash(){for(const k of vKids('trash'))await vPurge(k.id);vNotify()}
+const thumbs=new Map();
+function thumbURL(n){if(!n.b)return null;let u=thumbs.get(n.id);if(!u){u=URL.createObjectURL(n.b);thumbs.set(n.id,u)}return u}
+function thumbDrop(id){const u=thumbs.get(id);if(u){URL.revokeObjectURL(u);thumbs.delete(id)}}
+const vName=id=>id==='root'?'Home':id==='trash'?'Recycle Bin':(VFS.get(id)||{n:'?'}).n;
+const vChain=id=>{const a=[];for(let n=VFS.get(id);n;n=VFS.get(n.p))a.unshift(n);return a};
+const vSize=n=>{const s=n.s||0;return s>1048576?(s/1048576).toFixed(1)+' MB':s>1024?Math.round(s/1024)+' KB':s+' B'};
+function genPic(name){const c=document.createElement('canvas');c.width=480;c.height=340;const x=c.getContext('2d');let s=0;for(const ch of name)s=(s*31+ch.charCodeAt(0))%360;
+const g=x.createLinearGradient(0,0,480,340);g.addColorStop(0,`hsl(${s},70%,60%)`);g.addColorStop(1,`hsl(${(s+80)%360},70%,35%)`);x.fillStyle=g;x.fillRect(0,0,480,340);
+if(name.startsWith('cat')){x.fillStyle='#f0a050';x.beginPath();x.arc(240,185,90,0,7);x.fill();[[170,125,200,70,225,130],[310,125,280,70,255,130]].forEach(t=>{x.beginPath();x.moveTo(t[0],t[1]);x.lineTo(t[2],t[3]);x.lineTo(t[4],t[5]);x.fill()});x.fillStyle='#222';[205,275].forEach(a=>{x.beginPath();x.arc(a,172,10,0,7);x.fill()});x.fillRect(235,198,10,8)}
+else{for(let i=0;i<7;i++){x.fillStyle=`hsla(${(s+i*40)%360},80%,70%,.45)`;x.beginPath();x.arc(65+i*58,80+((i*53)%180),40+i*6,0,7);x.fill()}}return c}
+async function vSeed(){const D=(id,n)=>vNew('root',{id,n,k:'dir',sys:1});await D('desktop','Desktop');await D('documents','Documents');await D('downloads','Downloads');await D('pictures','Pictures');await vNew('root',{id:'trash',n:'Recycle Bin',k:'dir',sys:1,hid:1});
+const T=(p,n,c)=>vNew(p,{n,k:'txt',c});
+await T('desktop','readme.txt','Welcome to Winux 10! Everything here is pretend, including the viruses.\n\nYour files are real though: they are saved in this browser. Double-click a text file to edit it.');
+await T('documents','resume_final_FINAL_v7.txt','RESUME (FINAL v7)\n\nSkills: pressing Ctrl+S nervously, turning things off and on again, opening 40 tabs.\nExperience: 10 years of "it works on my machine".');
+await T('documents','todo.txt','TODO\n[x] Install Winux\n[ ] Do not download anything called free_ram\n[ ] Touch grass');
+await T('documents','diary.txt','Dear diary, today I opened Surfy and nothing bad happened. Yet.');
+const X=[['definitely_not_a_virus.exe','banana'],['free_ram_16TB.exe','popups'],['graphics_driver_v9.exe','glitch'],['red_pill_setup.exe','matrix'],['DO_NOT_RUN.exe','bsod'],['WEMZ.exe','wemz'],['meltdown_screensaver.exe','melt'],['gravity_patch.exe','gravity'],['mirror_driver.exe','flip'],['run_me.sh','forkbomb'],['invoice_final.exe','ransom'],['APOCALYPSE.exe','apocalypse']];
+for(const[n,v]of X)await vNew('downloads',{n,k:'exe',v});
+for(const n of['cat.png','sunset.png','meme_v2.png'])await vNew('pictures',{n,k:'img',b:await toPng(genPic(n))});
+const h=await T('trash','homework_final.txt','The dog ate my homework. Then it was recycled.');h.op='documents';await vPut(h);
+const m=await vNew('trash',{n:'old_meme.png',k:'img',b:await toPng(genPic('old_meme.png'))});m.op='pictures';await vPut(m)}
+const toPng=cv=>new Promise(r=>cv.toBlob(b=>r(b),'image/png'));
+async function vfsInit(){try{const all=await DB.all('fs');if(!all.length)await vSeed();else all.forEach(n=>VFS.set(n.id,n));if(!VFS.has('trash'))await vNew('root',{id:'trash',n:'Recycle Bin',k:'dir',sys:1,hid:1});[['desktop','Desktop'],['documents','Documents'],['downloads','Downloads'],['pictures','Pictures']].forEach(([id,n])=>{if(!VFS.has(id))vNew('root',{id,n,k:'dir',sys:1})})}catch(e){}vNotify()}
+/* ---- import / export ---- */
+async function importFiles(files,pid){let n=0,skip=0;for(const f of files){if(f.size>25e6){skip++;continue}const k=vKind(f.name);try{if(k==='txt'&&f.size<2e6)await vNew(pid,{n:f.name,k:'txt',c:await f.text()});else if(k==='img')await vNew(pid,{n:f.name,k:'img',b:f});else await vNew(pid,{n:f.name,k:'file',b:f});n++}catch(e){skip++}}
+toast('Files',n?'Imported '+n+(n===1?' file':' files')+' into '+vName(pid)+'. They stay in this browser.':'Nothing was imported.',4200,n?'Notification':'USBError');if(skip)toast('Files',skip+' file'+(skip>1?'s were':' was')+' skipped (over 25 MB or unreadable).',4200)}
+function exportNode(n){if(!n||n.k==='dir'){toast('Files','Folders cannot be saved to your device. Export files one at a time.',4200);return}let name=n.n,blob;
+if(n.k==='txt'){blob=new Blob([n.c||''],{type:'text/plain'});if(!/\.(txt|md|json|csv|html|svg)$/i.test(name))name+='.txt'}else if(n.b)blob=n.b;else{toast('Files','This item has nothing to export.',3200);return}saveFile(name,blob)}
+/* ---- small dialogs ---- */
+function dlgWin(title,node,w,h,onclose){return createWindow({title,icon:'files',w,h,node,noMax:true,noTask:true,className:'dlg',onclose})}
+function askName(title,label,def){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);w.close()};const el=mk(`<form class="app pane dq"><label>${esc(label)}</label><input type="text" maxlength="60" aria-label="${esc(label)}"><div class="row"><button type="button" class="sbtn" data-x="1">Cancel</button><button class="btn">OK</button></div></form>`);const i=$('input',el);i.value=def||'';
+el.onsubmit=e=>{e.preventDefault();fin(i.value)};el.addEventListener('click',e=>{if(e.target.closest('[data-x]'))fin(null)});const w=dlgWin(title,el,360,170,()=>{if(!done){done=true;res(null)}});setTimeout(()=>{i.focus();const d=i.value.lastIndexOf('.');i.setSelectionRange(0,d>0?d:i.value.length)},60)})}
+function askYes(title,msg,ok){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);w.close()};const el=mk(`<div class="app pane dq"><p style="margin:0;line-height:1.5">${esc(msg)}</p><div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">${esc(ok||'OK')}</button></div></div>`);el.addEventListener('click',e=>{if(e.target.closest('[data-ok]'))fin(true);else if(e.target.closest('[data-x]'))fin(false)});const w=dlgWin(title,el,380,170,()=>{if(!done){done=true;res(false)}})})}
+/* open / save picker */
+function vPick(mode,o){o=o||{};return new Promise(res=>{let cur=o.start||'documents',sel=null,done=false;const save=mode==='save';
+const el=mk(`<div class="app pane vd"><div class="vd-path"></div><div class="vd-list"></div>${save?'<input type="text" class="vd-name" maxlength="60" aria-label="File name" placeholder="File name">':''}<div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">${save?'Save':'Open'}</button></div></div>`);
+const nm=$('.vd-name',el),ok=$('[data-ok]',el);if(nm)nm.value=o.name||'';
+const fin=v=>{if(done)return;done=true;res(v);w.close()};
+function paint(){$('.vd-path',el).innerHTML='';const ch=[['root','Home'],...vChain(cur).map(n=>[n.id,n.n])];ch.forEach(([id,n],i)=>{const b=document.createElement('button');b.className='sbtn';b.textContent=n;b.dataset.go=id;$('.vd-path',el).append(b)});
+const L=$('.vd-list',el);L.innerHTML='';vKids(cur).filter(n=>n.k==='dir'||!o.kinds||o.kinds.includes(n.k)).forEach(n=>{const b=document.createElement('button');b.className='vd-row'+(sel===n.id?' on':'');b.dataset.id=n.id;b.innerHTML=svg(n.k==='dir'?'files':n.k,22)+'<span></span>';$('span',b).textContent=n.n;L.append(b)});if(!L.children.length)L.innerHTML='<p class="st" style="padding:10px">Nothing here.</p>';
+const ex=save&&nm&&nm.value.trim()?vKids(cur).find(n=>n.k!=='dir'&&n.n.toLowerCase()===vClean(nm.value).toLowerCase()):null;ok.textContent=save?(ex?'Replace':'Save'):'Open'}
+el.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),r=e.target.closest('.vd-row');if(e.target.closest('[data-x]'))return fin(null);
+if(g){cur=g.dataset.go;sel=null;paint();return}
+if(r){const n=VFS.get(r.dataset.id);if(n.k==='dir'){cur=n.id;sel=null;paint()}else{sel=n.id;if(save&&nm)nm.value=n.n;paint();if(e.detail>=2&&!save)fin({id:n.id})}return}
+if(e.target.closest('[data-ok]')){if(save){const name=vClean(nm.value);if(!name){nm.focus();return}const ex=vKids(cur).find(n=>n.k!=='dir'&&n.n.toLowerCase()===name.toLowerCase());fin({pid:cur,name,existing:ex||null})}else if(sel)fin({id:sel})}});
+if(nm)nm.addEventListener('input',paint);const w=dlgWin(save?'Save as':'Open',el,440,380,()=>{if(!done){done=true;res(null)}});paint()})}
+const setTitle=(w,t)=>{if(!w)return;const tt=$('.tt',w.el);tt&&(tt.textContent=t);w.tb&&$('span',w.tb)&&($('span',w.tb).textContent=t)};
+/* ---- open things ---- */
+const ransomed=n=>state.infected.has('ransom')&&n.k!=='dir';
+const dispName=n=>ransomed(n)?n.n+'.banana':n.n;
+function openNode(n){if(!n)return;if(ransomed(n)){warnSound();toast('Encrypted','This file is locked by WannaBanana (pretend).');return}
+if(n.k==='dir')appFiles(n.id);else if(n.k==='txt')appNotepad(n);else if(n.k==='img')appImage(n);
+else if(n.k==='exe'){const el=mk(`<div class="pbody">${svg('warn',34)}<div><b>Winux can't verify this program.</b><p style="margin:6px 0 10px">${esc(n.n)} wants to run. Looks suspicious, honestly.</p><div class="row"><button class="sbtn" data-r="0">Cancel</button><button class="sbtn" data-r="1">Run anyway</button></div></div></div>`);
+play('UserAccountControl');const w=createWindow({title:'Run program?',icon:'warn',w:380,h:170,node:el,noMax:true});el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;w.close();if(b.dataset.r==='1')startInstall(n.v)})}
+else toast('Files',"Winux can't open \""+n.n+'". You can export it to your device instead.',4600)}
+/* ---- Notepad (real files) ---- */
+function appNotepad(arg){let node=arg&&typeof arg==='object'?arg:null,dirty=false,w=null;
+const el=mk(`<div class="app"><div class="np-bar"><button class="sbtn" data-a="new">New</button><button class="sbtn" data-a="open">Open</button><button class="sbtn" data-a="save">Save</button><button class="sbtn" data-a="saveas">Save as</button><label><input type="checkbox" checked> Word wrap</label></div><textarea spellcheck="false" aria-label="Text editor"></textarea><div class="np-stat"></div></div>`);
+const ta=$('textarea',el),st=$('.np-stat',el);ta.value=node?(node.c||''):(typeof arg==='string'?arg:'');
+const ttl=()=>(node?node.n:'Untitled')+(dirty?' *':'')+' - Notepad';
+const up=()=>{st.textContent=ta.value.length+' characters'+(node?' \u00b7 '+vName(node.p):' \u00b7 not saved yet')+(dirty?' \u00b7 unsaved changes':'');setTitle(w,ttl())};
+ta.addEventListener('input',()=>{dirty=true;up()});$('input',el).onchange=e=>ta.style.whiteSpace=e.target.checked?'pre-wrap':'pre';
+async function saveAs(){const r=await vPick('save',{kinds:['txt'],start:node?node.p:'documents',name:node?node.n:'Untitled.txt'});if(!r)return false;let name=r.name;if(!/\.[a-z0-9]+$/i.test(name))name+='.txt';
+const ex=vKids(r.pid).find(n=>n.k!=='dir'&&n.n.toLowerCase()===name.toLowerCase());if(ex){if(ex.k!=='txt'){toast('Notepad','That name belongs to a different kind of file.',3800,'USBError');return false}await vWrite(ex.id,{c:ta.value});node=ex}else node=await vNew(r.pid,{n:name,k:'txt',c:ta.value});dirty=false;up();toast('Notepad','Saved "'+node.n+'" in '+vName(node.p)+'.',2800);return true}
+async function save(){if(!node||!VFS.has(node.id)||node.p==='trash')return saveAs();await vWrite(node.id,{c:ta.value});dirty=false;up();toast('Notepad','Saved "'+node.n+'".',2200);return true}
+ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}});
+el.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='new'){if(dirty&&!await askYes('Notepad','Discard your unsaved changes?','Discard'))return;node=null;ta.value='';dirty=false;up()}
+else if(a==='open'){const r=await vPick('open',{kinds:['txt'],start:node?node.p:'documents'});if(r){const n=VFS.get(r.id);if(n){node=n;ta.value=n.c||'';dirty=false;up()}}}
+else if(a==='save')save();else saveAs()});
+w=createWindow({title:ttl(),icon:'notepad',w:540,h:380,node:el});up();return w}
+/* ---- picture viewer ---- */
+function appImage(n){const el=mk(`<div class="app vimg"><div class="vimg-v"><img alt=""></div><div class="cam-res"><button class="sbtn" data-a="paint">Edit in Paint</button><button class="sbtn" data-a="wall">Set as wallpaper</button><button class="sbtn" data-a="exp">Save to device</button></div></div>`);
+const im=$('img',el);im.alt=n.n;const u=URL.createObjectURL(n.b);im.src=u;
+el.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='paint')appPaint(n);else if(a==='exp')exportNode(n);else{const i=await addWallFromBlob(n.b);if(i>=0)toast('Wallpaper set','Your picture is now the desktop background.',3200,'Notification')}});
+return createWindow({title:n.n+' - Viewer',icon:'img',w:520,h:420,node:el,onclose:()=>URL.revokeObjectURL(u)})}
+/* ---- Files app ---- */
+function appFiles(start){
+const el=mk(`<div class="app vf" tabindex="-1"><div class="vf-bar"><button class="sbtn" data-a="back" aria-label="Back">&#8592;</button><button class="sbtn" data-a="up" aria-label="Up one folder">&#8593;</button><div class="vf-crumbs"></div><button class="sbtn" data-a="nf">New folder</button><button class="sbtn" data-a="nt">New text file</button><button class="sbtn" data-a="imp">Import</button></div><div class="vf-body"><aside></aside><main class="vf-grid" tabindex="0"></main></div><div class="vf-status"></div><div class="vf-menu" hidden></div><input type="file" multiple hidden></div>`);
+let cur=start==='Recycle Bin'?'trash':(start&&(VFS.has(start)||start==='root'))?start:'documents',hist=[],sel=new Set(),last=null;
+const grid=$('.vf-grid',el),menu=$('.vf-menu',el),fin=$('input[type=file]',el);
+const items=()=>vKids(cur);const inTrash=()=>cur==='trash'||vInside(cur,'trash');
+function go(id,push){if(push!==false)hist.push(cur);cur=id;sel.clear();paint()}
+function paint(){if(cur!=='root'&&!VFS.has(cur))cur='root';
+const bc=$('.vf-crumbs',el);bc.innerHTML='';[['root','Home'],...vChain(cur).map(n=>[n.id,n.n])].forEach(([id,n],i)=>{if(i)bc.append(document.createTextNode('\u203a'));const b=document.createElement('button');b.textContent=n;b.dataset.go=id;bc.append(b)});
+const places=[['desktop','Desktop'],['documents','Documents'],['downloads','Downloads'],['pictures','Pictures'],['trash','Recycle Bin']];$('aside',el).innerHTML='<button data-go="root" class="'+(cur==='root'?'on':'')+'">Home</button>'+places.map(([id,n])=>`<button data-go="${id}" data-drop="${id}" class="${cur===id?'on':''}">${n}</button>`).join('')+(inTrash()?'<button data-a="empty">Empty bin</button>':'');
+grid.innerHTML='';const L=items();L.forEach(n=>{const b=document.createElement('button');b.className='vi'+(sel.has(n.id)?' sel':'')+(vClip.cut&&vClip.ids.includes(n.id)?' cut':'');b.dataset.id=n.id;b.draggable=!inTrash();if(n.k==='dir')b.dataset.drop=n.id;
+const ic=ransomed(n)?svg('skull',46):(n.k==='img'&&n.b?'<img class="th" alt="">':svg(n.k==='dir'?'files':n.k,46));b.innerHTML=ic+'<span></span>';$('span',b).textContent=dispName(n);const t=$('img.th',b);if(t)t.src=thumbURL(n);grid.append(b)});
+if(!L.length)grid.append(mk(`<p class="st" style="grid-column:1/-1;padding:14px">${inTrash()?'The Recycle Bin is empty.':'This folder is empty. Right-click for options, or drop files here.'}</p>`));
+const s=sel.size,one=s===1?VFS.get([...sel][0]):null;$('.vf-status',el).textContent=s?(one?one.n+(one.k!=='dir'?' \u00b7 '+vSize(one):''):s+' selected'):L.length+(L.length===1?' item':' items')}
+fsSubs.add(paint);
+/* actions */
+const clipSet=cut=>{vClip={ids:[...sel],cut};paint()};
+async function paste(){if(inTrash()||!vClip.ids.length)return;for(const id of vClip.ids){if(vClip.cut)await vMove(id,cur);else await vCopy(id,cur)}if(vClip.cut)vClip={ids:[],cut:false}}
+async function del(){const ids=[...sel].filter(id=>VFS.get(id)&&!VFS.get(id).sys);if(!ids.length)return;
+if(inTrash()){if(!await askYes('Delete forever','Permanently delete '+(ids.length>1?ids.length+' items':'"'+VFS.get(ids[0]).n+'"')+'? This cannot be undone.','Delete'))return;for(const id of ids)await vPurge(id);sel.clear();vNotify()}
+else{for(const id of ids)await vTrash(id);sel.clear();toast('Files',ids.length>1?ids.length+' items moved to the Recycle Bin.':'Moved to the Recycle Bin.',2600)}}
+async function rename(){const id=[...sel][0],n=VFS.get(id);if(!n||n.sys)return;const v=await askName('Rename','New name',n.n);if(v&&v.trim())await vRename(id,v)}
+async function mkNew(k){const v=await askName(k==='dir'?'New folder':'New text file','Name',k==='dir'?'New folder':'New text file.txt');if(!v||!vClean(v))return;let nm=vClean(v);if(k==='txt'&&!/\.[a-z0-9]+$/i.test(nm))nm+='.txt';const n=await vNew(cur,{n:nm,k,c:k==='txt'?'':undefined});sel=new Set([n.id]);paint()}
+function openSel(){const n=VFS.get([...sel][0]);if(!n)return;if(inTrash()){toast('Files','Restore it first to open it.',2800);return}if(n.k==='dir')go(n.id);else openNode(n)}
+const bar={back:()=>{if(hist.length)go(hist.pop(),false)},up:()=>{const n=VFS.get(cur);if(cur!=='root')go(n&&n.p!=='trash'?n.p:'root')},nf:()=>mkNew('dir'),nt:()=>mkNew('txt'),imp:()=>fin.click(),empty:async()=>{if(await askYes('Empty Recycle Bin','Permanently delete everything in the Recycle Bin?','Empty bin')){await vEmptyTrash();sel.clear();toast('Files','Recycle Bin emptied.',2400)}}};
+fin.onchange=async()=>{const f=[...fin.files];fin.value='';if(f.length)await importFiles(f,inTrash()?'documents':cur)};
+/* menu */
+function showMenu(e,list){menu.innerHTML='';list.forEach(([t,f])=>{if(!t){menu.append(mk('<hr>'));return}const b=document.createElement('button');b.textContent=t;b.onclick=ev=>{ev.stopPropagation();menu.hidden=true;f()};menu.append(b)});const r=el.getBoundingClientRect();menu.hidden=false;menu.style.left=Math.max(4,Math.min(e.clientX-r.left,r.width-190))+'px';menu.style.top=Math.max(4,Math.min(e.clientY-r.top,r.height-menu.offsetHeight-6))+'px'}
+const hideMenu=()=>{menu.hidden=true};
+grid.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();const b=e.target.closest('.vi');
+if(b){if(!sel.has(b.dataset.id)){sel=new Set([b.dataset.id]);paint()}const one=sel.size===1,n=VFS.get([...sel][0]);
+if(inTrash())showMenu(e,[['Restore',async()=>{for(const id of [...sel])await vRestore(id);sel.clear();vNotify()}],['Delete forever',del]]);
+else showMenu(e,[...(one?[['Open',openSel],['Rename',rename]]:[]),['Cut',()=>clipSet(true)],['Copy',()=>clipSet(false)],...(one&&n.k!=='dir'&&n.k!=='exe'?[['Save to device',()=>exportNode(n)]]:[]),[],['Delete',del]])}
+else{sel.clear();paint();if(inTrash())showMenu(e,[['Empty Recycle Bin',bar.empty]]);else showMenu(e,[['New folder',()=>mkNew('dir')],['New text file',()=>mkNew('txt')],['Import from device',bar.imp],...(vClip.ids.length?[['Paste',paste]]:[])])}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.vf-menu'))hideMenu()});
+/* clicks */
+el.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),g=e.target.closest('[data-go]'),b=e.target.closest('.vi');
+if(a&&bar[a.dataset.a]){bar[a.dataset.a]();return}if(g){go(g.dataset.go);return}
+if(b){const id=b.dataset.id;if(e.shiftKey&&last){const ids=items().map(n=>n.id),i=ids.indexOf(last),j=ids.indexOf(id);sel=new Set(ids.slice(Math.min(i,j),Math.max(i,j)+1))}else if(e.ctrlKey||e.metaKey){sel.has(id)?sel.delete(id):sel.add(id);last=id}else{sel=new Set([id]);last=id}paint();
+grid.focus({preventScroll:true});if(!e.ctrlKey&&!e.shiftKey&&(e.detail>=2||matchMedia('(pointer:coarse)').matches))openSel()}
+else if(e.target===grid){sel.clear();paint()}});
+grid.addEventListener('keydown',e=>{const k=e.key,c=e.ctrlKey||e.metaKey;if(k==='Delete'){del()}else if(k==='F2'){rename()}else if(k==='Enter'){openSel()}else if(c&&k.toLowerCase()==='c'){clipSet(false)}else if(c&&k.toLowerCase()==='x'){clipSet(true)}else if(c&&k.toLowerCase()==='v'){paste()}else if(c&&k.toLowerCase()==='a'){e.preventDefault();sel=new Set(items().map(n=>n.id));paint()}else if(k==='Backspace'){bar.up()}else return;e.preventDefault()});
+/* drag and drop: move inside the app, or import real files from your computer */
+el.addEventListener('dragstart',e=>{const b=e.target.closest('.vi');if(!b)return;if(!sel.has(b.dataset.id)){sel=new Set([b.dataset.id]);paint()}e.dataTransfer.setData('text/winux',JSON.stringify([...sel]));e.dataTransfer.effectAllowed='move'});
+el.addEventListener('dragover',e=>{const t=e.target.closest('[data-drop]');$$('.drop',el).forEach(x=>x.classList.remove('drop'));if(e.dataTransfer.types.includes('Files')||e.dataTransfer.types.includes('text/winux')){e.preventDefault();if(t)t.classList.add('drop')}});
+el.addEventListener('dragleave',e=>{if(!e.relatedTarget||!el.contains(e.relatedTarget))$$('.drop',el).forEach(x=>x.classList.remove('drop'))});
+el.addEventListener('drop',async e=>{e.preventDefault();e.stopPropagation();$$('.drop',el).forEach(x=>x.classList.remove('drop'));const t=e.target.closest('[data-drop]'),to=t?t.dataset.drop:cur;
+if(e.dataTransfer.files&&e.dataTransfer.files.length){await importFiles([...e.dataTransfer.files],to==='trash'?'documents':to);return}
+let ids=[];try{ids=JSON.parse(e.dataTransfer.getData('text/winux')||'[]')}catch(x){}
+for(const id of ids){if(to==='trash')await vTrash(id);else if(to!==cur||t)await vMove(id,to)}sel.clear();vNotify()});
+paint();return createWindow({title:'Files',icon:'files',w:660,h:430,node:el,onclose:()=>{fsSubs.delete(paint)}})}
+/* ================= Desktop icons you can move, files on the desktop, context menus ================= */
+const ICW=96,ICH=104,IC0=10;let lastDrag=0,dsel=null;
+const deskItems=()=>DESK.map(([id,l])=>({key:'a:'+id,app:id,label:l})).concat(vKids('desktop').map(n=>({key:'f:'+n.id,node:n,label:dispName(n)})));
+function renderIcons(){const box=$('#icons');box.innerHTML='';
+deskItems().forEach(it=>{let ic;if(it.node){const n=it.node;ic=ransomed(n)?svg('skull',44):(n.k==='img'&&n.b?'<img class="th" alt="">':svg(n.k==='dir'?'files':n.k,44))}else ic=svg(state.infected.has('banana')?'banana':it.app==='bin'?'bin':it.app,44);
+const b=mk(`<button class="dicon${dsel===it.key?' sel':''}" data-key="${esc(it.key)}" ${it.app?'data-app="'+it.app+'"':'data-f="'+it.node.id+'"'}>${ic}<span></span></button>`);$('span',b).textContent=it.label;const t=$('img.th',b);if(t)t.src=thumbURL(it.node);box.append(b)});layoutIcons()}
+function gridDims(){const b=$('#icons');return{rows:Math.max(1,Math.floor((b.clientHeight-IC0)/ICH)),cols:Math.max(1,Math.floor((b.clientWidth-IC0)/ICW))}}
+function layoutIcons(){const{rows,cols}=gridDims(),pos=prefs.ipos||{},used=new Set(),items=$$('.dicon',$('#icons')),place=new Map();
+items.forEach(b=>{const p=pos[b.dataset.key];if(p){const c=Math.max(0,Math.min(p[0],cols-1)),r=Math.max(0,Math.min(p[1],rows-1)),k=c+','+r;if(!used.has(k)){used.add(k);place.set(b,[c,r])}}});
+let c=0,r=0;items.forEach(b=>{if(place.has(b))return;while(used.has(c+','+r)){r++;if(r>=rows){r=0;c++}}used.add(c+','+r);place.set(b,[c,r]);r++;if(r>=rows){r=0;c++}});
+place.forEach(([c,r],b)=>{b.style.left=(IC0+c*ICW)+'px';b.style.top=(IC0+r*ICH)+'px';b._cell=[c,r]})}
+if(window.ResizeObserver)new ResizeObserver(()=>layoutIcons()).observe($('#icons'));
+function freeCell(c,r,skip){const{rows,cols}=gridDims();const taken=new Set($$('.dicon',$('#icons')).filter(b=>b!==skip&&b._cell).map(b=>b._cell.join(',')));
+for(let d=0;d<60;d++)for(let dc=-d;dc<=d;dc++)for(let dr=-d;dr<=d;dr++){if(Math.max(Math.abs(dc),Math.abs(dr))!==d)continue;const cc=c+dc,rr=r+dr;if(cc<0||rr<0||cc>=cols||rr>=rows)continue;if(!taken.has(cc+','+rr))return[cc,rr]}return[c,r]}
+/* drag an icon around (snaps to the grid, drop on the Recycle Bin or a folder) */
+let dg=null;const ibox=$('#icons');
+ibox.addEventListener('pointerdown',e=>{const b=e.target.closest('.dicon');if(!b||e.button!==0)return;dg={b,x:e.clientX,y:e.clientY,l:b.offsetLeft,t:b.offsetTop,moved:false,id:e.pointerId}});
+ibox.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!dg.moved){if(Math.hypot(dx,dy)<6)return;dg.moved=true;try{dg.b.setPointerCapture(dg.id)}catch(x){}dg.b.classList.add('drag');dsel=dg.b.dataset.key;$$('.dicon',ibox).forEach(x=>x.classList.toggle('sel',x===dg.b))}
+dg.b.style.left=Math.max(0,Math.min(ibox.clientWidth-ICW,dg.l+dx))+'px';dg.b.style.top=Math.max(0,Math.min(ibox.clientHeight-ICH,dg.t+dy))+'px';
+$$('.dicon.dropt',ibox).forEach(x=>x.classList.remove('dropt'));const t=dropTarget(e,dg.b);if(t)t.classList.add('dropt')});
+function dropTarget(e,self){const els=document.elementsFromPoint(e.clientX,e.clientY);const t=els.find(x=>x.classList&&x.classList.contains('dicon')&&x!==self);if(!t)return null;if(t.dataset.app==='bin')return t;if(t.dataset.f&&VFS.get(t.dataset.f)&&VFS.get(t.dataset.f).k==='dir'&&self.dataset.f&&self.dataset.f!==t.dataset.f)return t;return null}
+['pointerup','pointercancel'].forEach(ev=>ibox.addEventListener(ev,async e=>{if(!dg)return;const d=dg;dg=null;if(!d.moved)return;lastDrag=Date.now();d.b.classList.remove('drag');$$('.dicon.dropt',ibox).forEach(x=>x.classList.remove('dropt'));
+const t=ev==='pointerup'?dropTarget(e,d.b):null;
+if(t&&d.b.dataset.f){if(t.dataset.app==='bin'){await vTrash(d.b.dataset.f);toast('Recycle Bin','Moved to the Recycle Bin.',2400)}else await vMove(d.b.dataset.f,t.dataset.f);return}
+const{rows,cols}=gridDims();let c=Math.round((d.b.offsetLeft-IC0)/ICW),r=Math.round((d.b.offsetTop-IC0)/ICH);c=Math.max(0,Math.min(cols-1,c));r=Math.max(0,Math.min(rows-1,r));[c,r]=freeCell(c,r,d.b);
+prefs.ipos=Object.assign({},prefs.ipos||{},{[d.b.dataset.key]:[c,r]});savePrefs();layoutIcons()}));
+ibox.addEventListener('click',e=>{const b=e.target.closest('.dicon');if(Date.now()-lastDrag<350)return;dsel=b?b.dataset.key:null;$$('.dicon',ibox).forEach(x=>x.classList.toggle('sel',x===b));
+if(b&&(e.detail>=2||matchMedia('(pointer:coarse)').matches)){if(b.dataset.app)openApp(b.dataset.app);else openNode(VFS.get(b.dataset.f))}});
+$('#desktop').addEventListener('pointerdown',e=>{if(e.target.closest('#icons .dicon,.win,#taskbar,#start,#ctx'))return;dsel=null;$$('.dicon',ibox).forEach(x=>x.classList.remove('sel'))});
+fsSubs.add(()=>{renderIcons()});
+/* context menu */
+function ctxShow(e,list){const c=$('#ctx');c.innerHTML='';list.forEach(([t,f])=>{if(!t){const h=document.createElement('hr');c.append(h);return}const b=document.createElement('button');b.textContent=t;b.onclick=()=>{c.style.display='none';f()};c.append(b)});
+const r=$('#desktop').getBoundingClientRect();c.style.display='block';c.classList.remove('on');void c.offsetWidth;c.classList.add('on');c.style.left=Math.max(4,Math.min(e.clientX-r.left,r.width-210))+'px';c.style.top=Math.max(4,Math.min(e.clientY-r.top,r.height-c.offsetHeight-8))+'px'}
+async function deskNew(k){const v=await askName(k==='dir'?'New folder':'New text document','Name',k==='dir'?'New folder':'New text document.txt');if(!v||!vClean(v))return;let nm=vClean(v);if(k==='txt'&&!/\.[a-z0-9]+$/i.test(nm))nm+='.txt';await vNew('desktop',{n:nm,k,c:k==='txt'?'':undefined})}
+const deskFiles=document.createElement('input');deskFiles.type='file';deskFiles.multiple=true;deskFiles.hidden=true;document.body.append(deskFiles);deskFiles.onchange=async()=>{const f=[...deskFiles.files];deskFiles.value='';if(f.length)await importFiles(f,'desktop')};
+$('#desktop').addEventListener('contextmenu',e=>{if(e.target.closest('.win,#taskbar,#start'))return;e.preventDefault();const b=e.target.closest('.dicon');
+if(b){dsel=b.dataset.key;$$('.dicon',ibox).forEach(x=>x.classList.toggle('sel',x===b));
+if(b.dataset.app){ctxShow(e,[['Open',()=>openApp(b.dataset.app)]]);return}
+const n=VFS.get(b.dataset.f);if(!n)return;
+ctxShow(e,[['Open',()=>openNode(n)],['Rename',async()=>{const v=await askName('Rename','New name',n.n);if(v&&v.trim())await vRename(n.id,v)}],...(n.k!=='dir'&&n.k!=='exe'?[['Save to device',()=>exportNode(n)]]:[]),['Cut',()=>{vClip={ids:[n.id],cut:true}}],['Copy',()=>{vClip={ids:[n.id],cut:false}}],[],['Delete',async()=>{await vTrash(n.id);toast('Recycle Bin','Moved to the Recycle Bin.',2400)}]]);return}
+ctxShow(e,[['New folder',()=>deskNew('dir')],['New text document',()=>deskNew('txt')],['Import files from device',()=>deskFiles.click()],...(vClip.ids.length?[['Paste',async()=>{for(const id of vClip.ids){if(vClip.cut)await vMove(id,'desktop');else await vCopy(id,'desktop')}if(vClip.cut)vClip={ids:[],cut:false}}]]:[]),[],['Open Files',()=>appFiles('desktop')],['Snipping Tool',()=>openApp('snip')],['Open Terminal',()=>openApp('terminal')],[],['Reset icon positions',()=>{prefs.ipos={};savePrefs();layoutIcons()}],['Next wallpaper',()=>setWall((state.wall+1)%WALLS.length)],['Refresh',renderIcons],['Personalize',()=>openApp('settings')]])});
+/* drop real files onto the desktop */
+$('#desktop').addEventListener('dragover',e=>{if(e.dataTransfer&&e.dataTransfer.types.includes('Files')&&!e.target.closest('.win'))e.preventDefault()});
+$('#desktop').addEventListener('drop',e=>{if(e.target.closest('.win'))return;if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();importFiles([...e.dataTransfer.files],'desktop')}});
+/* terminal: real files */
+function termFiles(pr,getCwd,setCwd){
+const resolve=(p)=>{let id=/^[\/~]/.test(p)?'root':getCwd();for(const part of p.replace(/^~?\/?/,'').split('/').filter(Boolean)){if(part==='.')continue;if(part==='..'){const n=VFS.get(id);id=n&&n.p&&n.p!=='trash'?n.p:'root';continue}const k=vKids(id).find(x=>x.n.toLowerCase()===part.toLowerCase());if(!k)return null;id=k.id}return id};
+const split=p=>{const i=p.lastIndexOf('/');return i<0?['',p]:[p.slice(0,i)||'/',p.slice(i+1)]};
+return{
+pwd:()=>'/'+vChain(getCwd()).map(n=>n.n).join('/'),
+ls:a=>{const id=a[0]?resolve(a[0]):getCwd();if(id==null)return'ls: '+a[0]+': No such folder';return vKids(id).map(n=>n.n+(n.k==='dir'?'/':'')).join('  ')||'(empty)'},
+cd:a=>{const id=a[0]?resolve(a.join(' ')):'root';if(id==null)return'cd: no such folder';if(id!=='root'&&VFS.get(id).k!=='dir')return'cd: not a folder';setCwd(id);return''},
+cat:a=>{const id=a[0]&&resolve(a.join(' '));const n=id&&VFS.get(id);return n?(n.k==='txt'?n.c||'':'[not a text file]'):'cat: '+(a[0]||'')+': No such file'},
+mkdir:async a=>{if(!a[0])return'usage: mkdir <name>';await vNew(getCwd()==='trash'?'root':getCwd(),{n:a.join(' '),k:'dir'});return''},
+touch:async a=>{if(!a[0])return'usage: touch <name>';await vNew(getCwd(),{n:a.join(' '),k:'txt',c:''});return''},
+rm:async a=>{const id=a[0]&&resolve(a.join(' '));const n=id&&VFS.get(id);if(!n)return'rm: no such file';if(n.sys)return'rm: that is a system folder';await vTrash(n.id);return'Moved to the Recycle Bin.'},
+mv:async a=>{if(a.length<2)return'usage: mv <from> <to-folder-or-new-name>';const id=resolve(a[0]),n=id&&VFS.get(id);if(!n)return'mv: no such file';const dest=resolve(a[1]);if(dest&&(dest==='root'||VFS.get(dest).k==='dir')){await vMove(n.id,dest);return''}await vRename(n.id,a[1]);return''},
+cp:async a=>{if(a.length<2)return'usage: cp <file> <folder>';const id=resolve(a[0]),dest=resolve(a[1]);if(!id||!dest)return'cp: no such path';await vCopy(id,dest);return''},
+edit:a=>{const id=a[0]&&resolve(a.join(' '));const n=id&&VFS.get(id);if(n&&n.k==='txt'){appNotepad(n);return''}if(!a[0]){appNotepad();return''}return'edit: no such text file'},
+echo:async a=>{const i=a.findIndex(x=>x==='>'||x==='>>');if(i<0)return a.join(' ');const txt=a.slice(0,i).join(' '),f=a[i+1];if(!f)return'echo: missing file name';const id=resolve(f),n=id&&VFS.get(id);if(n&&n.k==='txt')await vWrite(n.id,{c:a[i]==='>>'?(n.c?n.c+'\n':'')+txt:txt});else await vNew(getCwd(),{n:f,k:'txt',c:txt});return''}}}
+Object.assign(APPMAP,{files:()=>appFiles(),bin:()=>appFiles('trash'),notepad:()=>appNotepad()});
+/* ================= Snipping Tool ================= */
+let snipWin=null,h2cP=null;
+function loadH2C(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(!h2cP)h2cP=tmo(new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=()=>window.html2canvas?ok(window.html2canvas):no(new Error('missing'));s.onerror=()=>no(new Error('blocked'));document.head.append(s)}),20000,'timeout');h2cP.catch(()=>{h2cP=null});return h2cP}
+const nextFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+function pickRegion(mode){return new Promise(res=>{const dsk=$('#desktop'),rel=()=>dsk.getBoundingClientRect();
+if(mode==='full'){const r=rel();res({x:0,y:0,w:r.width,h:r.height});return}
+const ov=mk(`<div class="snip-ov snip-ignore"><div class="snip-hint">${mode==='rect'?'Drag to select an area. Press Esc to cancel.':'Click a window to capture it. Press Esc to cancel.'}</div><div class="snip-box" hidden></div></div>`);dsk.append(ov);const box=$('.snip-box',ov);
+const done=v=>{document.removeEventListener('keydown',key,true);ov.remove();res(v)};const key=e=>{if(e.key==='Escape'){e.stopPropagation();done(null)}};document.addEventListener('keydown',key,true);
+let s=null;const R=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)});
+const pt=e=>{const r=rel();return{x:Math.max(0,Math.min(r.width,e.clientX-r.left)),y:Math.max(0,Math.min(r.height,e.clientY-r.top))}};
+const draw=r=>{box.hidden=false;box.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`};
+if(mode==='rect'){ov.addEventListener('pointerdown',e=>{s=pt(e);ov.setPointerCapture(e.pointerId);draw({x:s.x,y:s.y,w:0,h:0})});ov.addEventListener('pointermove',e=>{if(s)draw(R(s,pt(e)))});ov.addEventListener('pointerup',e=>{if(!s)return;const r=R(s,pt(e));s=null;if(r.w>6&&r.h>6)done(r);else box.hidden=true})}
+else{const winAt=e=>document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('win')&&!x.classList.contains('snip-ignore'));
+ov.addEventListener('pointermove',e=>{const w=winAt(e);if(!w){box.hidden=true;return}const a=w.getBoundingClientRect(),d=rel();draw({x:a.left-d.left,y:a.top-d.top,w:a.width,h:a.height})});
+ov.addEventListener('click',e=>{const w=winAt(e);if(!w)return;const a=w.getBoundingClientRect(),d=rel();done({x:a.left-d.left,y:a.top-d.top,w:a.width,h:a.height})})}})}
+function appSnip(){if(snipWin&&!snipWin.closed){focusWin(snipWin);return snipWin}
+const el=mk(`<div class="app snip"><div class="sn-bar"><button class="btn" data-a="new">New snip</button><select id="smode" aria-label="Snip mode"><option value="rect">Rectangle</option><option value="win">Window</option><option value="full">Full screen</option></select><select id="sdelay" aria-label="Delay"><option value="0">No delay</option><option value="3">Delay 3 s</option><option value="5">Delay 5 s</option></select></div><div class="sn-stage"><div class="sn-empty"><b>Snipping Tool</b><p>Choose a mode and press <b>New snip</b>. Then draw on your snip, copy it, or save it to Pictures or your device.</p></div></div></div>`);
+const stage=$('.sn-stage',el);let w=null,busy=false,shot=null;
+async function snap(){if(busy)return;busy=true;const mode=$('#smode',el).value,delay=+$('#sdelay',el).value;
+try{const h2c=await loadH2C().catch(()=>null);if(!h2c){toast('Snipping Tool','It needs to download its capture engine once, and that did not work. Check your internet connection.',5200,'USBError');return}
+w.el.style.visibility='hidden';if(delay){for(let i=delay;i>0;i--){toast('Snipping in '+i,'Get your screen ready.',900);await sleep(1000)}}
+const r=await pickRegion(mode);if(!r){return}
+await nextFrames();const dsk=$('#desktop'),sc=Math.min(2,window.devicePixelRatio||1);
+const cv=await h2c(dsk,{x:r.x,y:r.y,width:r.w,height:r.h,scale:sc,backgroundColor:'#000',logging:false,useCORS:true,ignoreElements:n=>n.classList&&n.classList.contains('snip-ignore')});
+shot=cv;editor(cv);play('Notification',.6)}
+catch(e){toast('Snipping Tool','The snip could not be captured.',4200,'USBError')}
+finally{w.el.style.visibility='';busy=false;focusWin(w)}}
+function editor(base){stage.innerHTML='';const ed=mk(`<div class="sn-ed"><div class="sn-tools"><span class="seg" id="ttool"><button data-t="pen" class="on">Pen</button><button data-t="hi">Highlighter</button></span><span class="pcols"></span><button class="sbtn" data-a="undo">Undo</button><button class="sbtn" data-a="clear">Clear ink</button></div><div class="sn-cv"><div class="sn-wrap"><canvas class="b"></canvas><canvas class="i"></canvas></div></div><div class="cam-res"><button class="sbtn" data-a="copy">Copy</button><button class="sbtn" data-a="pics">Save to Pictures</button><button class="sbtn" data-a="dev">Save to device</button><button class="sbtn" data-a="keep">Keep in Photos</button></div></div>`);stage.append(ed);
+const bc=$('.b',ed),ic=$('.i',ed),W=base.width,H=base.height;bc.width=ic.width=W;bc.height=ic.height=H;bc.getContext('2d').drawImage(base,0,0);const g=ic.getContext('2d');
+const wrap=$('.sn-wrap',ed);wrap.style.aspectRatio=W+' / '+H;wrap.style.maxWidth='100%';
+const cols=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#111827','#ffffff'];let col=cols[0],tool='pen',undo=[],snapI=null,pts=null;
+cols.forEach(c=>{const b=mk(`<button class="cdot" aria-label="Colour ${c}" style="background:${c}"></button>`);b.onclick=()=>col=c;$('.pcols',ed).append(b)});
+const pos=e=>{const r=ic.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const lw=()=>(tool==='hi'?24:4)*Math.max(1,W/900);
+const stroke=()=>{g.putImageData(snapI,0,0);g.save();g.globalAlpha=tool==='hi'?.35:1;g.strokeStyle=col;g.lineWidth=lw();g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(pts.length===1)g.lineTo(pts[0][0]+.01,pts[0][1]);g.stroke();g.restore()};
+ic.addEventListener('pointerdown',e=>{snapI=g.getImageData(0,0,W,H);undo.push(snapI);if(undo.length>12)undo.shift();pts=[pos(e)];ic.setPointerCapture(e.pointerId);stroke()});
+ic.addEventListener('pointermove',e=>{if(!pts)return;pts.push(pos(e));stroke()});
+['pointerup','pointercancel'].forEach(t=>ic.addEventListener(t,()=>{pts=null}));
+const out=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.drawImage(bc,0,0);x.drawImage(ic,0,0);return o};
+const stamp=()=>'winux-snip-'+fmtDate(new Date());
+ed.addEventListener('click',async e=>{const t=e.target.closest('[data-t]');if(t){tool=t.dataset.t;$$('#ttool button',ed).forEach(b=>b.classList.toggle('on',b===t));return}
+const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='undo'){const s=undo.pop();if(s)g.putImageData(s,0,0)}
+else if(a==='clear'){undo.push(g.getImageData(0,0,W,H));g.clearRect(0,0,W,H)}
+else{const blob=await toPng(out());if(!blob)return;
+if(a==='copy'){try{markDlg();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Snipping Tool','Copied to your clipboard.',2600,'Notification')}catch(x){toast('Snipping Tool','Your browser would not let me copy. Use Save instead.',4200,'USBError')}}
+else if(a==='pics'){const n=await vNew('pictures',{n:stamp()+'.png',k:'img',b:blob});toast('Snipping Tool','Saved "'+n.n+'" in Pictures.',3200,'Notification')}
+else if(a==='dev')saveFile(stamp()+'.png',blob);
+else if(a==='keep'){await photoAdd(blob);toast('Photos','Kept in Photos. Stored only in this browser.',3200,'Notification')}}});
+}
+el.addEventListener('click',e=>{if(e.target.closest('[data-a=new]'))snap()});
+w=createWindow({title:'Snipping Tool',icon:'snip',w:660,h:500,node:el,className:'snip-ignore',onclose:()=>{snipWin=null}});snipWin=w;return w}
+Object.assign(APPMAP,{snip:appSnip});
 /* ---------- fullscreen (Deluxe): Esc shuts the PC down ---------- */
 let fsActive=false;
 const curStage=()=>STAGES.find(x=>$('#'+x).classList.contains('on'));
 function goFull(){if(!DELUXE)return;const r=document.documentElement;try{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(f){const pr=f.call(r,{navigationUI:'hide'});pr&&pr.catch&&pr.catch(()=>{})}}catch(e){}}
 async function escShutdown(){if(state.escDown)return;state.escDown=true;bootId++;state.sleeping=false;$('#ctx').style.display='none';try{await shutdown()}finally{state.escDown=false}}
-function fsChange(){const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){fsActive=true;return}if(!fsActive)return;fsActive=false;const st=curStage();if(DELUXE&&st&&st!=='power'&&st!=='off')escShutdown()}
+let dlgAt=0,needFs=false;
+const markDlg=()=>{dlgAt=Date.now()};
+document.addEventListener('click',e=>{const t=e.target;if(t&&t.closest&&t.closest('input[type=file],a[target=_blank],a[download]'))markDlg()},true);
+window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())markDlg()},60));
+document.addEventListener('visibilitychange',markDlg);
+document.addEventListener('pointerdown',()=>{if(needFs&&DELUXE&&!(document.fullscreenElement||document.webkitFullscreenElement)){needFs=false;goFull()}},true);
+function fsChange(){const fe=document.fullscreenElement||document.webkitFullscreenElement;if(fe){fsActive=true;return}if(!fsActive)return;fsActive=false;
+if(Date.now()-dlgAt<4000){needFs=true;return}const st=curStage();if(DELUXE&&st&&st!=='power'&&st!=='off')escShutdown()}
 document.addEventListener('fullscreenchange',fsChange);document.addEventListener('webkitfullscreenchange',fsChange);
 /* ---------- start up ---------- */
 $('#os').classList.toggle('dark',!!prefs.dark);
 setWall(typeof prefs.wall==='number'&&WALLS[prefs.wall]?prefs.wall:0,true);
 if(typeof prefs.accent==='number'&&ACCENTS[prefs.accent])setAccent(prefs.accent,true);
-syncSecret();updateTray();
+syncSecret();updateTray();vfsInit();
 if(DELUXE){document.title=EDITION;$$('#boot h1').forEach(h=>h.textContent=EDITION);const pb=$('#power p b');pb&&(pb.textContent=EDITION)}
 else{const d=$('#deluxe');d.href=DELUXE_URL;$('#deluxebox').hidden=false}
 restoreWalls();photoLoad();initBattery();
