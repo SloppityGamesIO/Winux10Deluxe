@@ -267,7 +267,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .dl{background:#fff;border:3px dashed #ff2d95;border-radius:12px;margin:10px 14px;padding:10px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .dl div{flex:1;min-width:180px}.big{background:#00c853;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 14px 'Comic Sans MS',cursive;cursor:pointer}
 .nf{text-align:center}.ab{max-width:660px;margin:0 auto;padding:24px 18px}
-/* ===== Liquid glass ===== */
+</style><style id="th-glass">/* ===== Liquid glass ===== */
 :root{--bar:80px;--panel:#f4f7fc;--panel2:rgba(255,255,255,.5);--line:rgba(110,130,175,.28)}
 .win{border-radius:22px;background:rgba(244,248,255,.58);-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9);border:1px solid rgba(255,255,255,.7);box-shadow:0 34px 80px rgba(6,12,40,.4),0 2px 8px rgba(6,12,40,.18),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
 .win.max{border-radius:0;border-width:0}
@@ -382,7 +382,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .eq{display:flex;gap:4px;height:60px;align-items:flex-end;justify-content:center;margin-top:14px}
 .eq i{width:8px;height:12px;background:#e8590c;border-radius:3px;animation:bar .8s ease-in-out infinite alternate;animation-play-state:paused}
 .eq.on i{animation-play-state:running}.eq i:nth-child(2n){animation-delay:-.3s}.eq i:nth-child(3n){animation-delay:-.6s}
-/* ---- v4: dark mode, camera, photos, real browser ---- */
+</style><style>/* ---- v4: dark mode, camera, photos, real browser ---- */
 #os.dark{--panel:#1a2030;--panel2:#252c3f;--line:#38415a;--text:#e8edf7;--muted:#9aa6bb;color-scheme:dark}
 #os.dark #wall::after{content:"";position:absolute;inset:0;background:rgba(4,6,18,.42);pointer-events:none}
 #os.dark .wbody,#os.dark .pane,#os.dark .shield,#os.dark .br,#os.dark .tab.on,#os.dark .app.paint,#os.dark .app textarea{background:var(--panel);color:var(--text)}
@@ -631,6 +631,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .bol-pane{display:flex;flex-direction:column;gap:8px}.bol-pane label{font-size:12px;opacity:.8}
 .bol-d{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.bol-d .bh{display:flex;justify-content:space-between;gap:8px}.bol-d .bt{display:flex;gap:6px;flex-wrap:wrap}
 .bol-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
+
+.adm-b{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font:700 10px/15px var(--font-ui,system-ui);letter-spacing:.06em;vertical-align:middle;white-space:nowrap}
+.adm-tools{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px;text-align:left}.adm-tools>small{opacity:.7;text-transform:uppercase;letter-spacing:.06em;font-size:10px}.adm-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.adm-rm{margin-left:6px}
+.adm{padding:14px;overflow:auto;gap:8px}.adm h4{margin:10px 0 0}.adm-find{display:flex;gap:6px}.adm-find input{flex:1;min-width:0}.adm-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.adm-row span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.adm-f{display:flex;flex-direction:column;gap:6px}.adm-f label{font-size:12px;opacity:.8}
+.setrow select{min-width:200px}
 </style>
 <div id="os">
 <section id="power" class="stage on"><a class="backbtn" href="https://sites.google.com/view/sloppitygamesio/gameselection" target="_blank" rel="noopener noreferrer">&larr; Back</a><div class="deluxebox" id="deluxebox" hidden><a class="btn" id="deluxe" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Play Winux 10 Deluxe</a><small>More features: fullscreen mode and real web pages inside the Real Browser. This version still works, but Google Sites limits it.</small></div><div><button class="pbtn" id="pbtn" aria-label="Power on"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><p>Press to power on <b>Winux 10</b></p><small>Sound on for the full experience. Everything here is pretend.</small></div></section>
@@ -33294,14 +33301,14 @@ el.addEventListener('click',()=>{if(!getSelection().toString())inp.focus()});
 pr('Winux 10 Terminal 0.1. Type "help".');
 const w=createWindow({title:'Terminal',icon:'terminal',w:560,h:360,node:el});setTimeout(()=>inp.focus(),50);return w}
 function appSettings(){
-const el=mk(`<div class="app pane"><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Pick any picture from your Winux files. To bring one from your PC, upload it in Files first. Nothing is sent anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="chg">Plug in charger</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Account</h3><div id="acbox"></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
+const el=mk(`<div class="app pane"><div><h3>Theme</h3><div class="setrow"><select id="thm" aria-label="Theme"><option value="enhanced">Enhanced Winux 10 (liquid glass)</option><option value="legacy">Legacy Winux 10 (the original look)</option></select><p id="thn"></p></div></div><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Pick any picture from your Winux files. To bring one from your PC, upload it in Files first. Nothing is sent anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="chg">Plug in charger</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Account</h3><div id="acbox"></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
 const p1=$('#sw1',el),p2=$('#sw2',el);
 function paint(){p1.innerHTML=WALLS.map((w,i)=>`<button class="${i===state.wall?'on':''}${w.custom?' cw':''}" data-w="${i}" style="background:${w.css}">${w.n}${w.custom?'<i data-rm="'+i+'" title="Remove" aria-label="Remove wallpaper">\u00d7</i>':''}</button>`).join('')+'<button class="up" data-up="1">Upload your own</button>';
 p2.innerHTML=ACCENTS.map((a,i)=>`<button data-a="${i}" aria-label="${a[0]}" style="background:linear-gradient(135deg,${a[1]},${a[2]})"></button>`).join('')}
 el.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){removeWall(+rm.dataset.rm).then(paint);return}if(e.target.closest('[data-up]')){pickImg().then(async n=>{if(!n)return;const i=await addWallFromBlob(n.b);if(i>=0){paint();toast('Wallpaper set','Saved in this browser only.',3200,'Notification')}});return}const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]');if(w){setWall(+w.dataset.w);paint()}if(a)setAccent(+a.dataset.a);if(e.target.id==='pl')chime();const sb=e.target.closest('[data-s]');if(sb)({usbc:()=>{play('USBConnect');toast('USB drive','Connected: PRETEND_DRIVE (E:)')},usbd:()=>{play('USBDisconnect');toast('USB drive','Safely removed.')},usbe:()=>{play('USBError');toast('USB drive','The device malfunctioned. Try turning it around. Then around again.')},chg:()=>{play('Battery_Charge');toast('Battery','Charger connected. Now charging.')},bl:()=>{play('battery_low');toast('Battery','20% remaining. Plug in your imagination.')},bvl:()=>{play('battery_very_low');toast('Battery','5% remaining. Save your pretend work.')}})[sb.dataset.s]()});
 $('#mut',el).checked=state.muted;$('#mut',el).onchange=e=>{state.muted=e.target.checked;updateTray()};
 paint();
-acBoxInit(el);const dk=$('#dk',el),sec=$('#sec',el),bs=$('#batst',el),wup=$('#wup',el);dk.checked=!!prefs.dark;sec.checked=!!prefs.secret;
+acBoxInit(el);thmInit(el);const dk=$('#dk',el),sec=$('#sec',el),bs=$('#batst',el),wup=$('#wup',el);dk.checked=!!prefs.dark;sec.checked=!!prefs.secret;
 dk.onchange=()=>setDark(dk.checked);sec.onchange=()=>setSecret(sec.checked);
 wup.onchange=async()=>{const f=wup.files[0];wup.value='';if(!f)return;const i=await addWallFromBlob(f);if(i>=0){paint();toast('Wallpaper set','Saved in this browser only.',3200,'Notification')}};
 const sd=()=>{dk.checked=!!prefs.dark},sb2=()=>{bs.textContent='Battery: '+batText()};darkSubs.add(sd);batSubs.add(sb2);sb2();
@@ -33793,7 +33800,7 @@ const p=(async()=>{try{const{M,db}=chCtx;const s=await tmo(M.get(M.ref(db,CH_R+'
 function avEl(name,size){const n=chSafe(name),k=chKey(n);const s=document.createElement('span');s.className='av';s.dataset.k=k;if(size)s.style.setProperty('--s',size+'px');let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;s.style.backgroundColor='hsl('+(h%360)+',55%,48%)';s.textContent=n[0].toUpperCase();
 if(pfpCache.has(k)){const u=pfpCache.get(k);if(u){s.style.backgroundImage='url("'+u+'")';s.style.backgroundSize='cover';s.style.backgroundPosition='center';s.textContent=''}}if(!pfpFresh(k))loadPfp(k);return s}
 function appChat(){
-const el=mk(`<div class="app chat" data-v="list"><div class="ct-gate"></div><div class="ct-main" hidden><aside class="side"><div class="me"><div><b></b><small>You</small></div><button class="sbtn" data-a="me">Profile</button></div><div class="nav"><button class="crow on" data-room="public"><span class="nm"># Public room</span></button><h5>Friends</h5><div id="cf"></div><h5 id="crh">Requests</h5><div id="cr"></div></div><form class="addf"><input type="text" maxlength="16" placeholder="Add friend by username" aria-label="Add friend by username" autocomplete="off" spellcheck="false"><button class="sbtn">Add</button></form><p class="addmsg" id="cam"></p></aside><section class="pane"><div class="phead"><button class="sbtn back" data-a="back">Back</button><b id="cpt"></b><small id="cps"></small></div><div class="msgs" id="cms"></div><form class="send"><input type="text" maxlength="300" placeholder="Type a message" aria-label="Message" autocomplete="off"><button class="btn">Send</button></form></section></div><div class="ct-modal" hidden></div></div>`);
+const el=mk(`<div class="app chat" data-v="list"><div class="ct-gate"></div><div class="ct-main" hidden><aside class="side"><div class="me"><div><b></b><small>You</small></div><button class="sbtn" data-a="me">Profile</button></div><div class="nav"><button class="crow on" data-room="public"><span class="nm"># Public room</span></button><h5>Friends</h5><div id="cf"></div><h5 id="crh">Requests</h5><div id="cr"></div></div><form class="addf"><input type="text" maxlength="16" placeholder="Add friend by username" aria-label="Add friend by username" autocomplete="off" spellcheck="false"><button class="sbtn">Add</button></form><p class="addmsg" id="cam"></p></aside><section class="pane"><div class="phead"><button class="sbtn back" data-a="back">Back</button><b id="cpt"></b><small id="cps"></small><button class="sbtn" data-a="clear" hidden>Clear room</button></div><div class="msgs" id="cms"></div><form class="send"><input type="text" maxlength="300" placeholder="Type a message" aria-label="Message" autocomplete="off"><button class="btn">Send</button></form></section></div><div class="ct-modal" hidden></div></div>`);
 const gate=$('.ct-gate',el),main=$('.ct-main',el),modal=$('.ct-modal',el),msgs=$('#cms',el);
 let M=null,db=null,me=null,mk0=null,friends={},lastmsg=null,room='public',roomTok=0,roomUnsub=null,unsubs=[],closed=false,lastSend=0,oldestKey=null;
 const readKey=()=>CH_READ+'.'+mk0;
@@ -33804,7 +33811,7 @@ const small=(h)=>{gate.innerHTML=h};
 const sizeWatch=()=>{const w=el.clientWidth;el.classList.toggle('narrow',w>0&&w<560)};
 if(window.ResizeObserver)new ResizeObserver(sizeWatch).observe(el);
 /* ---- connecting ---- */
-async function start(){main.hidden=true;gate.hidden=false;small(`<div class="ct-card"><h3>Winux Chat</h3><p>Connecting to the chat server...</p></div>`);
+async function start(){main.hidden=true;gate.hidden=false;if(session.kind!=='acct'){small(guestCard('Winux Chat'));$('[data-guest]',el).onclick=doSignOut;return}small(`<div class="ct-card"><h3>Winux Chat</h3><p>Connecting to the chat server...</p></div>`);
 try{const f=await chLoad();M=f.M;db=f.db;chCtx=f}catch(e){if(closed)return;small(`<div class="ct-card"><h3>Chat is offline</h3><p>Could not reach the chat server. Chat needs an internet connection${DELUXE?'.':' and a page that is allowed to load it. The limited Google Sites version may block it, so try <b>Winux 10 Deluxe</b>.'}</p><button class="btn" id="cretry">Try again</button></div>`);$('#cretry',el).onclick=start;return}
 const c=chCreds();if(c){try{const s=await tmo(M.get(P('users/'+chKey(c.n))),10000);if(s.exists()&&s.val()&&s.val().h===await chSha(c.t)){signedIn(c);return}chSaveCreds(null);claimScreen(s.exists()?'That username now belongs to someone else. Please pick a new one.':'')}catch(e){small(`<div class="ct-card"><h3>Chat is offline</h3><p>The chat server did not answer.</p><button class="btn" id="cretry">Try again</button></div>`);$('#cretry',el).onclick=start}}else claimScreen('')}
 /* ---- claim a username ---- */
@@ -33831,16 +33838,16 @@ if(!nf)f.innerHTML='<p class="addmsg">No friends yet. Add someone below.</p>';$(
 /* ---- rooms (public + private) ---- */
 const roomPath=r=>r==='public'?'public':'dm/'+[mk0,r].sort().join('+');
 function openRoom(r){roomUnsub&&roomUnsub();roomUnsub=null;room=r;const my=++roomTok;msgs.innerHTML='';oldestKey=null;el.dataset.v='chat';
-const f=friends[r];$('#cpt',el).textContent=r==='public'?'# Public room':(f?f.n:r);$('#cps',el).textContent=r==='public'?'Everyone can read this':'Private chat';
+const f=friends[r];$('#cpt',el).textContent=r==='public'?'# Public room':(f?f.n:r);$('#cps',el).textContent=r==='public'?'Everyone can read this':'Private chat';$('[data-a=clear]',el).hidden=!(isAdmin()&&r==='public');
 $('.send input',el).placeholder=r==='public'?'Message the public room':'Message '+(f?f.n:r);if(r!=='public')markRead(r);drawLists();
 let loading=true,count=0;setTimeout(()=>{loading=false;if(!count&&my===roomTok)msgs.innerHTML='<div class="ct-empty">'+(r==='public'?'No messages yet. Say hello!':'No messages yet. Say hi to '+esc(f?f.n:r)+'.')+'</div>'},1200);
 const q=M.query(P(roomPath(r)),M.limitToLast(100));
-roomUnsub=M.onChildAdded(q,s=>{if(my!==roomTok)return;const d=s.val();if(!d||typeof d.m!=='string'||!chOk(String(d.u)))return;if(!count)msgs.innerHTML='';count++;if(!oldestKey)oldestKey=s.key;
-const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<90,mine=chKey(d.u)===mk0;msgs.append(msgRow(d,mine));while(msgs.children.length>150)msgs.firstChild.remove();if(near||mine||loading)msgs.scrollTop=msgs.scrollHeight;
-if(r!=='public')markRead(r)})}
-function msgRow(d,mine){const r=document.createElement('div');r.className='xcm'+(mine?' xme':'');r.append(avEl(d.u));const b=document.createElement('div');b.className='xcb';const h=document.createElement('div');h.className='xch';const n=document.createElement('button');n.className='xcn';n.textContent=d.u;n.dataset.u=d.u;const t=document.createElement('small');t.textContent=chTime(d.t);t.title=new Date(+d.t||0).toLocaleString();h.append(n,t);const x=document.createElement('div');x.className='xct';x.textContent=String(d.m).slice(0,300);b.append(h,x);r.append(b);return r}
+const rmU=M.onChildRemoved(q,s=>{if(my!==roomTok)return;const row=msgs.querySelector('[data-k="'+s.key+'"]');if(row)row.remove()});roomUnsub=M.onChildAdded(q,s=>{if(my!==roomTok)return;const d=s.val();if(!d||typeof d.m!=='string'||!chOk(String(d.u)))return;if(!count)msgs.innerHTML='';count++;if(!oldestKey)oldestKey=s.key;
+const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<90,mine=chKey(d.u)===mk0;msgs.append(msgRow(d,mine,s.key,roomPath(r)));while(msgs.children.length>150)msgs.firstChild.remove();if(near||mine||loading)msgs.scrollTop=msgs.scrollHeight;
+if(r!=='public')markRead(r)});const u0=roomUnsub;roomUnsub=()=>{u0();rmU()}}
+function msgRow(d,mine,key,path){const r=document.createElement('div');r.className='xcm'+(mine?' xme':'');if(key)r.dataset.k=key;r.append(avEl(d.u));const b=document.createElement('div');b.className='xcb';const h=document.createElement('div');h.className='xch';const n=document.createElement('button');n.className='xcn';n.textContent=d.u;n.dataset.u=d.u;const t=document.createElement('small');t.textContent=chTime(d.t);t.title=new Date(+d.t||0).toLocaleString();h.append(n);if(isAdminName(d.u))h.append(admBadge());h.append(t);if(isAdmin()&&key){const x=document.createElement('button');x.className='mini g adm-rm';x.textContent='Remove';x.onclick=()=>{M.remove(P(path+'/'+key)).catch(()=>toast('Chat','Could not remove it.',3000,'USBError'))};h.append(x)}const x=document.createElement('div');x.className='xct';x.textContent=String(d.m).slice(0,300);b.append(h,x);r.append(b);return r}
 async function prune(path){try{if(!oldestKey||Math.random()>.06)return;const q=M.query(P(path),M.orderByKey(),M.endBefore(oldestKey),M.limitToFirst(50));const s=await M.get(q);const ks=[];s.forEach(c=>{ks.push(c.key)});await Promise.all(ks.map(k=>M.remove(P(path+'/'+k))))}catch(e){}}
-$('.send',el).onsubmit=async e=>{e.preventDefault();const inp=$('.send input',el),txt=inp.value.trim().slice(0,300);if(!txt||Date.now()-lastSend<1100)return;lastSend=Date.now();inp.value='';const r=room,path=roomPath(r),d={u:me.n,t:Date.now(),m:txt};
+$('.send',el).onsubmit=async e=>{e.preventDefault();if(modGate('send messages'))return;const inp=$('.send input',el),txt=inp.value.trim().slice(0,300);if(!txt||Date.now()-lastSend<1100)return;lastSend=Date.now();inp.value='';const r=room,path=roomPath(r),d={u:me.n,t:Date.now(),m:txt};
 try{await tmo(M.set(M.push(P(path)),d),10000);if(r!=='public')await M.set(P('lastmsg/'+r+'/'+mk0),d.t);prune(path)}catch(err){inp.value=txt;toast('Message not sent',/permission/i.test(String(err&&err.message))?'The database refused it (check its rules).':'Check your connection and try again.',4200,'USBError')}};
 /* ---- friends ---- */
 const say=m=>{$('#cam',el).textContent=m};
@@ -33855,21 +33862,21 @@ $('.addf',el).onsubmit=e=>{e.preventDefault();const i=$('.addf input',el);const 
 const openModal=node=>{modal.innerHTML='';modal.append(node);modal.hidden=false};
 const closeModal=()=>{modal.hidden=true;modal.innerHTML=''};
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-function profileCard(name){const n=chSafe(name),k=chKey(n),self=k===mk0,x=friends[k];const c=mk(`<div class="ct-card"><div id="pa"></div><h3></h3><p id="ps"></p><div class="ct-btns" id="pb"></div></div>`);$('#pa',c).append(avEl(n,96));$('h3',c).textContent=n;
+function profileCard(name){const n=chSafe(name),k=chKey(n),self=k===mk0,x=friends[k];const c=mk(`<div class="ct-card"><div id="pa"></div><h3></h3><p id="ps"></p><div class="ct-btns" id="pb"></div></div>`);$('#pa',c).append(avEl(n,96));$('h3',c).textContent=n;if(isAdminName(n))$('h3',c).append(admBadge());
 const b=$('#pb',c),add=(t,f,cls)=>{const q=document.createElement('button');q.className=cls||'sbtn';q.textContent=t;q.onclick=f;b.append(q)};
-if(self){$('#ps',c).textContent='This is you.';add('Change picture',()=>{closeModal();changePfp(M,db,mk0)},'btn');add('Release name and sign out',()=>releaseConfirm(c));}
+if(self){$('#ps',c).textContent='This is you.';add('Change picture',()=>{closeModal();changePfp(M,db,mk0)},'btn');if(!isAdmin())add('Release name and sign out',()=>releaseConfirm(c));}
 else if(x&&x.s==='friend'){$('#ps',c).textContent='Friends';add('Message',()=>{closeModal();openRoom(k)},'btn');add('Remove friend',async()=>{await unfriend(k);closeModal();if(room===k)openRoom('public')})}
 else if(x&&x.s==='in'){$('#ps',c).textContent='Wants to be your friend';add('Accept',async()=>{await accept(k);closeModal()},'btn')}
 else if(x&&x.s==='out'){$('#ps',c).textContent='Friend request sent'}
 else add('Add friend',async()=>{closeModal();await addFriend(n)},'btn');
-add('Close',closeModal);return c}
+if(!self)modTools(c,n);add('Close',closeModal);return c}
 function releaseConfirm(c){const b=$('#pb',c);b.innerHTML='';$('#ps',c).textContent='This frees your username so anyone can claim it, and deletes your picture and friend links. Sure?';const y=document.createElement('button');y.className='btn';y.textContent='Yes, release it';y.onclick=release;const n=document.createElement('button');n.className='sbtn';n.textContent='Cancel';n.onclick=closeModal;b.append(y,n)}
 async function release(){try{const s=await M.get(P('users/'+mk0));if(!s.exists()||s.val().h!==await chSha(me.t))throw new Error('not yours');await Promise.all(Object.keys(friends).map(k=>M.remove(P('friends/'+k+'/'+mk0))));await M.remove(P('friends/'+mk0));await M.remove(P('lastmsg/'+mk0));await M.remove(P('pfp/'+mk0));await M.remove(P('banner/'+mk0));await M.remove(P('auth/'+mk0));await M.remove(P('users/'+mk0));acReleased(mk0);chSaveCreds(null);pfpCache.delete(mk0);closeModal();teardown();me=null;friends={};lastmsg=null;$('.me .av',el)&&$('.me .av',el).remove();start()}catch(e){toast('Chat','Could not release the name right now.',4000,'USBError')}}
 /* ---- clicks ---- */
 el.addEventListener('click',e=>{const t=e.target;let b;
 if(b=t.closest('[data-acc]')){accept(b.dataset.acc);return}
 if(b=t.closest('[data-rm]')){unfriend(b.dataset.rm);return}
-if(b=t.closest('[data-a]')){const a=b.dataset.a;if(a==='me')openModal(profileCard(me.n));else if(a==='back')el.dataset.v='list';return}
+if(b=t.closest('[data-a]')){const a=b.dataset.a;if(a==='me')openModal(profileCard(me.n));else if(a==='back')el.dataset.v='list';else if(a==='clear')askYes('Clear room','Remove every message in the public room?','Clear').then(y=>{if(y)M.remove(P('public')).catch(()=>{})});return}
 if(b=t.closest('.xcn')){openModal(profileCard(b.dataset.u));return}
 if(b=t.closest('.me .av')){openModal(profileCard(me.n));return}
 if(b=t.closest('.crow .av')){const k=b.dataset.k;const f=friends[k];if(f){openModal(profileCard(f.n));return}}
@@ -34181,7 +34188,7 @@ const gate=$('.ct-gate',el),main=$('.soc-main',el),body=$('.soc-body',el);
 let M=null,db=null,me=null,mk0=null,closed=false,sort='recent',onlyFol=false,feed=[],byId=new Map(),follows=new Set(),likes=new Set(),oldestKey=null,pendingImg=null,view={t:'feed'},lastAct=0,quota={p:0,i:0};
 const P=p=>M.ref(db,CH_R+'/'+p),gm=h=>{main.hidden=true;gate.hidden=false;gate.innerHTML=h};
 const offline=()=>gm(`<div class="ct-card"><h3>Chirp is offline</h3><p>Could not reach the chat server. It needs internet${DELUXE?'.':' and a page that is allowed to load it. The limited Google Sites version may block it, so try <b>Winux 10 Deluxe</b>.'}</p><button class="btn" id="sr">Try again</button></div>`);
-async function boot(){gm('<div class="ct-card"><h3>Chirp</h3><p>Connecting...</p></div>');
+async function boot(){if(session.kind!=='acct'){gm(guestCard('Chirp'));$('[data-guest]',el).onclick=doSignOut;return}gm('<div class="ct-card"><h3>Chirp</h3><p>Connecting...</p></div>');
 try{const f=await chLoad();M=f.M;db=f.db;chCtx=f}catch(e){if(!closed){offline();$('#sr',el).onclick=boot}return}
 const c=chCreds();if(!c){claimUI('');return}
 try{const s=await tmo(M.get(P('users/'+chKey(c.n))),10000);if(s.exists()&&s.val()&&s.val().h===await chSha(c.t)){ready(c);return}chSaveCreds(null);claimUI(s.exists()?'That username now belongs to someone else. Pick a new one.':'')}catch(e){offline();$('#sr',el).onclick=boot}}
@@ -34209,11 +34216,11 @@ l.innerHTML='';if(!a.length){l.innerHTML='<p class="st" style="padding:14px;line
 const piCache=new Map();
 function loadPostImg(id){if(piCache.has(id))return Promise.resolve(piCache.get(id));return tmo(M.get(P('social/postimg/'+id)),10000).then(s=>{const v=s.exists()?s.val():null,u=imgOk(v,30000)?v:null;if(u)piCache.set(id,u);return u}).catch(()=>null)}
 function card(p){const c=document.createElement('article');c.className='soc-post';c.dataset.id=p.id;c.innerHTML='<div class="soc-av"></div><div class="soc-pb"><div class="soc-ph"><button class="xcn" data-u="1"></button><small></small></div><div class="soc-pt"></div><div class="soc-pi" hidden></div><div class="soc-act"><button data-act="like"></button><button data-act="cm"></button><button data-act="del" hidden>Delete</button></div><div class="soc-cm" hidden></div></div>';
-$('.soc-av',c).append(avEl(p.u,40));const nb=$('[data-u]',c);nb.textContent=p.u;nb.dataset.u=p.u;const sm=$('small',c);sm.textContent=ago(p.t);sm.title=new Date(p.t).toLocaleString();$('.soc-pt',c).textContent=p.m;paintAct(c,p);if(chKey(p.u)===mk0)$('[data-act=del]',c).hidden=false;
+$('.soc-av',c).append(avEl(p.u,40));const nb=$('[data-u]',c);nb.textContent=p.u;nb.dataset.u=p.u;if(isAdminName(p.u))nb.after(admBadge());const sm=$('small',c);sm.textContent=ago(p.t);sm.title=new Date(p.t).toLocaleString();$('.soc-pt',c).textContent=p.m;paintAct(c,p);if(chKey(p.u)===mk0||isAdmin())$('[data-act=del]',c).hidden=false;
 if(p.im){const h=$('.soc-pi',c);h.hidden=false;h.classList.add('loading');loadPostImg(p.id).then(u=>{if(u){const i=new Image();i.alt='Picture in post';i.src=u;h.innerHTML='';h.append(i);h.classList.remove('loading')}else h.hidden=true})}return c}
 function paintAct(c,p){const l=$('[data-act=like]',c);l.classList.toggle('on',likes.has(p.id));l.innerHTML=HEART+'<span></span>';$('span',l).textContent=p.lc;l.setAttribute('aria-label','Like');const m=$('[data-act=cm]',c);m.innerHTML=BUBBLE+'<span></span>';$('span',m).textContent=p.cc;m.setAttribute('aria-label','Comments')}
 const throttle=()=>{if(Date.now()-lastAct<1200)return true;lastAct=Date.now();return false};
-async function post(){const ta=$('.soc-comp textarea',el),text=ta.value.trim().slice(0,280),img=pendingImg;if(!text&&!img){return}if(throttle())return;const btn=$('[data-a=post]',el);btn.disabled=true;
+async function post(){if(modGate('post'))return;const ta=$('.soc-comp textarea',el),text=ta.value.trim().slice(0,280),img=pendingImg;if(!text&&!img){return}if(throttle())return;const btn=$('[data-a=post]',el);btn.disabled=true;
 try{const day=dayKey();const r=await tmo(M.runTransaction(P('social/quota/'+mk0+'/'+day),cur=>{cur=cur&&typeof cur==='object'?cur:{p:0,i:0};const p=+cur.p||0,i=+cur.i||0;if(img){if(i>=SOC_IMG_MAX)return;return{p,i:i+1}}if(p>=SOC_TEXT_MAX)return;return{p:p+1,i}}),12000);
 if(!r.committed){toast('Daily limit reached',img?'You can post '+SOC_IMG_MAX+' pictures per day. Try a text post, or come back tomorrow.':'You can make '+SOC_TEXT_MAX+' text posts per day. Come back tomorrow.',5200,'USBError');loadQuota();return}
 const ref=M.push(P('social/posts'));const id=ref.key;if(img)await tmo(M.set(P('social/postimg/'+id),img),12000);await tmo(M.set(ref,{u:me.n,t:Date.now(),m:text,lc:0,cc:0,im:img?1:0}),12000);
@@ -34224,9 +34231,9 @@ async function addPic(){const n=await pickImg();if(!n)return;try{const img=await
 async function like(c,p){const had=likes.has(p.id);if(had){likes.delete(p.id);p.lc=Math.max(0,p.lc-1)}else{likes.add(p.id);p.lc++}paintAct(c,p);
 try{if(had){await M.remove(P('social/mylikes/'+mk0+'/'+p.id))}else await M.set(P('social/mylikes/'+mk0+'/'+p.id),true);await M.runTransaction(P('social/posts/'+p.id+'/lc'),n=>Math.max(0,(+n||0)+(had?-1:1)))}catch(e){if(had){likes.add(p.id);p.lc++}else{likes.delete(p.id);p.lc=Math.max(0,p.lc-1)}paintAct(c,p);toast('Like not saved','Check your connection.',3000,'USBError')}}
 async function comments(c,p){const box=$('.soc-cm',c);if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<p class="st">Loading...</p>';
-const draw=async()=>{let items=[];try{const s=await tmo(M.get(M.query(P('social/comments/'+p.id),M.limitToLast(50))),10000);s.forEach(x=>{const d=x.val();if(d&&chOk(String(d.u))&&typeof d.m==='string')items.push({u:String(d.u),t:+d.t||0,m:d.m.slice(0,200)})})}catch(e){}
-box.innerHTML='';items.forEach(d=>{const r=document.createElement('div');r.className='soc-c';r.append(avEl(d.u,26));const b=document.createElement('div');const n=document.createElement('button');n.className='xcn';n.dataset.u=d.u;n.textContent=d.u;const t=document.createElement('small');t.textContent=' '+ago(d.t);const m=document.createElement('div');m.className='xct';m.textContent=d.m;b.append(n,t,m);r.append(b);box.append(r)});if(!items.length)box.append(mk('<p class="st">No comments yet.</p>'));
-const f=mk(`<form class="soc-cf"><input type="text" maxlength="200" placeholder="Write a comment" aria-label="Comment"><button class="btn">Send</button></form>`);f.onsubmit=async e=>{e.preventDefault();const i=$('input',f),v=i.value.trim().slice(0,200);if(!v||throttle())return;i.value='';try{await tmo(M.set(M.push(P('social/comments/'+p.id)),{u:me.n,t:Date.now(),m:v}),10000);await M.runTransaction(P('social/posts/'+p.id+'/cc'),n=>(+n||0)+1);p.cc++;paintAct(c,p);draw()}catch(x){i.value=v;toast('Comment not sent','Check your connection.',3000,'USBError')}};box.append(f)};draw()}
+const draw=async()=>{let items=[];try{const s=await tmo(M.get(M.query(P('social/comments/'+p.id),M.limitToLast(50))),10000);s.forEach(x=>{const d=x.val();if(d&&chOk(String(d.u))&&typeof d.m==='string')items.push({k:x.key,u:String(d.u),t:+d.t||0,m:d.m.slice(0,200)})})}catch(e){}
+box.innerHTML='';items.forEach(d=>{const r=document.createElement('div');r.className='soc-c';r.append(avEl(d.u,26));const b=document.createElement('div');const n=document.createElement('button');n.className='xcn';n.dataset.u=d.u;n.textContent=d.u;const t=document.createElement('small');t.textContent=' '+ago(d.t);const m=document.createElement('div');m.className='xct';m.textContent=d.m;b.append(n);if(isAdminName(d.u))b.append(admBadge());b.append(t,m);if(isAdmin()){const x=document.createElement('button');x.className='mini g adm-rm';x.textContent='Remove';x.onclick=async()=>{try{await M.remove(P('social/comments/'+p.id+'/'+d.k));await M.runTransaction(P('social/posts/'+p.id+'/cc'),q=>Math.max(0,(+q||0)-1));p.cc=Math.max(0,p.cc-1);paintAct(c,p);draw()}catch(e){toast('Chirp','Could not remove it.',3000,'USBError')}};b.append(x)}r.append(b);box.append(r)});if(!items.length)box.append(mk('<p class="st">No comments yet.</p>'));
+const f=mk(`<form class="soc-cf"><input type="text" maxlength="200" placeholder="Write a comment" aria-label="Comment"><button class="btn">Send</button></form>`);f.onsubmit=async e=>{e.preventDefault();const i=$('input',f),v=i.value.trim().slice(0,200);if(!v||modGate('comment')||throttle())return;i.value='';try{await tmo(M.set(M.push(P('social/comments/'+p.id)),{u:me.n,t:Date.now(),m:v}),10000);await M.runTransaction(P('social/posts/'+p.id+'/cc'),n=>(+n||0)+1);p.cc++;paintAct(c,p);draw()}catch(x){i.value=v;toast('Comment not sent','Check your connection.',3000,'USBError')}};box.append(f)};draw()}
 async function delPost(c,p){if(!await askYes('Delete post','Delete this post for everyone?','Delete'))return;try{await Promise.all([M.remove(P('social/posts/'+p.id)),M.remove(P('social/postimg/'+p.id)),M.remove(P('social/comments/'+p.id))]);feed=feed.filter(x=>x.id!==p.id);c.remove()}catch(e){toast('Chirp','Could not delete it right now.',3000,'USBError')}}
 /* ---- profiles ---- */
 async function renderProfile(name){view={t:'profile',u:name};const k=chKey(name),self=k===mk0;body.innerHTML='<p class="st" style="padding:14px">Loading profile...</p>';
@@ -34235,12 +34242,12 @@ if(view.u!==name)return;if(!u){body.innerHTML='<p class="st" style="padding:14px
 const [fg,fr]=await Promise.all([tmo(M.get(P('social/follows/'+k)),10000).catch(()=>null),tmo(M.get(P('social/followers/'+k)),10000).catch(()=>null)]);
 const cnt=s=>s&&s.val()?Object.keys(s.val()).length:0;let nFollowers=cnt(fr);const nFollowing=cnt(fg);
 body.innerHTML='';const hd=mk(`<div class="soc-prof"><div class="soc-ban" id="pban"></div><div class="soc-pr"><div id="pav"></div><div class="soc-pn"><b></b><small></small></div><span class="soc-grow"></span><div class="soc-pbtn"></div></div></div>`);
-$('#pav',hd).append(avEl(n,76));$('b',hd).textContent=n;const sm=$('small',hd),setC=()=>{sm.textContent=nFollowers+(nFollowers===1?' follower':' followers')+' \u00b7 '+nFollowing+' following'};setC();
+$('#pav',hd).append(avEl(n,76));$('b',hd).textContent=n;if(isAdminName(n))$('b',hd).after(admBadge());const sm=$('small',hd),setC=()=>{sm.textContent=nFollowers+(nFollowers===1?' follower':' followers')+' \u00b7 '+nFollowing+' following'};setC();
 const pb=$('.soc-pbtn',hd),add=(t,f,cls)=>{const b=document.createElement('button');b.className=cls||'sbtn';b.textContent=t;b.onclick=f;pb.append(b);return b};
 loadBanner(k).then(url=>{if(url)$('#pban',hd).style.backgroundImage='url("'+url+'")'});
 if(self){add('Change picture',()=>changePfp(M,db,k));add('Change banner',()=>changeBanner(M,db,k,()=>renderProfile(name)))}
 else{const fb=add(follows.has(k)?'Unfollow':'Follow',async()=>{fb.disabled=true;try{if(follows.has(k)){follows.delete(k);nFollowers=Math.max(0,nFollowers-1);await M.remove(P('social/follows/'+mk0+'/'+k));await M.remove(P('social/followers/'+k+'/'+mk0))}else{follows.add(k);nFollowers++;await M.set(P('social/follows/'+mk0+'/'+k),true);await M.set(P('social/followers/'+k+'/'+mk0),true)}fb.textContent=follows.has(k)?'Unfollow':'Follow';setC()}catch(e){toast('Chirp','Could not update. Check your connection.',3000,'USBError')}finally{fb.disabled=false}},'btn')}
-body.append(hd);const list=mk('<div class="soc-list"><p class="st" style="padding:12px">Loading posts...</p></div>');body.append(list);
+if(!self)modTools(hd,n,[['Delete all posts',async()=>{if(!await askYes('Delete all posts','Delete every post by '+n+'?','Delete all'))return;const s=await M.get(M.query(P('social/posts'),M.limitToLast(400)));const ids=[];s.forEach(c=>{const d=c.val();if(d&&chKey(String(d.u))===k)ids.push(c.key)});for(const id of ids)await Promise.all([M.remove(P('social/posts/'+id)),M.remove(P('social/postimg/'+id)),M.remove(P('social/comments/'+id))]);feed=feed.filter(x=>chKey(x.u)!==k);toast('Admin','Removed '+ids.length+' post'+(ids.length===1?'':'s')+'.',3500,'Notification');renderProfile(name)}]]);body.append(hd);const list=mk('<div class="soc-list"><p class="st" style="padding:12px">Loading posts...</p></div>');body.append(list);
 try{let s;try{s=await tmo(M.get(M.query(P('social/posts'),M.orderByChild('u'),M.equalTo(n))),12000)}catch(e1){s=await tmo(M.get(M.query(P('social/posts'),M.limitToLast(150))),12000)}const a=[];s.forEach(c=>{const p=okPost(c.key,c.val());if(p&&chKey(p.u)===chKey(n)){a.push(p);if(!byId.has(p.id))byId.set(p.id,p)}});a.sort((x,y)=>y.t-x.t);if(view.u!==name)return;list.innerHTML='';if(!a.length)list.innerHTML='<p class="st" style="padding:14px">No posts yet.</p>';a.slice(0,50).forEach(p=>list.append(card(p)))}catch(e){list.innerHTML='<p class="st" style="padding:12px">Could not load posts ('+esc(String(e&&(e.code||e.message)||'error'))+').</p>'}}
 /* ---- clicks ---- */
 el.addEventListener('click',e=>{const t=e.target;let b;
@@ -34271,7 +34278,7 @@ async function saveSnap(id){await SNAP.put({id,t:Date.now(),data:await liveDump(
 async function liveWipe(){for(const s of['photos','walls','fs']){const all=await DB.all(s);for(const o of all)await DB.del(s,o.id)}Object.keys(prefs).forEach(k=>delete prefs[k]);savePrefs();VFS.clear();photos=[];for(let i=WALLS.length-1;i>=0;i--)if(WALLS[i].custom)WALLS.splice(i,1);customWalls.clear()}
 async function liveLoad(d,merge){if(!merge)await liveWipe();for(const s of['photos','walls','fs'])for(const o of(d[s]||[])){if(merge){const cur=s==='fs'?VFS.get(o.id):null;if(cur&&(cur.m||0)>=(o.m||0))continue}await DB.put(s,o)}
 const p=d.prefs||{};if(merge){Object.keys(p).forEach(k=>{if(k==='ipos')prefs.ipos=Object.assign({},p.ipos||{},prefs.ipos||{});else if(!(k in prefs))prefs[k]=p[k]})}else Object.assign(prefs,p);savePrefs()}
-async function liveReinit(){VFS.clear();photos=[];for(let i=WALLS.length-1;i>=0;i--)if(WALLS[i].custom)WALLS.splice(i,1);customWalls.clear();
+async function liveReinit(){applyTheme(prefs.theme);VFS.clear();photos=[];for(let i=WALLS.length-1;i>=0;i--)if(WALLS[i].custom)WALLS.splice(i,1);customWalls.clear();
 $('#os').classList.toggle('dark',!!prefs.dark);const empty=!(await DB.all('fs')).length;await vfsInit();if(empty){prefs.seedN=VFS.size;prefs.seedT=Date.now();savePrefs()}
 await restoreWalls();setWall(typeof prefs.wall==='number'&&WALLS[prefs.wall]?prefs.wall:(typeof prefs.wall==='string'&&WALLS.findIndex(w=>w.id===prefs.wall)>=0?WALLS.findIndex(w=>w.id===prefs.wall):0),true);
 if(typeof prefs.accent==='number'&&ACCENTS[prefs.accent])setAccent(prefs.accent,true);else{document.documentElement.style.removeProperty('--accent');document.documentElement.style.removeProperty('--accent2')}
@@ -34319,9 +34326,9 @@ async function doLogin(){const a=acStore.get(),rem=a&&!lk.other;const name=rem?a
 if(!name)return lkErr('Enter your username.');if(!pw)return lkErr('Enter your password.');if(!cryptoOk())return lkErr('Accounts need a secure (https) page.');
 lk.busy=true;lkMsg('Signing in...');let r;
 try{if(rem&&a.blob&&a.blob.iv){const tok=await openTok(pw,a.blob);r=tok?{n:a.n,t:tok,blob:a.blob}:{err:'Wrong password.'}}else r=await acLogin(name,pw)}catch(e){return lkErr(OFFLINE_MSG)}
-if(r.err)return lkErr(r.err);await beginAccount(r)}
+if(r.err)return lkErr(r.err);try{const bn=await modBanned(chKey(r.n));if(bn)return lkErr('This account is banned'+(bn.r?': '+String(bn.r).slice(0,120):'.'))}catch(e){}await beginAccount(r)}
 async function doRegister(){const n=$('#lu').value.trim(),pw=$('#pw').value;if(!chFree(n))return lkErr('Pick a valid username.');if(pw.length<6)return lkErr('Password needs 6 or more characters.');if(pw!==$('#pw2').value)return lkErr('Passwords do not match.');if(!cryptoOk())return lkErr('Accounts need a secure (https) page.');
-lk.busy=true;lkMsg('Creating your account...');let r;try{r=await acRegister(n,pw)}catch(e){return lkErr(OFFLINE_MSG)}
+lk.busy=true;lkMsg('Creating your account...');let r;try{if(await modBanned(chKey(n)))return lkErr('That username is not available.')}catch(e){return lkErr(OFFLINE_MSG)}try{r=await acRegister(n,pw)}catch(e){return lkErr(OFFLINE_MSG)}
 if(r.err==='taken')return lkErr('That username is taken. Pick another.');await beginAccount(r)}
 async function beginAccount(r){const k=chKey(r.n);lk.busy=true;
 try{const prev=acStore.get();acStore.set({n:r.n,blob:r.blob,pfp:prev&&chKey(prev.n)===k?prev.pfp:undefined});chSaveCreds({n:r.n,t:r.t});
@@ -34354,12 +34361,12 @@ await liveWipe();await liveReinit();owner.set('none');session={kind:'none',n:nul
 $('#ssignout').onclick=doSignOut;
 /* settings > account box */
 function acBoxInit(el){const box=$('#acbox',el);if(!box)return;const draw=async()=>{if(!el.isConnected){acSubs.delete(draw);return}const stash=await SNAP.get('guest');
-box.innerHTML=(session.kind==='acct'?'<p class="st">Signed in as <b></b>. Your Chirp and chat profile follow you to any device. Files, photos and settings stay on this device.</p>':session.kind==='guest'?'<p class="st">You are using the guest account. Its data is not saved after you sign out. <button class="sbtn" data-ac="out">Create an account</button></p>':'<p class="st">Not signed in.</p>')+(stash&&session.kind==='acct'?'<p class="st">Your old guest data is waiting. <button class="sbtn" data-ac="mig">Move it here</button> <button class="sbtn" data-ac="era">Erase it</button></p>':'');const b=$('b',box);if(b)b.textContent=session.n};
-acSubs.add(draw);draw();
+box.innerHTML=(session.kind==='acct'?'<p class="st">Signed in as <b></b>. Your Chirp and chat profile and your theme follow you to any device. Files and photos stay on this device.</p><p class="st">'+(isAdmin()?'<button class="sbtn" data-ac="adm">Open admin panel</button>':'<button class="sbtn" data-ac="del">Delete my account</button>')+'</p>':session.kind==='guest'?'<p class="st">You are using the guest account. Its data is not saved after you sign out. <button class="sbtn" data-ac="out">Create an account</button></p>':'<p class="st">Not signed in.</p>')+(stash&&session.kind==='acct'?'<p class="st">Your old guest data is waiting. <button class="sbtn" data-ac="mig">Move it here</button> <button class="sbtn" data-ac="era">Erase it</button></p>':'');const b=$('b',box);if(b)b.textContent=session.n};
+acSubs.add(draw);setTimeout(draw,0);
 box.addEventListener('click',async e=>{const b=e.target.closest('[data-ac]');if(!b)return;const a=b.dataset.ac;
 if(a==='out')doSignOut();
 else if(a==='mig'){const s=await SNAP.get('guest');if(!s)return;await liveLoad(s.data,true);await liveReinit();await SNAP.del('guest');toast('Guest data moved','It is now part of '+session.n+'.',4000,'Notification');acChanged()}
-else if(a==='era'){if(await askYes('Erase guest data','Erase the guest data you did not move? This cannot be undone.','Erase')){await SNAP.del('guest');acChanged()}}})}
+else if(a==='del')acDeleteFlow();else if(a==='adm')openApp('admin');else if(a==='era'){if(await askYes('Erase guest data','Erase the guest data you did not move? This cannot be undone.','Erase')){await SNAP.del('guest');acChanged()}}})}
 /* ================= v10: NuxDrive, an encrypted cloud drive tied to your account (512 KB, upgradeable with bolts) ================= */
 const DRV_MAX=524288,DRV_OVH=28,IMG_L=[480,360,240,144,96,64,48,32,24,16],RATES=[44100,32000,22050,16000,11025,8000],AUDIO_RE=/^(mp3|wav|ogg|oga|m4a|aac|flac|opus|wma|weba)$/i;
 let DRV=null;const drvSubs=new Set(),drvNotify=()=>[...drvSubs].forEach(f=>f());
@@ -34451,7 +34458,7 @@ return compDlg('Upload audio',name+' \u00b7 '+fmtB(blob.size)+' \u00b7 '+Math.ro
 const rate=+$('#ndsr',el).value,r=await audFit(buf,rate,free,say);if(!r)return{out:null,msg:'Even the lowest setting does not fit in the free space. Try a shorter clip.'};
 return{out:{name:name.replace(/\.[^.]+$/,'')+'.ogg',blob:r.blob},msg:'Result: '+fmtB(r.blob.size)+' OGG at '+Math.min(r.rate,buf.sampleRate)+' Hz'+(r.mono?' mono':'')+(r.lowered?' (lowered to fit the free space)':'')}})}
 /* upload one file (blob) with the right popup */
-async function drvUploadBlob(name,blob){try{await drvLoad()}catch(e){await msgBox('NuxDrive',e&&e.code==='noacct'?'NuxDrive needs an account. Sign in with one first.':'Could not reach NuxDrive. Check your connection.');return false}
+async function drvUploadBlob(name,blob){try{await drvLoad()}catch(e){await msgBox('NuxDrive',e&&e.code==='noacct'?GUEST_MSG:'Could not reach NuxDrive. Check your connection.');return false}
 if(DRV.none){await msgBox('NuxDrive','You do not have a NuxDrive yet. Open Files and choose NuxDrive to create one.');return false}
 const free=drvFree()-DRV_OVH,ext=(name.split('.').pop()||'').toLowerCase();let out={name,blob};
 if(/^(png|jpe?g|gif|webp|bmp|avif)$/.test(ext)||((blob.type||'').startsWith('image/')&&ext!=='svg')){out=await imgDialog(name,blob,free);if(!out)return false}
@@ -34468,7 +34475,7 @@ const list=$('.drv-list',el),tools=$('.drv-tools',el),sel=new Set();let busy=fal
 const paint=()=>{const hasD=DRV&&!DRV.none;$('h3',el).textContent=hasD?'NuxDrive \u00b7 '+DRV.name:'NuxDrive';
 const used=hasD?drvUsed():0,bar=$('.drv-bar',el);const cap=hasD?DRV.cap:DRV_MAX;bar.classList.toggle('full',used>cap*.92);$('i',bar).style.width=Math.min(100,used/cap*100)+'%';$('.drv-use',el).textContent=hasD?fmtB(used)+' of '+fmtB(cap)+' used \u00b7 '+fmtB(drvFree())+' free':'512 KB of cloud storage, one drive per account.';const sl=$('.drv-sel',el);sl.hidden=!(hasD&&DRV.list.length>1);if(!sl.hidden){sl.innerHTML='';DRV.list.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name+' ('+fmtB(d.cap)+')';if(d.id===DRV.id)o.selected=true;sl.append(o)})}
 tools.innerHTML='';list.innerHTML='';
-if(session.kind!=='acct'){list.append(mk('<div class="drv-empty"><p>NuxDrive is tied to your Winux account. Sign in with an account (not guest) to create one.</p></div>'));return}
+if(session.kind!=='acct'){list.append(mk('<div class="drv-empty"><p>'+GUEST_MSG+'</p></div>'));return}
 if(err){list.append(mk('<div class="drv-empty"><p></p><button class="btn" data-a="retry">Try again</button></div>'));$('p',list).textContent=err;return}
 if(!DRV){list.append(mk('<p class="st" style="padding:14px">Loading...</p>'));return}
 if(DRV.none){list.append(mk('<div class="drv-empty"><p>You do not have a NuxDrive yet. It holds 512 KB, is encrypted so only your account can read it, and you can only have one.</p><button class="btn" data-a="create">Create NuxDrive</button></div>'));return}
@@ -34499,7 +34506,7 @@ const w=createWindow({title:'NuxDrive',icon:'files',w:560,h:440,node:el,onclose:
 acSubs.add(()=>{if(session.kind!=='acct')DRV=null;else if(DRV&&DRV.owner&&DRV.owner!==session.k)DRV=null});
 
 /* ================= v11: GitMine, Bolts, NuxDrive upgrades ================= */
-const GM_SPR={idle:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVRYCe1VO1bEMAy0gRORgpKDUAJ7qF0oOQglRbgRL3i8GT9HkWzHCR1+L6voO7Oy5Xg3ue41fo8xd7gf3Ply7qpz15hl0fSN+WaYr3QgAfPfKpU8OoDV04UbpeDKVABHbCK5SmwwlAjEwhVwQsTY0+uJerNsPQPFgjnJ0V0PZjEhc5Y6kIVdX4fhutd0SJ32LXITgS2FW2M3bcE4LtsrdQGqHc7V2B7SAYwhnoyQBg5+sC98JQKRLWcc2dxzKYPLZ3fAAuD269PhESvFlAikHJLAPwR4LgGOQGUEYY8++MOS+mxMXKKe/8DDAmpUGL90CzKRnSCh95en6fntA+68Swx31iEkIKXLZ53ZoTPJTxuBqdek9S1YFNbAWZjbQ13K0AGa/M/DI9+TtDqQAo54mbcgfKz+hgDPicV10U0ZtHsLQsHVQSTI3H4SULegaQxZ0JKlMwKC86OmH0IAlSskVHAYDyOAYj0kmqYAo6YVr40gSNVWCwHs4WSA1Saghm/ehDJxN5AsSP3QM8CiW+Q/Aa0DvLnYSejSRt9uKQmUgEq+biLWGPLUE5R6N5CVKAlIIKlbdbrtcgu6C/Um/gLWjHkdshZMvgAAAABJRU5ErkJggg==',mine:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzUlEQVRYCcVWwVXDMAx1gInIAAzCEehQLRwZhCOHdKVgmXxFVmTFdsojfa0tydL/kmynQ5hD9zNdp+Q7Po5ZjPPlnMme8OAZha1EcxBruqZ7BBgY2SoUsh8icacCmmIBHGuZJBQto0cgBd4BB1Y3ib0WAMAdJUm9IV3HaPQqsPEdx3y3a3njUKFoIlARr3lJE4Fp+j33QNEy9C3jTfZAa98lQa8C6XzL4Oi5HmPA7rvAI8BEQYJKTuByPAJOAF4L5C03gwS9O8b4Se+QaxgWPe4BWQnoOBGLbIkAnDEGedYRMYKzfdGRLElgKcaNvaoFFjhFLOjn09uJzETEIpORriJA0ZzHAkokQOT++yvQ13oOExBV0NlSpnMERsbSDp27CS3Cpo5ILJuRQDj4x+tzeHn/ZJ/z5Smzk+FwBTj6OkmZErh4htK/pNIpEL51UwWYnJbsZelJn8l/UQEPPNnkTxUBvoSkZ5yTHl9loiyzTJWdxZoWUKD1JmTXNKkCyV1yqYYAeRwGymFXqaoF6/Lbz2orUES2dn9xsWH49wpYBPgmWwiTrHVGLn0qTcAD8mx96NGrtAew6wEKuRuo5KgJaCAtl+J063ULugP1Ov4AkkRryDTU9jcAAAAASUVORK5CYII=',dead:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABXklEQVRYCe1UCw7DIAjVZSea9z9Cd6VO1GcYFT+sydKkTVpU4PHUV7zbnfnZ3lvKDa9gxnhOZmo0/WS+GjYiUAtjtwKJ/D+ReAjA5lQpjthKEgsrtkcgAQ+Ko5aZRI8AwJMNIQsNlhbrmC7B+PrOX3A4ASq4bVn5iVUhUdaMWqAy7XeP63sETy9F0RiWjwtCNOvP0gkM4E0nMPoNBzWz+5dG1BNh2pEEh/BgC0PT7nNu+/6hi6QDaCEmfOmgzBFrsiMNYGdE8/j4+PNlD30Re4zrrGgaQEFY12pIYQ/VH2uYSPQ0UHm3ipNTW6+JE4MpAhM45pCbwH0C1zgB2Y4heW0d/hmLTiZjeYOhDsfnPFb6lruh1gl5ERovA0sAbX4NDWjsz1j/+wm0RNgTHN/0bBzPOYzlCWiglMh9fCxBez4Z67S/AKoHGOYAwFz6MUfc0LauYJh0ZoC8gjOxp7A+vpyUFd1rl2kAAAAASUVORK5CYII='};
+const GM_SPR={idle:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVRYCe1VO1bEMAy0gRORgpKDUAJ7qF0oOQglRbgRL3i8GT9HkWzHCR1+L6voO7Oy5Xg3ue41fo8xd7gf3Ply7qpz15hl0fSN+WaYr3QgAfPfKpU8OoDV04UbpeDKVABHbCK5SmwwlAjEwhVwQsTY0+uJerNsPQPFgjnJ0V0PZjEhc5Y6kIVdX4fhutd0SJ32LXITgS2FW2M3bcE4LtsrdQGqHc7V2B7SAYwhnoyQBg5+sC98JQKRLWcc2dxzKYPLZ3fAAuD269PhESvFlAikHJLAPwR4LgGOQGUEYY8++MOS+mxMXKKe/8DDAmpUGL90CzKRnSCh95en6fntA+68Swx31iEkIKXLZ53ZoTPJTxuBqdek9S1YFNbAWZjbQ13K0AGa/M/DI9+TtDqQAo54mbcgfKz+hgDPicV10U0ZtHsLQsHVQSTI3H4SULegaQxZ0JKlMwKC86OmH0IAlSskVHAYDyOAYj0kmqYAo6YVr40gSNVWCwHs4WSA1Saghm/ehDJxN5AsSP3QM8CiW+Q/Aa0DvLnYSejSRt9uKQmUgEq+biLWGPLUE5R6N5CVKAlIIKlbdbrtcgu6C/Um/gLWjHkdshZMvgAAAABJRU5ErkJggg==',mine:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzUlEQVRYCcVWwVXDMAx1gInIAAzCEehQLRwZhCOHdKVgmXxFVmTFdsojfa0tydL/kmynQ5hD9zNdp+Q7Po5ZjPPlnMme8OAZha1EcxBruqZ7BBgY2SoUsh8icacCmmIBHGuZJBQto0cgBd4BB1Y3ib0WAMAdJUm9IV3HaPQqsPEdx3y3a3njUKFoIlARr3lJE4Fp+j33QNEy9C3jTfZAa98lQa8C6XzL4Oi5HmPA7rvAI8BEQYJKTuByPAJOAF4L5C03gwS9O8b4Se+QaxgWPe4BWQnoOBGLbIkAnDEGedYRMYKzfdGRLElgKcaNvaoFFjhFLOjn09uJzETEIpORriJA0ZzHAkokQOT++yvQ13oOExBV0NlSpnMERsbSDp27CS3Cpo5ILJuRQDj4x+tzeHn/ZJ/z5Smzk+FwBTj6OkmZErh4htK/pNIpEL51UwWYnJbsZelJn8l/UQEPPNnkTxUBvoSkZ5yTHl9loiyzTJWdxZoWUKD1JmTXNKkCyV1yqYYAeRwGymFXqaoF6/Lbz2orUES2dn9xsWH49wpYBPgmWwiTrHVGLn0qTcAD8mx96NGrtAew6wEKuRuo5KgJaCAtl+J063ULugP1Ov4AkkRryDTU9jcAAAAASUVORK5CYII=',dead:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABXklEQVRYCe1UCw7DIAjVZSea9z9Cd6VO1GcYFT+sydKkTVpU4PHUV7zbnfnZ3lvKDa9gxnhOZmo0/WS+GjYiUAtjtwKJ/D+ReAjA5lQpjthKEgsrtkcgAQ+Ko5aZRI8AwJMNIQsNlhbrmC7B+PrOX3A4ASq4bVn5iVUhUdaMWqAy7XeP63sETy9F0RiWjwtCNOvP0gkM4E0nMPoNBzWz+5dG1BNh2pEEh/BgC0PT7nNu+/6hi6QDaCEmfOmgzBFrsiMNYGdE8/j4+PNlD30Re4zrrGgaQEFY12pIYQ/VH2uYSPQ0UHm3ipNTW6+JE4MpAhM45pCbwH0C1zgB2Y4heW0d/hmLTiZjeYOhDsfnPFb6lruh1gl5ERovA0sAbX4NDWjsz1j/+wm0RNgTHN/0bBzPOYzlCWiglMh9fCxBez4Z67S/AKoHGOYAwFz6MUfc0LauYJh0ZoC8gjOxp7A+vpyUFd1rl2kAAAAASUVORK5CYII=',rhead:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA+0lEQVRYCe1UWRLDIAiNnZ6o3v8I9ko2mJJaVEBM649mMoiyPNncFjfzCs+QdP3Dm23clZotmE6p3xSTAJyO8bXEEtwPgbgRg1W24RxlT5B40EM5AMmw4Bx9mUFIKUAHLFWCrNrgIlAoeP9d7ZQvFBQHXQAU9rpFHDMHemoAHJu64ZIaGBlEXArSi3LjmHNKra8/8gWBbv9xv0tfCCHCD9I53fecvnjH1cAB8AMz59N+b78iSoWQcKAB0CzGd3pMxYe4VACEQTMEgCtCBPlTugCsCEyPgKoNoQ1qrfivOQD+0zCCDVlDMwBsaSJAfF7LTq+BBWBFYEVgegReIY1gs317p1UAAAAASUVORK5CYII=',rdead:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABGklEQVRYCe1UbRLEEAxtd/ZE6/5H0CtZL8S0ltCYrj90TNB8PPGSfXObetjDkq35GLWPd6dlDebeaV9VawFIgfm2mSf8HwLxyhwWt5XgrJtA8sEdKQEgx43gHEsNQgLAzkkaE4jGEodpjUdQzl2ogp8MIKC1gfmEKoKIZ0ouIEx5On/uvHOa0MKa5XkdPXhxf9zKQMO9KgOtMmzEDL9HGpFEQrpR7pyJxzIiVN0+2Jbfn3lBPGAueIMLD+KedXWyQsDcWQICMOnzCKgC5Evkvi57iYQhQ0F9KzWk+DwD6Uf7AHp5uFLwk8kQAImEpxjPLReAlYHpGegqQ9RAqRT/1QcQv9YthnoAHPdkAHqPjekcWABWBlYGpmfgCz6Mqe52jaY6AAAAAElFTkSuQmCC',rl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAd0lEQVRYCe2XORLAIAwDcSb//3KOwo0HUSgQmqVhOGyJdeEh2tW2jmOr+iOOAQhAAAIQGBH4pUsoAyme87KWoQwsE6yJMQABCEAAAhCIztdMdcCojWTGupZAib9aozPbyyki87Upmmtx3d/ulcDPZkTWEhgpvoXcCv0KORsAcMoAAAAASUVORK5CYII=',rr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAdklEQVRYCe2XwQoAIQhEs///5906BGEoaEKX1yU0acbXQZL2taerP1Uf4hiAAAQgAIEqAumJUmFgia89NF4qDIQEdTEGIAABCEAAAnLxNbOmn+iB48XZJ7DEp5Z3dnjJGphd7p3q+BCyEjdPYN0ZymcJhES84h+tPwk6aAoCJgAAAABJRU5ErkJggg==',rp:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA1ElEQVRYCe2VPQ7CMAyFbeBOHTkII9BDpXTkIIwcqip1VFeOE0VQOUyOVDU/jt/TFzdFmMGkhSHsynPYtctwkxtwAk7gZPhF6VSlGwZ1UKsjKImTNs0nay0MJALH9wvoUW2LMTPQ33ulAYRbItfjGI8pEJ3j9zH/E9jQeLvM18eTEiGvyawWRbjhpMQsLEVqfQsDtfxxbaEQ31OXh/7FwHoEEIZz5sDCgCy0TGCZSI5IB5gXoRRY0bMBnLo2BKRmqV8lZHYPlJS/mXMDTsAJOAEn4AQ+5/Uk1/pCFhAAAAAASUVORK5CYII='};
 const GM_ORES=[
 {id:'coal',n:'Coal',v:1,min:0,w:100,c:['#23232b','#55555f']},
 {id:'copper',n:'Copper',v:2,min:0,w:80,c:['#a85a2e','#e8955c']},
@@ -34531,6 +34538,24 @@ const gmImgs={};let gmReady=null;const gmTint=new Map();
 function gmLoadSprites(){if(!gmReady)gmReady=Promise.all(Object.keys(GM_SPR).map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{gmImgs[k]=i;r()};i.onerror=()=>r();i.src=GM_SPR[k]})));return gmReady}
 function gmSprite(frame,hue){const key=frame+'|'+hue;let c=gmTint.get(key);if(c)return c;const im=gmImgs[frame];c=document.createElement('canvas');c.width=c.height=32;if(!im)return c;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,32,32),a=d.data,[r,g,b]=hsl2rgb(hue/360,1,.5);
 for(let i=0;i<a.length;i+=4)if(a[i]===0&&a[i+1]===255&&a[i+2]===0&&a[i+3]>0){a[i]=r;a[i+1]=g;a[i+2]=b}x.putImageData(d,0,0);gmTint.set(key,c);return c}
+
+/* ---- rigged monkey: head+torso and arms are separate parts with pivots, drawn at the canvas resolution ---- */
+function gmRig(c,x,y,flip,o){const hue=o.hue,t=o.t||0,pose=o.pose||'idle',al=o.alpha===undefined?1:o.alpha;
+const head=gmSprite(pose==='dead'?'rdead':'rhead',hue),L=gmSprite('rl',hue),R=gmSprite('rr',hue),RP=gmSprite('rp',hue);
+let bob=0,lean=0,aL=0,aR=0,pick=false,fall=0;
+if(pose==='walk'){const w=Math.sin(t/105);bob=-Math.abs(w)*1.6;lean=.06;aL=w*.8;aR=-w*.8}
+else if(pose==='mine'||pose==='swing'){const per=pose==='swing'?300:480,ph=(t%per)/per;pick=true;
+ if(ph<.62){const e=ph/.62;aR=.35-e*e*1.5;lean=-.05*e;bob=-e*.8}else{const e=(ph-.62)/.38,k=1-Math.pow(1-e,3);aR=-1.15+k*1.75;lean=.1*Math.sin(e*Math.PI);bob=e*.6}
+ aL=Math.sin(t/160)*.12-.1}
+else if(pose==='dead'){fall=1;aL=-2.3;aR=2.1}
+else{bob=Math.sin(t/420)*.7;aL=Math.sin(t/520)*.07;aR=-Math.sin(t/520)*.07}
+c.save();c.globalAlpha=al;c.translate(Math.round(x)+16,Math.round(y)+30);if(flip)c.scale(-1,1);
+if(fall)c.rotate(1.45);else c.rotate(lean);
+c.translate(-16,-30+Math.round(bob));
+const arm=(img,px,py,a)=>{c.save();c.translate(px,py);c.rotate(a);c.drawImage(img,-px,-py);c.restore()};
+arm(L,6.5,13.5,aL);c.drawImage(head,0,0);
+if(pick)arm(RP,16.5,14,aR);else arm(R,16.5,13.5,aR);
+c.restore();c.globalAlpha=1}
 const gmOreTiles={};
 function gmOreTile(o){let c=gmOreTiles[o.id];if(c)return c;c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.fillStyle='#5b5068';x.fillRect(0,0,16,16);x.fillStyle='#4a4057';x.fillRect(0,0,16,1);x.fillRect(0,0,1,16);x.fillStyle='#6a5f78';x.fillRect(15,1,1,15);x.fillRect(1,15,15,1);
 let sd=o.id.length*7+o.v;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
@@ -34603,7 +34628,7 @@ function drawFx(cx,cy){S.parts.forEach(p=>{ctx.fillStyle=p.c;ctx.fillRect(Math.r
 function updSolo(dt){const front=G.lv;let mv=0;const K=S.keys;if(K.ArrowLeft||K.a)mv-=1;if(K.ArrowRight||K.d)mv+=1;const want=S.auto||S.held||K[' '];
 if(!mv&&want&&S.pos<front-.01)mv=1;
 S.mining=false;
-if(mv){S.pos=clamp(S.pos+mv*dt/1000*5,0,front);S.fx=mv;S.prog=0}
+S.walking=!!mv;if(mv){S.pos=clamp(S.pos+mv*dt/1000*5,0,front);S.fx=mv;S.prog=0}
 else if(S.pos>=front-.01){S.pos=front;if(!S.target)S.target=gmRoll(gmLevel(front),G.lk);
 if(want){S.mining=true;S.fx=1;S.prog+=dt;const ms=gmBlockMs(front,G.sp);if(((S.t/140)|0)!==(((S.t-dt)/140)|0))gmBeep(180+Math.random()*60,.05,'square',.03);
 if(S.prog>=ms){const o=S.target,px=front*16+24,py=(front+1)*16-18;burst(px,py,[o.c[0],o.c[1],'#6a5f78'],10);const got=giveOre(o);pop(px,py-10,got?'+'+o.n:'Pack full!',got?o.c[1]:'#ff6b6b');gmBeep(300,.09,'triangle',.06,520);G.lv++;S.pos=G.lv;S.prog=0;S.target=null;touch();paintUI();saveSoon()}}else S.prog=Math.max(0,S.prog-dt*2)}
@@ -34617,7 +34642,7 @@ ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,sy+1),W,H);ctx.clip();const i0=
 for(let i=i0;i<=i1;i++){const x=i*16-8-cx,y=(i+1)*16-32-cy;ctx.fillStyle='#17121f';ctx.fillRect(x,y,32,32);ctx.fillStyle='#241c30';ctx.fillRect(x,y+30,32,2)}
 if(S.target){const bx=front*16+16-cx,by=(front+1)*16-26-cy;ctx.drawImage(gmOreTile(S.target),bx,by);const n=Math.floor(clamp(S.prog/gmBlockMs(front,G.sp),0,1)*CRACKS.length);ctx.fillStyle='#14101a';for(let i=0;i<n;i++)ctx.fillRect(bx+CRACKS[i][0],by+CRACKS[i][1],1,1)}
 ctx.restore();
-const spr=gmSprite(S.mining&&((S.t/140)|0)%2?'mine':'idle',G.hue);monkey(spr,S.pos*16-8-cx,(S.pos+1)*16-32-cy,S.fx<0);
+gmRig(ctx,S.pos*16-8-cx,(S.pos+1)*16-32-cy,S.fx<0,{hue:G.hue,t:S.t,pose:S.mining?'mine':S.walking?'walk':'idle'});
 drawFx(cx,cy);label('Level '+gmLevel(front),4,4,'#ffe27a');if(S.auto)label('AUTO',W-30,4,'#7dffa0');const cap=gmPackN(G.pack)>=gmPackCap(G.pk);if(cap)label('PACK FULL - SELL!',90,H-12,'#ff6b6b')}
 /* ---- multiplayer: shared mine hall, PvP and drops ---- */
 const MPH=900,GROUND=150;let mp=null;
@@ -34625,7 +34650,7 @@ const mpHeld=v=>{if(mp)mp.held=v};
 function mpOverlay(h){const ov=$q('.gm-ov');ov.hidden=!h;ov.innerHTML=h||''}
 const box=(t,b)=>'<div class="gm-box"><h3>'+t+'</h3>'+b+'</div>';
 async function mpLobbies(){
-if(session.kind!=='acct'||bank.mode!=='cloud'){mpOverlay(box('Multiplayer','<p>Multiplayer needs a Winux account and a connection to the cloud. Sign in with an account (not guest) on Winux 10 Deluxe.</p><button class="sbtn" data-o="close">Close</button>'));return}
+if(session.kind!=='acct'||bank.mode!=='cloud'){mpOverlay(box('Multiplayer','<p>'+(session.kind!=='acct'?GUEST_MSG:'Multiplayer needs a cloud connection. Use Winux 10 Deluxe with internet.')+'</p><button class="sbtn" data-o="close">Close</button>'));return}
 mpOverlay(box('Multiplayer','<p>Loading lobbies...</p>'));let rows=[];
 try{const{M,db}=await gmCloud();const s=await tmo(M.get(gmP(M,db,'gmlobby')),12000),v=s.val()||{},now=Date.now();rows=Object.keys(v).map(id=>({id,n:String(v[id].n||'Lobby').slice(0,24),tier:gmNum(v[id].tier,1000),c:gmNum(v[id].c,99),t:+v[id].t||0})).filter(l=>/^[a-z0-9]{4,30}$/.test(l.id)&&now-l.t<10*60000).sort((a,b)=>b.t-a.t).slice(0,20)}
 catch(e){mpOverlay(box('Multiplayer','<p>Could not load lobbies. Check your connection.</p><button class="sbtn" data-o="refresh">Try again</button> <button class="sbtn" data-o="close">Close</button>'));return}
@@ -34701,7 +34726,7 @@ function mpUpdate(dt){const P=mp.P,K=S.keys,now=Date.now();
 for(const k of Object.keys(mp.rp)){const r=mp.rp[k];r.x+=(r.tx-r.x)*Math.min(1,dt/90);r.y+=(r.ty-r.y)*Math.min(1,dt/90);r.flash=Math.max(0,(r.flash||0)-dt)}
 mp.flash=Math.max(0,mp.flash-dt);
 if(P.dead){if(now>=mp.respawnAt)mpRespawn();fx(dt);mpPanel();return}
-let mv=0;if(K.ArrowLeft||K.a)mv--;if(K.ArrowRight||K.d)mv++;if(mv){P.x=clamp(P.x+mv*72*dt/1000,10,MPH-10);P.f=mv}
+let mv=0;if(K.ArrowLeft||K.a)mv--;if(K.ArrowRight||K.d)mv++;mp.walk=!!mv&&P.y>=GROUND-1;if(mv){P.x=clamp(P.x+mv*72*dt/1000,10,MPH-10);P.f=mv}
 if((K.ArrowUp||K.w||K[' '])&&P.y>=GROUND-.1)P.vy=-190;P.vy+=520*dt/1000;P.y+=P.vy*dt/1000;if(P.y>=GROUND){P.y=GROUND;P.vy=0}
 P.swing=Math.max(0,P.swing-dt);P.cool=Math.max(0,P.cool-dt);if((mp.held||K.j||K.z||K.x||S.hit)&&P.cool<=0){S.hit=false;mpSwing()}else if(P.cool>0)S.hit=false;
 if(now-mp.hurtAt>6000&&P.hp<100)P.hp=Math.min(100,P.hp+dt/1000*3);
@@ -34715,9 +34740,9 @@ ctx.fillStyle='rgba(8,5,14,.62)';ctx.fillRect(0,28,W,GROUND-28);ctx.fillStyle='r
 for(let tx=60;tx<MPH;tx+=150){const x=tx-cx;if(x<-10||x>W+10)continue;ctx.fillStyle='#6b4a2a';ctx.fillRect(x,GROUND-52,2,10);ctx.fillStyle=((now/120|0)+tx)%3?'#ffb43a':'#ffe27a';ctx.fillRect(x-1,GROUND-58,4,6);ctx.fillStyle='rgba(255,180,60,.08)';ctx.fillRect(x-30,GROUND-80,62,60)}
 for(const n of mp.nodes){if(n.until>now)continue;if(!n.o)n.o=gmRoll(mp.meta.tier,G.lk);const x=n.x-8-cx;ctx.drawImage(gmOreTile(n.o),x,GROUND-16);const k=Math.floor(clamp(n.prog/gmBlockMs(mp.meta.tier*8,G.sp),0,1)*CRACKS.length);ctx.fillStyle='#14101a';for(let i=0;i<k;i++)ctx.fillRect(x+CRACKS[i][0],GROUND-16+CRACKS[i][1],1,1)}
 const bob=Math.sin(now/260)*2;for(const id of Object.keys(mp.drops)){const d=mp.drops[id];drawDrop(d,d.x-cx,GROUND-10+bob)}
-for(const k of Object.keys(mp.rp)){const r=mp.rp[k];if(performance.now()-r.seen>12000)continue;const fr=r.a===2?'dead':r.a===1?'mine':'idle';monkey(gmSprite(fr,r.hu||120),r.x-16-cx,r.y-32,r.f<0,r.flash>0&&((now/60)|0)%2?.4:1);
+for(const k of Object.keys(mp.rp)){const r=mp.rp[k];if(performance.now()-r.seen>12000)continue;const mvg=Math.abs(r.tx-r.x)>.6&&r.y>=GROUND-1;gmRig(ctx,r.x-16-cx,r.y-32,r.f<0,{hue:r.hu||120,t:now,pose:r.a===2?'dead':r.a===1?'swing':r.y<GROUND-2?'idle':mvg?'walk':'idle',alpha:r.flash>0&&((now/60)|0)%2?.4:1});
 label(r.n,r.x-cx-r.n.length*2.4,r.y-44,'#ffd0d0');if(r.hp<100&&r.a!==2){ctx.fillStyle='#300';ctx.fillRect(r.x-10-cx,r.y-36,20,2);ctx.fillStyle='#e33';ctx.fillRect(r.x-10-cx,r.y-36,Math.round(20*r.hp/100),2)}}
-const P=mp.P,inv=now<P.inv;monkey(gmSprite(P.dead?'dead':P.swing>0?'mine':'idle',G.hue),P.x-16-cx,P.y-32,P.f<0,P.dead?.5:(mp.flash>0||(inv&&((now/90)|0)%2))?.45:1);label(session.n,P.x-cx-session.n.length*2.4,P.y-44,'#c8ffd0');
+const P=mp.P,inv=now<P.inv;gmRig(ctx,P.x-16-cx,P.y-32,P.f<0,{hue:G.hue,t:P.swing>0?260-P.swing+(now%1):now,pose:P.dead?'dead':P.swing>0?'swing':mp.walk?'walk':'idle',alpha:P.dead?.5:(mp.flash>0||(inv&&((now/90)|0)%2))?.45:1});label(session.n,P.x-cx-session.n.length*2.4,P.y-44,'#c8ffd0');
 drawFx(cx,0);ctx.fillStyle='#300';ctx.fillRect(4,16,60,5);ctx.fillStyle=P.hp>30?'#4ade80':'#ef4444';ctx.fillRect(4,16,Math.round(60*Math.max(0,P.hp)/100),5);label('HP',4,4,'#fff');label(mp.meta.n+' (Level '+mp.meta.tier+')',34,4,'#ffe27a');
 if(P.dead){ctx.fillStyle='rgba(120,0,0,.35)';ctx.fillRect(0,0,W,H);label('DEFEATED - respawning...',96,80,'#fff')}}
 /* ---- input, loop, load ---- */
@@ -34753,7 +34778,7 @@ const hist=()=>{prefs.bolthist=Array.isArray(prefs.bolthist)?prefs.bolthist:[];r
 const addH=(t)=>{const h=hist();h.unshift({t:Date.now(),x:String(t).slice(0,120)});h.length=Math.min(h.length,40);savePrefs()};
 function lg(){const h=hist(),b=$q('.bll');b.innerHTML=h.length?'':'<small>No payments yet.</small>';h.forEach(r=>{const d=document.createElement('div');d.className='bol-h';d.innerHTML='<span></span><small></small>';$('span',d).textContent=r.x;$('small',d).textContent=new Date(r.t).toLocaleString();b.append(d)})}
 $q('.bpg').onclick=async()=>{if(busy)return;const name=$q('.bpu').value.trim(),amt=Math.floor(+$q('.bpa').value);
-if(session.kind!=='acct'||bank.mode!=='cloud'){info('Paying people needs a Winux account and a cloud connection.');return}
+if(session.kind!=='acct'||bank.mode!=='cloud'){info(session.kind!=='acct'?GUEST_MSG:'Paying people needs a cloud connection.');return}if(modGate('send bolts'))return;
 if(!name){info('Type the username of who you want to pay.');return}if(!(amt>0)){info('Enter a whole number of bolts.');return}
 const key=chKey(name);if(!key||key===session.k){info(key?'You cannot pay yourself.':'That is not a valid username.');return}
 busy=true;$q('.bpg').disabled=true;info('Checking the user...');
@@ -34764,7 +34789,7 @@ try{await tmo(M.runTransaction(gmP(M,db,'gm/'+key+'/b'),c=>Math.floor(+c||0)+amt
 addH('Paid '+nm+' '+fmt(amt)+' bolts');info('Sent '+fmt(amt)+' bolts to '+nm+'.');$q('.bpa').value='';play('Notification',.5,0)}
 catch(e){info('Could not reach the server. Nothing was sent.')}
 finally{busy=false;$q('.bpg').disabled=false}};
-async function dr(){const b=$q('.bdl');if(closed)return;if(session.kind!=='acct'||bank.mode!=='cloud'){b.innerHTML='<small>NuxDrive upgrades need a Winux account and a cloud connection.</small>';return}
+async function dr(){const b=$q('.bdl');if(closed)return;if(session.kind!=='acct'||bank.mode!=='cloud'){b.textContent=session.kind!=='acct'?GUEST_MSG:'NuxDrive upgrades need a cloud connection.';return}
 b.innerHTML='<small>Loading your drives...</small>';let ds;try{ds=await drvList()}catch(e){b.innerHTML='<small>Could not load your drives.</small>';return}
 if(!ds.length){b.innerHTML='<small>You do not have a NuxDrive. Create one from Files.</small>';return}
 b.innerHTML='';ds.forEach(d=>{const row=document.createElement('div');row.className='bol-d';row.innerHTML='<div class="bh"><b></b><small></small></div><div class="bt"></div>';$('b',row).textContent=d.name;$('small',row).textContent='Current size '+fmtB(d.cap);
@@ -34774,6 +34799,75 @@ nxt.forEach(t=>{const c=Math.max(1,t.cost-base),bt=document.createElement('butto
 return createWindow({title:'Bolts',icon:'bolts',w:420,h:460,node:el,onclose:()=>{closed=true;bank.subs.delete(paint)}})}
 Object.assign(IC,{gitmine:'<rect x="1" y="1" width="30" height="30" rx="6" fill="#2a2233"/><image href="'+GM_SPR.idle+'" x="0" y="0" width="32" height="32" style="image-rendering:pixelated"/>',bolts:'<circle cx="16" cy="16" r="14" fill="#f5b400"/><polygon points="16,6 23.5,10.5 23.5,19.5 16,24 8.5,19.5 8.5,10.5" fill="#ffe27a" stroke="#a87800" stroke-width="1.5"/><circle cx="16" cy="15" r="3.6" fill="#a87800"/>'});
 Object.assign(APPMAP,{gitmine:appGitMine,bolts:appBolts});
+
+/* ================= v14: themes, admin and moderation, account deletion ================= */
+const ADMIN_K='distroknight',isAdmin=()=>session.kind==='acct'&&session.k===ADMIN_K,isAdminName=n=>chKey(String(n||''))===ADMIN_K;
+const admBadge=()=>{const b=document.createElement('span');b.className='adm-b';b.textContent='\u2605 ADMIN';b.title='Winux administrator';return b};
+const GUEST_MSG='You can only do that on a registered account. Sign out of the guest account, then create an account or sign in.';
+const guestCard=t=>'<div class="ct-card"><h3>'+esc(t)+'</h3><p>'+GUEST_MSG+'</p><button class="btn" data-guest="1">Create an account</button></div>';
+/* ---- themes ---- */
+const themeSubs=new Set();
+function applyTheme(t){t=t==='legacy'?'legacy':'enhanced';document.documentElement.dataset.wtheme=t;const g=document.getElementById('th-glass');if(g)g.disabled=t==='legacy';return t}
+async function setTheme(t){t=applyTheme(t);prefs.theme=t;savePrefs();themeSubs.forEach(f=>f());
+if(session.kind==='acct'){try{const{M,db}=await gmCloud();await tmo(M.set(gmP(M,db,'settings/'+session.k+'/theme'),t),10000)}catch(e){toast('Theme','Saved on this device, but could not save to your account.',4200,'USBError')}}}
+let thTok=0;
+async function themeSync(){const my=++thTok;applyTheme(prefs.theme);if(session.kind==='acct'){try{const{M,db}=await gmCloud(),r=gmP(M,db,'settings/'+session.k+'/theme');const s=await tmo(M.get(r),10000);if(my!==thTok)return;const v=s.val();if(v==='legacy'||v==='enhanced'){prefs.theme=v;savePrefs();applyTheme(v)}else if(prefs.theme)M.set(r,prefs.theme).catch(()=>{})}catch(e){}}themeSubs.forEach(f=>f())}
+acSubs.add(themeSync);applyTheme(prefs.theme);
+function thmInit(el){const s=$('#thm',el);if(!s)return;const n=$('#thn',el);const paint=()=>{s.value=prefs.theme==='legacy'?'legacy':'enhanced';n.textContent=session.kind==='acct'?'Saved to your account, so it follows you to other devices.':'Sign in with an account to keep this theme on other devices.'};s.onchange=()=>setTheme(s.value);themeSubs.add(paint);paint();new MutationObserver(()=>{if(!el.isConnected)themeSubs.delete(paint)}).observe(document.body,{childList:true,subtree:true})}
+/* ---- moderation state ---- */
+const mod={mute:null,unsubs:[],tok:0};
+function modStop(){mod.unsubs.forEach(u=>{try{u()}catch(e){}});mod.unsubs=[];mod.mute=null}
+async function modForceOut(msg){if(session.kind!=='acct')return;const k=session.k;closeAllQuiet();try{await saveSnap('acct:'+k)}catch(e){}await liveWipe();await liveReinit();owner.set('none');chSaveCreds(null);session={kind:'none',n:null,k:null};acChanged();lk={mode:'main',other:false,busy:false,migCb:null};showLogin();setTimeout(()=>lkMsg(msg),150)}
+async function modStart(){modStop();if(session.kind!=='acct')return;const my=++mod.tok,k=session.k;try{const{M,db}=await gmCloud();if(my!==mod.tok)return;
+mod.unsubs.push(M.onValue(gmP(M,db,'mod/bans/'+k),s=>{const v=s.val();if(v&&my===mod.tok)modForceOut('This account has been banned'+(v.r?': '+String(v.r).slice(0,120):'.'))}));
+mod.unsubs.push(M.onValue(gmP(M,db,'mod/mutes/'+k),s=>{const v=s.val();mod.mute=v&&+v.until>Date.now()?{until:+v.until,r:String(v.r||'').slice(0,120)}:null}))}catch(e){}}
+acSubs.add(modStart);
+const modMuted=()=>mod.mute&&mod.mute.until>Date.now()?mod.mute:null;
+function modGate(what){const m=modMuted();if(!m)return false;toast('Timed out','You cannot '+what+' until '+new Date(m.until).toLocaleString()+(m.r?'. Reason: '+m.r:'.'),6500,'USBError');return true}
+async function modBanned(k){const{M,db}=await gmCloud();const s=await tmo(M.get(gmP(M,db,'mod/bans/'+k)),10000);return s.exists()?(s.val()||{r:''}):null}
+/* ---- admin actions ---- */
+function modAsk(title,dur,okLabel){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);w.close()};
+const el=mk('<div class="app pane dq"><div class="adm-f">'+(dur?'<label for="admd">How long</label><select id="admd"><option value="5">5 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option><option value="10080">7 days</option><option value="43200">30 days</option></select>':'')+'<label for="admr">Reason (shown to them)</label><input id="admr" maxlength="100" autocomplete="off"></div><div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1"></button></div></div>');$('[data-ok]',el).textContent=okLabel||'OK';
+el.addEventListener('click',e=>{if(e.target.closest('[data-ok]'))fin({r:$('#admr',el).value.trim().slice(0,100),mins:dur?+$('#admd',el).value:0});else if(e.target.closest('[data-x]'))fin(null)});const w=dlgWin(title,el,380,dur?240:190,()=>{if(!done){done=true;res(null)}})})}
+const admOk=name=>{const k=chKey(name);if(!isAdmin()){return false}if(k===ADMIN_K||k===session.k){msgBox('Admin','You cannot do that to the administrator account.');return false}return true};
+async function modTimeout(name){if(!admOk(name))return false;const a=await modAsk('Time out '+name,true,'Time out');if(!a)return false;const{M,db}=await gmCloud();
+await tmo(M.set(gmP(M,db,'mod/mutes/'+chKey(name)),{until:Date.now()+a.mins*60000,r:a.r,by:session.n,t:Date.now(),n:name}),10000);toast('Admin',name+' is timed out.',3500,'Notification');return true}
+async function modClearTimeout(name){if(!admOk(name))return false;const{M,db}=await gmCloud();await tmo(M.remove(gmP(M,db,'mod/mutes/'+chKey(name))),10000);toast('Admin','Timeout removed for '+name+'.',3500,'Notification');return true}
+async function modBan(name){if(!admOk(name))return false;const a=await modAsk('Ban '+name,false,'Ban');if(!a)return false;const{M,db}=await gmCloud();
+await tmo(M.set(gmP(M,db,'mod/bans/'+chKey(name)),{r:a.r,by:session.n,t:Date.now(),n:name}),10000);toast('Admin',name+' is banned.',3500,'Notification');return true}
+async function modUnban(name){if(!admOk(name))return false;const{M,db}=await gmCloud();await tmo(M.remove(gmP(M,db,'mod/bans/'+chKey(name))),10000);toast('Admin',name+' is unbanned.',3500,'Notification');return true}
+async function modTools(host,name,extra){if(!isAdmin())return;const k=chKey(name);if(k===ADMIN_K||k===session.k)return;
+const box=document.createElement('div');box.className='adm-tools';box.innerHTML='<small>Admin tools</small><div class="adm-btns"></div>';host.append(box);const row=$('.adm-btns',box);
+const draw=async()=>{let ban=null,mute=null;try{const{M,db}=await gmCloud();const[b,m]=await Promise.all([M.get(gmP(M,db,'mod/bans/'+k)),M.get(gmP(M,db,'mod/mutes/'+k))]);ban=b.val();mute=m.val()}catch(e){row.textContent='Could not reach the server.';return}
+row.innerHTML='';const add=(t,f)=>{const b=document.createElement('button');b.className='sbtn';b.textContent=t;b.onclick=async()=>{b.disabled=true;try{await f()}catch(e){toast('Admin','That did not work. Check your connection.',3500,'USBError')}draw()};row.append(b)};
+add('Time out',()=>modTimeout(name));if(mute&&+mute.until>Date.now())add('Remove timeout',()=>modClearTimeout(name));
+add(ban?'Unban':'Ban',()=>ban?modUnban(name):modBan(name));(extra||[]).forEach(([t,f])=>add(t,f));
+if(ban||(mute&&+mute.until>Date.now())){const p=document.createElement('p');p.className='st';p.textContent=(ban?'Banned. ':'')+(mute&&+mute.until>Date.now()?'Timed out until '+new Date(+mute.until).toLocaleString()+'.':'');row.append(p)}};draw()}
+function appAdmin(){if(!isAdmin()){msgBox('Admin panel','Only the administrator can open this.');return}
+const el=mk('<div class="app adm"><h3>Admin panel</h3><form class="adm-find"><input id="admu" maxlength="16" placeholder="Username" aria-label="Username" autocomplete="off"><button class="btn">Look up</button></form><div class="adm-res"></div><h4>Banned</h4><div class="adm-bans"></div><h4>Timed out</h4><div class="adm-mutes"></div></div>');
+let un=[];const list=(box,v,kind)=>{box.innerHTML='';const ks=Object.keys(v||{}).filter(chOk).filter(k=>kind==='ban'||+v[k].until>Date.now());if(!ks.length){box.innerHTML='<small>None.</small>';return}ks.forEach(k=>{const d=v[k],r=document.createElement('div');r.className='adm-row';r.innerHTML='<span></span><button class="sbtn"></button>';$('span',r).textContent=chSafe(String(d.n||k))+(d.r?' \u00b7 '+String(d.r).slice(0,60):'')+(kind==='mute'?' \u00b7 until '+new Date(+d.until).toLocaleTimeString():'');const b=$('button',r);b.textContent=kind==='ban'?'Unban':'Remove';b.onclick=async()=>{b.disabled=true;try{const{M,db}=await gmCloud();await tmo(M.remove(gmP(M,db,'mod/'+(kind==='ban'?'bans/':'mutes/')+k)),10000)}catch(e){b.disabled=false}};box.append(r)})};
+gmCloud().then(({M,db})=>{if(!el.isConnected&&!un)return;un.push(M.onValue(gmP(M,db,'mod/bans'),s=>list($('.adm-bans',el),s.val(),'ban')));un.push(M.onValue(gmP(M,db,'mod/mutes'),s=>list($('.adm-mutes',el),s.val(),'mute')))}).catch(()=>{$('.adm-bans',el).textContent='Could not reach the server.'});
+$('.adm-find',el).onsubmit=async e=>{e.preventDefault();const v=$('#admu',el).value.trim(),res=$('.adm-res',el);res.innerHTML='';if(!chOk(v)){res.textContent='Usernames are 3 to 16 letters, numbers or underscores.';return}try{const{M,db}=await gmCloud();const s=await tmo(M.get(gmP(M,db,'users/'+chKey(v))),10000);if(!s.exists()){res.textContent='No user called "'+v+'".';return}const n=chSafe(s.val().n);const h=document.createElement('b');h.textContent=n;res.append(h);modTools(res,n)}catch(err){res.textContent='Could not reach the server.'}};
+return createWindow({title:'Admin panel',icon:'shield',w:460,h:500,node:el,onclose:()=>{const u=un;un=null;u.forEach(f=>{try{f()}catch(e){}})}})}
+Object.assign(APPMAP,{admin:appAdmin});
+/* ---- delete your own account ---- */
+function acDeleteFlow(){if(session.kind!=='acct')return;if(isAdmin()){msgBox('Delete account','The administrator account cannot be deleted.');return}
+const el=mk('<div class="app pane dq"><p style="margin:0;line-height:1.5">This permanently deletes <b></b>: your username, picture, banner, posts, follows, friends, bolts, GitMine progress and the NuxDrives you hold. Files on this device are erased too. It cannot be undone.</p><input id="dpw" type="password" placeholder="Type your password to confirm" autocomplete="off" aria-label="Password"><p class="lk-err" id="derr" role="alert" style="margin:0"></p><div class="row"><button class="sbtn" data-x="1">Cancel</button><button class="btn" data-ok="1">Delete my account</button></div></div>');$('b',el).textContent=session.n;
+let busy=false;const w=dlgWin('Delete account',el,420,260);
+el.addEventListener('click',async e=>{if(e.target.closest('[data-x]')){w.close();return}if(!e.target.closest('[data-ok]')||busy)return;const err=$('#derr',el),a=acStore.get();const pw=$('#dpw',el).value;if(!pw){err.textContent='Enter your password.';return}if(!cryptoOk()){err.textContent='This needs a secure (https) page.';return}
+busy=true;err.textContent='Checking password...';const tok=a&&a.blob&&a.blob.iv?await openTok(pw,a.blob):null;if(!tok){busy=false;err.textContent='Wrong password.';return}
+err.textContent='Deleting...';try{await acDeleteAll(tok);w.close();await acAfterDelete()}catch(x){busy=false;err.textContent='Could not finish. Check your connection and try again.'}})}
+async function acDeleteAll(tok){const{M,db}=await gmCloud(),R=p=>gmP(M,db,p),k=session.k,name=session.n;
+const u=await tmo(M.get(R('users/'+k)),12000);if(!u.exists()||u.val().h!==await chSha(tok))throw new Error('not yours');
+const keysOf=async p=>{try{const s=await tmo(M.get(R(p)),12000);return Object.keys(s.val()||{})}catch(e){return[]}};
+const rm=p=>tmo(M.remove(R(p)),12000).catch(()=>{});
+for(const f of await keysOf('friends/'+k))await rm('friends/'+f+'/'+k);await rm('friends/'+k);await rm('lastmsg/'+k);
+for(const f of await keysOf('social/follows/'+k))await rm('social/followers/'+f+'/'+k);for(const f of await keysOf('social/followers/'+k))await rm('social/follows/'+f+'/'+k);
+await rm('social/follows/'+k);await rm('social/followers/'+k);await rm('social/mylikes/'+k);await rm('social/quota/'+k);
+try{const s=await tmo(M.get(M.query(R('social/posts'),M.orderByChild('u'),M.equalTo(name))),12000);const ids=[];s.forEach(c=>{ids.push(c.key)});for(const id of ids){await rm('social/posts/'+id);await rm('social/postimg/'+id);await rm('social/comments/'+id)}}catch(e){}
+try{for(const d of await drvList()){if(d.cr!==k)continue;await rm('drive/'+d.id);await rm('drivenames/'+String(d.name).toLowerCase());await rm('driveidx/'+k+'/'+d.id)}}catch(e){}
+await rm('driveidx/'+k);await rm('gm/'+k);await rm('settings/'+k);await rm('pfp/'+k);await rm('banner/'+k);await rm('auth/'+k);await tmo(M.remove(R('users/'+k)),12000)}
+async function acAfterDelete(){const k=session.k;modStop();closeAllQuiet();acStore.set(null);chSaveCreds(null);pfpCache.delete(k);try{await SNAP.del('acct:'+k)}catch(e){}await liveWipe();await liveReinit();owner.set('none');bank.stop();bank.bal=0;session={kind:'none',n:null,k:null};acChanged();lk={mode:'main',other:false,busy:false,migCb:null};showLogin();setTimeout(()=>lkMsg('Your account was deleted.'),150)}
 
 /* ---------- fullscreen (Deluxe): Esc shuts the PC down ---------- */
 let fsActive=false;
