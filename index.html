@@ -603,6 +603,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .drv-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:8px;cursor:pointer;text-align:left;font:13px var(--font-ui)}.drv-row:hover{background:rgba(127,127,127,.15)}.drv-row.on{background:var(--accent);color:#fff}
 .drv-row span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drv-row small{opacity:.75;white-space:nowrap}
 .drv-empty{padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}.drv-empty p{margin:0;max-width:340px;line-height:1.5}
+
+.drv-sel{max-width:100%}
+.gm{display:flex!important;flex-direction:row;height:100%;min-height:0;background:#1b1624;color:#eee;outline:none}
+.gm-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#0e0b13}
+.gm-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gm-cv{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.gm-msg{min-height:22px;padding:4px 10px;font-size:12px;color:#ffe27a;background:#17121f}
+.gm-ov{position:absolute;inset:0;background:rgba(10,6,16,.82);display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}
+.gm-box{background:#241c30;border:1px solid #4a4058;border-radius:10px;padding:14px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:8px;font-size:13px}.gm-box h3{margin:0}.gm-box p{margin:0;line-height:1.4}
+.gm-lobs{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow:auto}.gm-lob{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#2f2640;padding:6px 8px;border-radius:8px}.gm-lob div{display:flex;flex-direction:column;min-width:0}.gm-lob b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-new{display:flex;gap:6px}.gm-new input{flex:1;min-width:0}
+.gm-side{width:240px;flex:none;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px;background:#241c30;border-left:1px solid #3a3048}
+.gm.narrow{flex-direction:column!important}.gm.narrow .gm-side{width:auto;border-left:0;border-top:1px solid #3a3048;max-height:48%}
+.gm-bal{display:flex;align-items:center;gap:8px}.gm-bal b{font-size:22px;color:#ffd24a}.gm-bal small{opacity:.7}
+.gm-nut{width:22px;height:22px;flex:none;background:#f5b400;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:inset 0 0 0 4px #ffe27a}.gm-nut.big{width:44px;height:44px}
+.gm-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.9}
+.gm-btns{display:flex;flex-direction:column;gap:6px}.gauto.on{outline:2px solid #4ade80}
+.gm-sec{display:flex;flex-direction:column;gap:6px}.gm-sec h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.gm-up{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.gm-up div{display:flex;flex-direction:column}.gm-up small{opacity:.7}
+.gm-ore{display:flex;align-items:center;gap:6px;font-size:12px}.gm-ore i{width:12px;height:12px;border-radius:3px;flex:none}.gm-ore span{flex:1}.gm-ore em{opacity:.7;font-style:normal}
+.gm-hue{display:flex;align-items:center;gap:8px}.ghue{flex:1;accent-color:#4ade80}.gsw{width:32px;height:32px;image-rendering:pixelated;background:#2a2233;border-radius:6px}
+.gm-pl,.gm-feed{font-size:11px;opacity:.85}.gm-feed{display:flex;flex-direction:column;gap:2px}.gmpi{display:flex;flex-direction:column;gap:6px}
+.bol{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;height:100%}
+.bol-hero{display:flex;align-items:center;gap:12px}.bol-hero small{display:block;opacity:.7}.bol-hero b{font-size:28px}
+.bol-tabs{display:flex;gap:6px}.bol-tabs .on{outline:2px solid var(--accent)}
+.bol-pane{display:flex;flex-direction:column;gap:8px}.bol-pane label{font-size:12px;opacity:.8}
+.bol-d{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.bol-d .bh{display:flex;justify-content:space-between;gap:8px}.bol-d .bt{display:flex;gap:6px;flex-wrap:wrap}
+.bol-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
 </style>
 <div id="os">
 <section id="power" class="stage on"><a class="backbtn" href="https://sites.google.com/view/sloppitygamesio/gameselection" target="_blank" rel="noopener noreferrer">&larr; Back</a><div class="deluxebox" id="deluxebox" hidden><a class="btn" id="deluxe" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Play Winux 10 Deluxe</a><small>More features: fullscreen mode and real web pages inside the Real Browser. This version still works, but Google Sites limits it.</small></div><div><button class="pbtn" id="pbtn" aria-label="Power on"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><p>Press to power on <b>Winux 10</b></p><small>Sound on for the full experience. Everything here is pretend.</small></div></section>
@@ -33211,8 +33239,8 @@ $('#pbtn').onclick=()=>{audio();loadSounds();goFull();bootSeq()};
 $('#lrestart').onclick=restart;$('#loff').onclick=async()=>{await powerDownSeq('Shutting down...');await blackSleep();show('power')};
 $('#srestart').onclick=restart;$('#soff').onclick=shutdown;$('#ssleep').onclick=goSleep;$('#lsleep').onclick=goSleep;
 /* start menu, icons, context menu */
-const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['shield','Winux Shield'],['welcome','Welcome']];
-const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['bin','Recycle Bin']];
+const APPLIST=[['browser','Surfy'],['files','Files'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['calendar','Calendar'],['clock','Clock'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['gitmine','GitMine'],['bolts','Bolts'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['shield','Winux Shield'],['welcome','Welcome']];
+const DESK=[['browser','Surfy'],['files','This PC'],['notepad','Notepad'],['calc','Calculator'],['terminal','Terminal'],['settings','Settings'],['paint','Paint'],['snake','Snake'],['mines','Minesweeper'],['taskmgr','Task Manager'],['sound','Sound Board'],['chat','Winux Chat'],['social','Chirp'],['gitmine','GitMine'],['bolts','Bolts'],['camera','Camera'],['photos','Photos'],['snip','Snipping Tool'],['bin','Recycle Bin']];
 $('#smgrid').innerHTML=APPLIST.map(([id,l])=>`<button class="sm-item" data-app="${id}">${svg(id==='welcome'?'welcome':id,30)}<span>${l}</span></button>`).join('');
 function closeStart(q){const was=$('#start').classList.contains('on');$('#start').classList.remove('on');$('#startbtn').classList.remove('on');if(was&&!q)play('start_menu_close')}
 $('#startbtn').onclick=()=>{if($('#start').classList.contains('on')){closeStart();return}$('#start').classList.add('on');$('#startbtn').classList.add('on');play('start_menu_open')};
@@ -33279,7 +33307,7 @@ wup.onchange=async()=>{const f=wup.files[0];wup.value='';if(!f)return;const i=aw
 const sd=()=>{dk.checked=!!prefs.dark},sb2=()=>{bs.textContent='Battery: '+batText()};darkSubs.add(sd);batSubs.add(sb2);sb2();
 return createWindow({title:'Settings',icon:'settings',w:540,h:520,node:el,onclose:()=>{darkSubs.delete(sd);batSubs.delete(sb2)}})}
 function appWelcome(){
-const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Your files are real: make, edit and delete them in <b>Files</b> and <b>Notepad</b>, and drag icons around the desktop. Snip your screen with <b>Snipping Tool</b>.</li><li>Post, like, comment and follow people on <b>Chirp</b> (needs internet).</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
+const el=mk(`<div class="app pane"><h3 style="font-size:22px">Welcome to Winux 10</h3><p style="margin:0">A tiny pretend operating system. Things to try:</p><ul style="margin:0;padding-left:18px;line-height:1.8"><li>Open <b>Surfy</b> and wander around the fake web.</li><li>Visit <b>DownloadHub</b> (dl-warez4u.biz) to install a harmless <b>fake virus</b>.</li><li>Type <code>help</code> in the Terminal.</li><li>Your files are real: make, edit and delete them in <b>Files</b> and <b>Notepad</b>, and drag icons around the desktop. Snip your screen with <b>Snipping Tool</b>.</li><li>Post, like, comment and follow people on <b>Chirp</b> (needs internet).</li><li>Dig for ore in <b>GitMine</b> and spend your bolts in <b>Bolts</b>.</li><li>Chat with real people in <b>Winux Chat</b> (needs internet).</li><li>Try <b>Camera</b>, a real photo booth, and <b>Photos</b>. Nothing is ever uploaded.</li><li>Tap the moon in the taskbar for <b>dark mode</b>.</li><li>Open <b>Task Manager</b> to watch viruses eat your CPU and end them one by one.</li><li>Try Paint, Snake, Minesweeper and the Sound Board.</li><li>Right-click the desktop to change the wallpaper.</li></ul><div class="row" style="justify-content:flex-start"><button class="btn" data-o="browser">Open Surfy</button><button class="btn alt" data-o="terminal">Open Terminal</button></div><p class="st">Viruses only live inside this page. Winux Shield (tray, bottom right) cleans them up any time.</p></div>`);
 el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openApp(b.dataset.o)});
 return createWindow({title:'Welcome',icon:'welcome',w:460,h:380,node:el})}
 function appShield(){
@@ -34332,29 +34360,57 @@ box.addEventListener('click',async e=>{const b=e.target.closest('[data-ac]');if(
 if(a==='out')doSignOut();
 else if(a==='mig'){const s=await SNAP.get('guest');if(!s)return;await liveLoad(s.data,true);await liveReinit();await SNAP.del('guest');toast('Guest data moved','It is now part of '+session.n+'.',4000,'Notification');acChanged()}
 else if(a==='era'){if(await askYes('Erase guest data','Erase the guest data you did not move? This cannot be undone.','Erase')){await SNAP.del('guest');acChanged()}}})}
-/* ================= v10: NuxDrive, a 512 KB encrypted cloud drive tied to your account ================= */
+/* ================= v10: NuxDrive, an encrypted cloud drive tied to your account (512 KB, upgradeable with bolts) ================= */
 const DRV_MAX=524288,DRV_OVH=28,IMG_L=[480,360,240,144,96,64,48,32,24,16],RATES=[44100,32000,22050,16000,11025,8000],AUDIO_RE=/^(mp3|wav|ogg|oga|m4a|aac|flac|opus|wma|weba)$/i;
 let DRV=null;const drvSubs=new Set(),drvNotify=()=>[...drvSubs].forEach(f=>f());
 const drvNameOk=n=>/^[A-Za-z0-9_-]{3,20}$/.test(n);
 const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?(n/1024).toFixed(n>=10240?0:1)+' KB':n+' B';
 const drvUsed=()=>Object.values((DRV&&DRV.files)||{}).reduce((a,f)=>a+(+f.s||0),0);
-const drvFree=()=>Math.max(0,DRV_MAX-drvUsed());
 const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const b64u8=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 function msgBox(title,msg){return new Promise(res=>{let d=false;const fin=()=>{if(d)return;d=true;res();w.close()};const el=mk('<div class="app pane dq"><p style="margin:0;line-height:1.5"></p><div class="row"><button class="btn" data-ok="1">OK</button></div></div>');$('p',el).textContent=msg;el.addEventListener('click',e=>{if(e.target.closest('[data-ok]'))fin()});const w=dlgWin(title,el,410,180,()=>{if(!d){d=true;res()}})})}
-async function drvKey(){const c=chCreds();if(!c||chKey(c.n)!==session.k)throw new Error('no key');const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('nuxdrive:'+c.t));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt','decrypt'])}
-async function drvSeal(u8){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await drvKey(),u8)),o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return o}
-async function drvOpen(u8){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(0,12)},await drvKey(),u8.slice(12)))}
+const drvFree=()=>Math.max(0,((DRV&&DRV.cap)||DRV_MAX)-drvUsed());
+const dkRaw=new Map(),dkKey=new Map(),enc8=s=>new TextEncoder().encode(s);
+acSubs.add(()=>{dkRaw.clear();dkKey.clear()});
+async function acctKey(){const c=chCreds();if(!c||chKey(c.n)!==session.k)throw new Error('no key');return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc8('nuxdrive:'+c.t)),'AES-GCM',false,['encrypt','decrypt'])}
+async function acctWrap(raw){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await acctKey(),raw)),o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return u8b64(o)}
+async function driveRaw(d){let r=dkRaw.get(d.id);if(r)return r;
+if(!d.wk){const c=chCreds();if(!c||chKey(c.n)!==session.k)throw new Error('no key');r=new Uint8Array(await crypto.subtle.digest('SHA-256',enc8('nuxdrive:'+c.t)))}
+else{const w=b64u8(d.wk);r=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},await acctKey(),w.slice(12)))}
+dkRaw.set(d.id,r);return r}
+async function driveKey(d){let k=dkKey.get(d.id);if(!k){k=await crypto.subtle.importKey('raw',await driveRaw(d),'AES-GCM',false,['encrypt','decrypt']);dkKey.set(d.id,k)}return k}
+async function drvSeal(u8,d){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await driveKey(d),u8)),o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return o}
+async function drvOpen(u8,d){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(0,12)},await driveKey(d),u8.slice(12)))}
 async function drvCtx(){const f=await chLoad();chCtx=chCtx||f;return f}
-const drvR=(M,db,p)=>M.ref(db,CH_R+'/drive/'+session.k+(p?'/'+p:''));
-async function drvLoad(){if(session.kind!=='acct'||!cryptoOk()){DRV=null;throw{code:'noacct'}}const{M,db}=await drvCtx();const m=await tmo(M.get(drvR(M,db,'meta')),12000);
-if(!m.exists()){DRV={none:true,files:{}};drvNotify();return DRV}const f=await tmo(M.get(drvR(M,db,'files')),12000);DRV={name:String(m.val().name||'NuxDrive'),files:f.val()||{}};drvNotify();return DRV}
-async function drvCreate(name){const{M,db}=await drvCtx();const r=await tmo(M.runTransaction(M.ref(db,CH_R+'/drivenames/'+name.toLowerCase()),cur=>cur===null?session.k:undefined),12000);if(!r.committed)return false;await tmo(M.set(drvR(M,db,'meta'),{name,t:Date.now()}),12000);return true}
-async function drvDeleteDrive(){const{M,db}=await drvCtx();const n=DRV&&DRV.name;await tmo(M.remove(drvR(M,db)),12000);if(n)await tmo(M.remove(M.ref(db,CH_R+'/drivenames/'+n.toLowerCase())),12000);DRV={none:true,files:{}};drvNotify()}
+const drvIdxR=(M,db,h,id)=>M.ref(db,CH_R+'/driveidx/'+h+(id?'/'+id:''));
+const drvR=(M,db,p,id)=>M.ref(db,CH_R+'/drive/'+(id||DRV.id)+(p?'/'+p:''));
+const drvCanCreate=()=>!(DRV&&DRV.list&&DRV.list.some(x=>x.cr===session.k));
+/* every drive this account holds (own, legacy, or picked up in GitMine) */
+async function drvList(){const{M,db}=await drvCtx();const R=p=>M.ref(db,CH_R+'/'+p);
+const idx=await tmo(M.get(R('driveidx/'+session.k)),12000),ids=new Set(idx.exists()?Object.keys(idx.val()):[]);
+const lm=await tmo(M.get(R('drive/'+session.k+'/meta')),12000);if(lm.exists()&&(!lm.val().h||lm.val().h===session.k))ids.add(session.k);
+const out=[];for(const id of ids){const m=id===session.k&&lm.exists()?lm:await tmo(M.get(R('drive/'+id+'/meta')),12000);if(!m.exists())continue;const v=m.val();if(v.h&&v.h!==session.k)continue;out.push({id,name:String(v.name||'NuxDrive'),cr:v.cr||id,cap:+v.cap||DRV_MAX,wk:v.wk||null})}
+return out}
+async function drvLoad(sel){if(session.kind!=='acct'||!cryptoOk()){DRV=null;throw{code:'noacct'}}
+const list=await drvList(),want=sel||(DRV&&DRV.id),d=list.find(x=>x.id===want)||list[0];
+if(!d){DRV={none:true,files:{},list:[],id:null,cap:DRV_MAX};drvNotify();return DRV}
+const{M,db}=await drvCtx();const f=await tmo(M.get(drvR(M,db,'files',d.id)),12000);DRV=Object.assign({},d,{files:f.val()||{},list,none:false});drvNotify();return DRV}
+async function drvCreate(name){const{M,db}=await drvCtx();const r=await tmo(M.runTransaction(M.ref(db,CH_R+'/drivenames/'+name.toLowerCase()),cur=>cur===null?session.k:undefined),12000);if(!r.committed)return false;
+const id=session.k+'_'+Date.now().toString(36),wk=await acctWrap(crypto.getRandomValues(new Uint8Array(32)));
+await tmo(M.set(M.ref(db,CH_R+'/drive/'+id+'/meta'),{name,t:Date.now(),cr:session.k,h:session.k,wk,cap:DRV_MAX}),12000);await tmo(M.set(drvIdxR(M,db,session.k,id),1),12000);return id}
+async function drvDeleteDrive(){const{M,db}=await drvCtx(),d=DRV;await tmo(M.remove(drvR(M,db,'',d.id)),12000);await tmo(M.remove(M.ref(db,CH_R+'/drivenames/'+d.name.toLowerCase())),12000);await tmo(M.remove(drvIdxR(M,db,session.k,d.id)),12000);DRV=null;drvNotify()}
+async function drvSetCap(id,cap){const{M,db}=await drvCtx();await tmo(M.update(drvR(M,db,'meta',id),{cap}),12000);if(DRV&&DRV.id===id)DRV.cap=cap;drvNotify()}
+/* GitMine hands drives over: prepare the secret to leave on the ground, then give the drive up */
+async function drvDropPrep(d){return{id:d.id,name:d.name,cr:d.cr,dk:u8b64(await driveRaw(d))}}
+async function drvGiveUp(d){const{M,db}=await drvCtx();await tmo(M.update(drvR(M,db,'meta',d.id),{h:'ground'}),12000);await tmo(M.remove(drvIdxR(M,db,session.k,d.id)),12000);dkRaw.delete(d.id);dkKey.delete(d.id);drvNotify()}
+async function drvTake(info){const{M,db}=await drvCtx();if(!info||!/^[a-z0-9_]{3,60}$/.test(String(info.id))||typeof info.dk!=='string')return false;let raw;try{raw=b64u8(info.dk)}catch(e){return false}if(raw.length!==32)return false;
+const mr=drvR(M,db,'meta',info.id),m=await tmo(M.get(mr),12000);if(!m.exists())return false;const wk=await acctWrap(raw),prev=m.val().h;
+await tmo(M.update(mr,{h:session.k,wk,cr:m.val().cr||String(info.cr||info.id)}),12000);await tmo(M.set(drvIdxR(M,db,session.k,info.id),1),12000);
+if(prev&&prev!=='ground'&&prev!==session.k)M.remove(drvIdxR(M,db,prev,info.id)).catch(()=>{});drvNotify();return true}
 function drvUnique(name){const have=new Set(Object.values(DRV.files).map(f=>f.n));if(!have.has(name))return name;const i=name.lastIndexOf('.'),b=i>0?name.slice(0,i):name,e=i>0?name.slice(i):'';for(let k=2;k<999;k++)if(!have.has(b+' ('+k+')'+e))return b+' ('+k+')'+e;return name}
-async function drvPut(name,u8){await drvLoad();if(DRV.none)return{err:'nodrive'};const sealed=await drvSeal(u8);if(drvUsed()+sealed.length>DRV_MAX)return{err:'space',need:sealed.length,free:drvFree()};
-const{M,db}=await drvCtx();name=drvUnique(name.slice(0,80));const id=M.push(drvR(M,db,'files')).key;await tmo(M.set(drvR(M,db,'blob/'+id),u8b64(sealed)),20000);await tmo(M.set(drvR(M,db,'files/'+id),{n:name,s:sealed.length,m:Date.now()}),12000);DRV.files[id]={n:name,s:sealed.length,m:Date.now()};drvNotify();return{ok:1}}
-async function drvGet(id){const{M,db}=await drvCtx();const s=await tmo(M.get(drvR(M,db,'blob/'+id)),20000);if(!s.exists())throw new Error('gone');return drvOpen(b64u8(s.val()))}
+async function drvPut(name,u8){await drvLoad();if(DRV.none)return{err:'nodrive'};if(u8.length>11e6)return{err:'big'};const sealed=await drvSeal(u8,DRV);if(drvUsed()+sealed.length>DRV.cap)return{err:'space',need:sealed.length,free:drvFree()};
+const{M,db}=await drvCtx();name=drvUnique(name.slice(0,80));const id=M.push(drvR(M,db,'files')).key;await tmo(M.set(drvR(M,db,'blob/'+id),u8b64(sealed)),60000);await tmo(M.set(drvR(M,db,'files/'+id),{n:name,s:sealed.length,m:Date.now()}),12000);DRV.files[id]={n:name,s:sealed.length,m:Date.now()};drvNotify();return{ok:1}}
+async function drvGet(id){const{M,db}=await drvCtx();const s=await tmo(M.get(drvR(M,db,'blob/'+id)),60000);if(!s.exists())throw new Error('gone');return drvOpen(b64u8(s.val()),DRV)}
 async function drvRemove(id){const{M,db}=await drvCtx();await tmo(M.remove(drvR(M,db,'files/'+id)),12000);await tmo(M.remove(drvR(M,db,'blob/'+id)),12000);delete DRV.files[id];drvNotify()}
 /* compression helpers */
 function imgEncode(img,p,fmt){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,land=iw>=ih,W=land?Math.round(p*16/9):p,H=land?p:Math.round(p*16/9),s=Math.min(1,W/iw,H/ih),w=Math.max(1,Math.round(iw*s)),h=Math.max(1,Math.round(ih*s));
@@ -34389,7 +34445,7 @@ const p=+$('#ndp',el).value,fmt=$('#ndf',el).value,r=await imgFit(img,p,fmt,free
 return{out:{name:name.replace(/\.[^.]+$/,'')+'.'+fmt,blob:r.blob},msg:'Result: '+fmtB(r.blob.size)+' at '+r.p+'p'+(r.p<p?' (lowered from '+p+'p to fit the free space)':'')}})}
 async function audDialog(name,blob,free){if(blob.size>60e6){await msgBox('NuxDrive','That audio file is too big to compress here.');return null}let buf;
 try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;buf=await new OC(1,1,44100).decodeAudioData(await blob.arrayBuffer())}catch(e){await msgBox('NuxDrive','That audio file could not be read.');return null}
-if(buf.duration>900){await msgBox('NuxDrive','That audio is over 15 minutes long. It could never fit in 512 KB, even compressed.');return null}
+if(buf.duration>900){await msgBox('NuxDrive','That audio is over 15 minutes long. It could never fit in the drive, even compressed.');return null}
 const html=`<label class="nd-l">Max sample rate <select id="ndsr">${RATES.map(r=>`<option value="${r}"${r===44100?' selected':''}>${r} Hz${r===44100?' (default)':''}</option>`).join('')}</select></label><p class="st" style="margin:0">Audio must be compressed to OGG at the lowest quality (0). If it still will not fit, the sample rate is lowered, then the sound is made mono.</p>`;
 return compDlg('Upload audio',name+' \u00b7 '+fmtB(blob.size)+' \u00b7 '+Math.round(buf.duration)+' s \u00b7 '+fmtB(Math.max(0,free))+' free in NuxDrive',html,async(el,say)=>{
 const rate=+$('#ndsr',el).value,r=await audFit(buf,rate,free,say);if(!r)return{out:null,msg:'Even the lowest setting does not fit in the free space. Try a shorter clip.'};
@@ -34400,30 +34456,31 @@ if(DRV.none){await msgBox('NuxDrive','You do not have a NuxDrive yet. Open Files
 const free=drvFree()-DRV_OVH,ext=(name.split('.').pop()||'').toLowerCase();let out={name,blob};
 if(/^(png|jpe?g|gif|webp|bmp|avif)$/.test(ext)||((blob.type||'').startsWith('image/')&&ext!=='svg')){out=await imgDialog(name,blob,free);if(!out)return false}
 else if(AUDIO_RE.test(ext)||(blob.type||'').startsWith('audio/')){out=await audDialog(name,blob,free);if(!out)return false}
+else if(blob.size>11e6){await msgBox('Upload failed','NuxDrive uploads are limited to 11 MB per file.');return false}
 else if(blob.size>free){await msgBox('Upload failed','"'+name+'" is '+fmtB(blob.size)+' but NuxDrive only has '+fmtB(Math.max(0,free))+' free. Archives and other files are never compressed. Delete something or pick a smaller file.');return false}
-try{const r=await drvPut(out.name,new Uint8Array(await out.blob.arrayBuffer()));if(r.err==='space'){await msgBox('Upload failed','Not enough space in NuxDrive: this needs '+fmtB(r.need)+' and only '+fmtB(r.free)+' is free.');return false}if(r.err){await msgBox('NuxDrive','Upload failed.');return false}toast('NuxDrive','Uploaded "'+out.name+'" ('+fmtB(out.blob.size)+').',3000,'Notification');return true}
+try{const r=await drvPut(out.name,new Uint8Array(await out.blob.arrayBuffer()));if(r.err==='big'){await msgBox('Upload failed','That file is over 11 MB, the most one upload can hold.');return false}if(r.err==='space'){await msgBox('Upload failed','Not enough space in NuxDrive: this needs '+fmtB(r.need)+' and only '+fmtB(r.free)+' is free.');return false}if(r.err){await msgBox('NuxDrive','Upload failed.');return false}toast('NuxDrive','Uploaded "'+out.name+'" ('+fmtB(out.blob.size)+').',3000,'Notification');return true}
 catch(e){await msgBox('NuxDrive','Upload failed. Check your connection and try again.');return false}}
 const nodeBlob=n=>n.b||new Blob([n.c||''],{type:'text/plain'});
 async function driveUploadNodes(nodes){for(const n of nodes){if(n.k==='dir'||n.k==='exe')continue;await drvUploadBlob(n.n,nodeBlob(n))}}
 /* the NuxDrive window (opened from the Files sidebar) */
-function openDrive(){const el=mk('<div class="app drv"><div class="drv-top"><h3>NuxDrive</h3><div class="drv-bar"><i></i></div><span class="st drv-use"></span></div><div class="drv-tools"></div><div class="drv-list"></div></div>');
+function openDrive(){const el=mk('<div class="app drv"><div class="drv-top"><h3>NuxDrive</h3><select class="drv-sel" hidden aria-label="Choose drive"></select><div class="drv-bar"><i></i></div><span class="st drv-use"></span></div><div class="drv-tools"></div><div class="drv-list"></div></div>');
 const list=$('.drv-list',el),tools=$('.drv-tools',el),sel=new Set();let busy=false,err='';
 const paint=()=>{const hasD=DRV&&!DRV.none;$('h3',el).textContent=hasD?'NuxDrive \u00b7 '+DRV.name:'NuxDrive';
-const used=hasD?drvUsed():0,bar=$('.drv-bar',el);bar.classList.toggle('full',used>DRV_MAX*.92);$('i',bar).style.width=(used/DRV_MAX*100)+'%';$('.drv-use',el).textContent=hasD?fmtB(used)+' of 512 KB used \u00b7 '+fmtB(drvFree())+' free':'512 KB of cloud storage, one drive per account.';
+const used=hasD?drvUsed():0,bar=$('.drv-bar',el);const cap=hasD?DRV.cap:DRV_MAX;bar.classList.toggle('full',used>cap*.92);$('i',bar).style.width=Math.min(100,used/cap*100)+'%';$('.drv-use',el).textContent=hasD?fmtB(used)+' of '+fmtB(cap)+' used \u00b7 '+fmtB(drvFree())+' free':'512 KB of cloud storage, one drive per account.';const sl=$('.drv-sel',el);sl.hidden=!(hasD&&DRV.list.length>1);if(!sl.hidden){sl.innerHTML='';DRV.list.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name+' ('+fmtB(d.cap)+')';if(d.id===DRV.id)o.selected=true;sl.append(o)})}
 tools.innerHTML='';list.innerHTML='';
 if(session.kind!=='acct'){list.append(mk('<div class="drv-empty"><p>NuxDrive is tied to your Winux account. Sign in with an account (not guest) to create one.</p></div>'));return}
 if(err){list.append(mk('<div class="drv-empty"><p></p><button class="btn" data-a="retry">Try again</button></div>'));$('p',list).textContent=err;return}
 if(!DRV){list.append(mk('<p class="st" style="padding:14px">Loading...</p>'));return}
 if(DRV.none){list.append(mk('<div class="drv-empty"><p>You do not have a NuxDrive yet. It holds 512 KB, is encrypted so only your account can read it, and you can only have one.</p><button class="btn" data-a="create">Create NuxDrive</button></div>'));return}
-tools.innerHTML='<button class="sbtn" data-a="up">Upload from Winux</button><button class="sbtn" data-a="save">Save to Winux</button><button class="sbtn" data-a="open">Open</button><button class="sbtn" data-a="del">Delete</button><button class="sbtn" data-a="refresh">Refresh</button><button class="sbtn" data-a="kill">Delete NuxDrive</button>';
+tools.innerHTML='<button class="sbtn" data-a="up">Upload from Winux</button><button class="sbtn" data-a="save">Save to Winux</button><button class="sbtn" data-a="open">Open</button><button class="sbtn" data-a="del">Delete</button><button class="sbtn" data-a="refresh">Refresh</button><button class="sbtn" data-a="kill">Delete NuxDrive</button>'+(drvCanCreate()?'<button class="sbtn" data-a="create">Create NuxDrive</button>':'');
 const fs=Object.entries(DRV.files).sort((a,b)=>b[1].m-a[1].m);if(!fs.length)list.append(mk('<p class="st" style="padding:14px">Empty. Use Upload from Winux, or right-click a file in Files and choose Upload to NuxDrive.</p>'));
 fs.forEach(([id,f])=>{const b=document.createElement('button');b.className='drv-row'+(sel.has(id)?' on':'');b.dataset.id=id;const k=vKind(f.n);b.innerHTML=svg(/\.ogg$/i.test(f.n)?'sound':k==='img'?'img':k==='txt'?'txt':'file',22)+'<span></span><small></small>';$('span',b).textContent=f.n;$('small',b).textContent=fmtB(f.s);list.append(b)})};
-const load=async()=>{err='';try{await drvLoad()}catch(e){DRV=null;if(!(e&&e.code==='noacct'))err='Could not reach NuxDrive. Check your connection (and that you are on Winux 10 Deluxe).'}paint()};
+const load=async id=>{err='';try{await drvLoad(id)}catch(e){DRV=null;if(!(e&&e.code==='noacct'))err='Could not reach NuxDrive. Check your connection (and that you are on Winux 10 Deluxe).'}paint()};
 const act=async a=>{if(busy)return;busy=true;try{
 if(a==='retry'||a==='refresh'){DRV=null;paint();await load()}
 else if(a==='create'){let nm='';for(;;){nm=await askName('Create NuxDrive','Name your drive (3 to 20 letters, numbers, - or _)',nm);if(nm==null)break;nm=nm.trim();if(!drvNameOk(nm)){toast('NuxDrive','Use 3 to 20 letters, numbers, - or _.',3200,'USBError');continue}
 let ok=false;try{ok=await drvCreate(nm)}catch(e){await msgBox('NuxDrive','Could not create it. Check your connection.');break}
-if(ok){await load();toast('NuxDrive','Created "'+nm+'" with 512 KB of space.',3500,'Notification');break}toast('NuxDrive','"'+nm+'" is already taken. Pick another name.',3500,'USBError')}}
+if(ok){sel.clear();await load(ok);toast('NuxDrive','Created "'+nm+'" with 512 KB of space.',3500,'Notification');break}toast('NuxDrive','"'+nm+'" is already taken. Pick another name.',3500,'USBError')}}
 else if(a==='up'){const r=await vPick('open',{start:'documents'});const n=r&&VFS.get(r.id);if(n)await driveUploadNodes([n]);paint()}
 else if(a==='save'){const ids=[...sel];if(!ids.length){toast('NuxDrive','Select a file first.',2600);return}for(const id of ids){const f=DRV.files[id];if(!f)continue;try{const u=await drvGet(id);await importFiles([new File([u],f.n)],'downloads')}catch(e){toast('NuxDrive','Could not download "'+f.n+'".',3200,'USBError')}}toast('NuxDrive','Saved to your Downloads folder.',2800,'Notification')}
 else if(a==='open'){const id=[...sel][0];if(!id){toast('NuxDrive','Select a file first.',2600);return}const f=DRV.files[id];try{const u=await drvGet(id),k=vKind(f.n),isA=/\.(ogg|mp3|wav)$/i.test(f.n);
@@ -34434,11 +34491,290 @@ else if(a==='del'){const ids=[...sel];if(!ids.length){toast('NuxDrive','Select a
 else if(a==='kill'){if(!await askYes('Delete NuxDrive','Delete the whole drive "'+DRV.name+'" and every file in it? This frees the name and cannot be undone.','Delete drive'))return;try{await drvDeleteDrive();sel.clear();toast('NuxDrive','Drive deleted.',2600)}catch(e){toast('NuxDrive','Could not delete it right now.',3000,'USBError')}paint()}
 }finally{busy=false}};
 el.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){act(a.dataset.a);return}const r=e.target.closest('.drv-row');if(r){const id=r.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);paint()}});
+el.addEventListener('change',e=>{if(e.target.matches('.drv-sel')){sel.clear();load(e.target.value)}});
 el.addEventListener('dblclick',e=>{if(e.target.closest('.drv-row'))act('open')});
 const sub=()=>{if(!el.isConnected){drvSubs.delete(sub);return}paint()};drvSubs.add(sub);const asub=()=>{if(!el.isConnected){acSubs.delete(asub);return}paint();if(session.kind==='acct'&&!DRV)load()};acSubs.add(asub);
 const w=createWindow({title:'NuxDrive',icon:'files',w:560,h:440,node:el,onclose:()=>{drvSubs.delete(sub)}});paint();if(session.kind==='acct')load();return w}
 
 acSubs.add(()=>{if(session.kind!=='acct')DRV=null;else if(DRV&&DRV.owner&&DRV.owner!==session.k)DRV=null});
+
+/* ================= v11: GitMine, Bolts, NuxDrive upgrades ================= */
+const GM_SPR={idle:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVRYCe1VO1bEMAy0gRORgpKDUAJ7qF0oOQglRbgRL3i8GT9HkWzHCR1+L6voO7Oy5Xg3ue41fo8xd7gf3Ply7qpz15hl0fSN+WaYr3QgAfPfKpU8OoDV04UbpeDKVABHbCK5SmwwlAjEwhVwQsTY0+uJerNsPQPFgjnJ0V0PZjEhc5Y6kIVdX4fhutd0SJ32LXITgS2FW2M3bcE4LtsrdQGqHc7V2B7SAYwhnoyQBg5+sC98JQKRLWcc2dxzKYPLZ3fAAuD269PhESvFlAikHJLAPwR4LgGOQGUEYY8++MOS+mxMXKKe/8DDAmpUGL90CzKRnSCh95en6fntA+68Swx31iEkIKXLZ53ZoTPJTxuBqdek9S1YFNbAWZjbQ13K0AGa/M/DI9+TtDqQAo54mbcgfKz+hgDPicV10U0ZtHsLQsHVQSTI3H4SULegaQxZ0JKlMwKC86OmH0IAlSskVHAYDyOAYj0kmqYAo6YVr40gSNVWCwHs4WSA1Saghm/ehDJxN5AsSP3QM8CiW+Q/Aa0DvLnYSejSRt9uKQmUgEq+biLWGPLUE5R6N5CVKAlIIKlbdbrtcgu6C/Um/gLWjHkdshZMvgAAAABJRU5ErkJggg==',mine:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzUlEQVRYCcVWwVXDMAx1gInIAAzCEehQLRwZhCOHdKVgmXxFVmTFdsojfa0tydL/kmynQ5hD9zNdp+Q7Po5ZjPPlnMme8OAZha1EcxBruqZ7BBgY2SoUsh8icacCmmIBHGuZJBQto0cgBd4BB1Y3ib0WAMAdJUm9IV3HaPQqsPEdx3y3a3njUKFoIlARr3lJE4Fp+j33QNEy9C3jTfZAa98lQa8C6XzL4Oi5HmPA7rvAI8BEQYJKTuByPAJOAF4L5C03gwS9O8b4Se+QaxgWPe4BWQnoOBGLbIkAnDEGedYRMYKzfdGRLElgKcaNvaoFFjhFLOjn09uJzETEIpORriJA0ZzHAkokQOT++yvQ13oOExBV0NlSpnMERsbSDp27CS3Cpo5ILJuRQDj4x+tzeHn/ZJ/z5Smzk+FwBTj6OkmZErh4htK/pNIpEL51UwWYnJbsZelJn8l/UQEPPNnkTxUBvoSkZ5yTHl9loiyzTJWdxZoWUKD1JmTXNKkCyV1yqYYAeRwGymFXqaoF6/Lbz2orUES2dn9xsWH49wpYBPgmWwiTrHVGLn0qTcAD8mx96NGrtAew6wEKuRuo5KgJaCAtl+J063ULugP1Ov4AkkRryDTU9jcAAAAASUVORK5CYII=',dead:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABXklEQVRYCe1UCw7DIAjVZSea9z9Cd6VO1GcYFT+sydKkTVpU4PHUV7zbnfnZ3lvKDa9gxnhOZmo0/WS+GjYiUAtjtwKJ/D+ReAjA5lQpjthKEgsrtkcgAQ+Ko5aZRI8AwJMNIQsNlhbrmC7B+PrOX3A4ASq4bVn5iVUhUdaMWqAy7XeP63sETy9F0RiWjwtCNOvP0gkM4E0nMPoNBzWz+5dG1BNh2pEEh/BgC0PT7nNu+/6hi6QDaCEmfOmgzBFrsiMNYGdE8/j4+PNlD30Re4zrrGgaQEFY12pIYQ/VH2uYSPQ0UHm3ipNTW6+JE4MpAhM45pCbwH0C1zgB2Y4heW0d/hmLTiZjeYOhDsfnPFb6lruh1gl5ERovA0sAbX4NDWjsz1j/+wm0RNgTHN/0bBzPOYzlCWiglMh9fCxBez4Z67S/AKoHGOYAwFz6MUfc0LauYJh0ZoC8gjOxp7A+vpyUFd1rl2kAAAAASUVORK5CYII='};
+const GM_ORES=[
+{id:'coal',n:'Coal',v:1,min:0,w:100,c:['#23232b','#55555f']},
+{id:'copper',n:'Copper',v:2,min:0,w:80,c:['#a85a2e','#e8955c']},
+{id:'tin',n:'Tin',v:3,min:0,w:60,c:['#8e98a2','#d4dbe1']},
+{id:'iron',n:'Iron',v:6,min:10,w:42,c:['#7d5e52','#d2a690']},
+{id:'silver',n:'Silver',v:14,min:20,w:16,c:['#b9c2cf','#fafcff']},
+{id:'quartz',n:'Quartz',v:18,min:20,w:12,c:['#cdb4e0','#fff1ff']},
+{id:'gold',n:'Gold',v:40,min:35,w:9,c:['#d19a14','#ffe680']},
+{id:'ruby',n:'Ruby',v:95,min:50,w:5,c:['#a30d33','#ff6384']},
+{id:'sapphire',n:'Sapphire',v:160,min:70,w:3.4,c:['#1740ad','#78adff']},
+{id:'diamond',n:'Diamond',v:500,min:100,w:1.4,c:['#3ccfe3','#eaffff']},
+{id:'mythril',n:'Mythril',v:1600,min:150,w:.6,c:['#2fbf80','#c2ffe6']},
+{id:'nuxium',n:'Nuxium',v:7000,min:200,w:.18,c:['#8431d8','#e6baff']}];
+const GM_BY=Object.fromEntries(GM_ORES.map(o=>[o.id,o]));
+const GM_TIERS=[0,20,50,100,150];
+const DRV_TIERS=[{mb:1,cost:25000},{mb:2,cost:60000},{mb:5,cost:200000},{mb:10,cost:500000},{mb:25,cost:1500000},{mb:50,cost:4000000},{mb:100,cost:12000000}];
+const gmLevel=d=>Math.floor(d/8);
+const gmCost={sp:l=>Math.round(12*Math.pow(1.55,l)),lk:l=>Math.round(30*Math.pow(1.6,l)),pw:l=>Math.round(25*Math.pow(1.6,l)),pk:l=>Math.round(18*Math.pow(1.45,l))};
+const gmPackCap=pk=>40+20*pk;
+const gmBlockMs=(depth,sp)=>Math.max(140,(1500+gmLevel(depth)*8)/(1+.25*sp));
+const gmDmg=pw=>8+4*pw;
+const gmNum=(v,mx)=>Math.max(0,Math.min(mx,Math.floor(+v||0)));
+function gmRoll(level,luck){let tot=0;const ws=GM_ORES.map(o=>{if(level<o.min)return 0;let w=o.min===0?o.w/(1+level/45):o.w*(1+(level-o.min)/60);if(o.v>=14)w*=1+.1*luck;tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<ws.length;i++){r-=ws[i];if(ws[i]>0&&r<=0)return GM_ORES[i]}return GM_ORES[0]}
+function gmClean(v){v=v&&typeof v==='object'?v:{};const pack={};if(v.pack&&typeof v.pack==='object')Object.keys(v.pack).forEach(k=>{if(GM_BY[k]){const n=gmNum(v.pack[k],100000);if(n)pack[k]=n}});return{lv:gmNum(v.lv,1e6),sp:gmNum(v.sp,200),lk:gmNum(v.lk,200),pw:gmNum(v.pw,200),pk:gmNum(v.pk,200),hue:gmNum(v.hue===undefined?120:v.hue,359),pack}}
+const gmPackN=p=>Object.values(p).reduce((a,n)=>a+n,0);
+function hsl2rgb(h,s,l){const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return[Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)]}
+/* sprites: only the pure green pixels take the monkey colour */
+const gmImgs={};let gmReady=null;const gmTint=new Map();
+function gmLoadSprites(){if(!gmReady)gmReady=Promise.all(Object.keys(GM_SPR).map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{gmImgs[k]=i;r()};i.onerror=()=>r();i.src=GM_SPR[k]})));return gmReady}
+function gmSprite(frame,hue){const key=frame+'|'+hue;let c=gmTint.get(key);if(c)return c;const im=gmImgs[frame];c=document.createElement('canvas');c.width=c.height=32;if(!im)return c;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,32,32),a=d.data,[r,g,b]=hsl2rgb(hue/360,1,.5);
+for(let i=0;i<a.length;i+=4)if(a[i]===0&&a[i+1]===255&&a[i+2]===0&&a[i+3]>0){a[i]=r;a[i+1]=g;a[i+2]=b}x.putImageData(d,0,0);gmTint.set(key,c);return c}
+const gmOreTiles={};
+function gmOreTile(o){let c=gmOreTiles[o.id];if(c)return c;c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.fillStyle='#5b5068';x.fillRect(0,0,16,16);x.fillStyle='#4a4057';x.fillRect(0,0,16,1);x.fillRect(0,0,1,16);x.fillStyle='#6a5f78';x.fillRect(15,1,1,15);x.fillRect(1,15,15,1);
+let sd=o.id.length*7+o.v;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+for(let k=0;k<5;k++){const px=2+Math.floor(rnd()*10),py=2+Math.floor(rnd()*10);x.fillStyle=o.c[0];x.fillRect(px,py,3,2);x.fillRect(px+1,py+2,2,1);x.fillStyle=o.c[1];x.fillRect(px,py,1,1);x.fillRect(px+2,py+1,1,1)}
+gmOreTiles[o.id]=c;return c}
+function gmBeep(f,d,type,vol,f2){try{if(state.muted)return;const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.value=f;if(f2)o.frequency.linearRampToValueAtTime(f2,a.currentTime+d);g.gain.value=vol||.05;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}catch(e){}}
+/* the bank: bolts live in the cloud for accounts and on this device for guests */
+const gmCloud=async()=>{const f=await chLoad();chCtx=chCtx||f;return f};
+const gmP=(M,db,p)=>M.ref(db,CH_R+'/'+p);
+const bank={bal:0,subs:new Set(),unsub:null,k:null,mode:'local',started:false,
+note(){this.subs.forEach(f=>{try{f(this.bal)}catch(e){}})},
+localLoad(){this.mode='local';this.bal=Math.max(0,Math.floor((prefs.gm&&prefs.gm.b)||0));this.note()},
+stop(){if(this.unsub){try{this.unsub()}catch(e){}}this.unsub=null;this.started=false;this.k=null},
+async start(){const k=session.kind==='acct'?session.k:null;if(this.started&&this.k===k)return;this.stop();this.k=k;this.started=true;
+if(k){try{const{M,db}=await gmCloud();this.mode='cloud';this.unsub=M.onValue(gmP(M,db,'gm/'+k+'/b'),s=>{this.bal=Math.max(0,Math.floor(+s.val()||0));this.note()})}catch(e){this.k=null;this.localLoad()}}else this.localLoad()},
+async add(n){n=Math.floor(n);if(!(n>0))return this.bal;if(this.mode==='cloud'){const{M,db}=await gmCloud();await tmo(M.runTransaction(gmP(M,db,'gm/'+this.k+'/b'),c=>Math.floor(+c||0)+n),12000);return this.bal}
+prefs.gm=prefs.gm||{};prefs.gm.b=this.bal+n;this.bal=prefs.gm.b;savePrefs();this.note();return this.bal},
+async spend(n){n=Math.floor(n);if(!(n>0))return true;let ok=false;if(this.mode==='cloud'){const{M,db}=await gmCloud();const r=await tmo(M.runTransaction(gmP(M,db,'gm/'+this.k+'/b'),c=>{c=Math.floor(+c||0);ok=c>=n;return ok?c-n:undefined}),12000);return !!(r.committed&&ok)}
+if(this.bal<n)return false;prefs.gm=prefs.gm||{};prefs.gm.b=this.bal-n;this.bal=prefs.gm.b;savePrefs();this.note();return true},
+async takeAll(){let got=0;if(this.mode==='cloud'){const{M,db}=await gmCloud();await tmo(M.runTransaction(gmP(M,db,'gm/'+this.k+'/b'),c=>{got=Math.floor(+c||0);return 0}),12000);return got}got=this.bal;prefs.gm=prefs.gm||{};prefs.gm.b=0;this.bal=0;savePrefs();this.note();return got}};
+acSubs.add(()=>{bank.stop();bank.bal=0});
+const gmStore={async load(){if(session.kind==='acct'){try{const{M,db}=await gmCloud();const s=await tmo(M.get(gmP(M,db,'gm/'+session.k)),12000);return{mode:'cloud',d:gmClean(s.val())}}catch(e){return{mode:'offline',d:gmClean(prefs.gm)}}}return{mode:'local',d:gmClean(prefs.gm)}},
+async save(G,mode){const o={lv:G.lv,sp:G.sp,lk:G.lk,pw:G.pw,pk:G.pk,hue:G.hue,pack:G.pack};if(mode==='cloud'){const{M,db}=await gmCloud();await tmo(M.update(gmP(M,db,'gm/'+session.k),Object.assign({},o,{t:Date.now()})),12000)}else{prefs.gm=Object.assign(prefs.gm||{},o);savePrefs()}}};
+const fmtN=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':String(n);
+
+function appGitMine(){
+const el=mk(`<div class="app gm" tabindex="0"><div class="gm-main"><div class="gm-stage"><canvas class="gm-cv" width="320" height="180"></canvas><div class="gm-ov" hidden></div></div><div class="gm-msg"></div></div><div class="gm-side"><div class="gm-bal"><span class="gm-nut"></span><b class="gb">0</b><small>bolts</small></div><div class="gm-stats"></div><div class="gm-btns"><button class="btn gmine">Mine (hold)</button><button class="sbtn gauto">Auto-mine: off</button><button class="sbtn gsell">Sell all</button></div><div class="gm-sec"><h4>Pickaxe</h4><div class="gup"></div></div><div class="gm-sec"><h4>Backpack</h4><div class="gpack"></div></div><div class="gm-sec"><h4>Monkey colour</h4><div class="gm-hue"><input class="ghue" type="range" min="0" max="359" aria-label="Monkey hue"><canvas class="gsw" width="32" height="32"></canvas></div></div><div class="gm-sec"><button class="sbtn gmpb">Multiplayer</button><div class="gmpi"></div></div></div></div>`);
+const $q=s=>$(s,el),cv=$q('.gm-cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.textBaseline='top';
+const W=320,H=180;
+let G=gmClean({}),store='local',closed=false,dirty=false,mode='solo',ready=false,saveTm=0;
+const S={pos:0,fx:1,prog:0,target:null,auto:false,held:false,keys:{},parts:[],texts:[],t:0,mining:false};
+const msg=t=>{$q('.gm-msg').textContent=t||''};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function saveNow(){if(!ready)return Promise.resolve();dirty=false;return gmStore.save(G,store).catch(()=>{dirty=true})}
+function touch(){dirty=true}
+function pop(x,y,t,c){S.texts.push({x,y,t,c:c||'#fff',l:1100})}
+function burst(x,y,cols,n){for(let i=0;i<n;i++)S.parts.push({x,y,vx:(Math.random()-.3)*70,vy:-Math.random()*70-10,l:500+Math.random()*300,c:cols[i%cols.length]})}
+/* ---- backpack, selling, upgrades ---- */
+function giveOre(o){if(gmPackN(G.pack)>=gmPackCap(G.pk))return false;G.pack[o.id]=(G.pack[o.id]||0)+1;touch();return true}
+const packValue=()=>Object.keys(G.pack).reduce((a,k)=>a+G.pack[k]*GM_BY[k].v,0);
+async function sell(){const v=packValue();if(!v){msg('Your backpack is empty.');return}const old=G.pack;G.pack={};touch();try{await bank.add(v);pop(S.pos*16,S.pos*16-20,'+'+fmtN(v)+' bolts','#ffd24a');gmBeep(660,.12,'square',.05,990);msg('Sold everything for '+fmtN(v)+' bolts.');saveSoon()}catch(e){G.pack=old;msg('Could not sell right now. Check your connection.')}paintUI()}
+async function buy(k){const c=gmCost[k](G[k]);let ok=false;try{ok=await bank.spend(c)}catch(e){msg('Could not reach the bank.');return}if(!ok){msg('Not enough bolts. You need '+fmtN(c)+'.');gmBeep(140,.15,'sawtooth',.05);return}G[k]++;touch();gmBeep(520,.1,'square',.05,780);msg('Upgraded!');saveSoon();paintUI()}
+function saveSoon(){clearTimeout(saveTm);saveTm=setTimeout(saveNow,1200)}
+/* ---- side panel ---- */
+const UPS=[['sp','Speed',()=>'block '+(gmBlockMs(G.lv,G.sp)/1000).toFixed(2)+' s'],['lk','Luck',()=>'+'+G.lk*10+'% rare ores'],['pw','Power',()=>'fight damage '+gmDmg(G.pw)],['pk','Backpack',()=>'holds '+gmPackCap(G.pk)]];
+function paintUI(){if(closed)return;$q('.gb').textContent=fmtN(bank.bal);$q('.gb').title=bank.bal.toLocaleString()+' bolts';
+const cap=gmPackCap(G.pk);$q('.gm-stats').innerHTML='<span>Level <b>'+gmLevel(G.lv)+'</b></span><span>Depth <b>'+G.lv+'</b></span><span>Pack <b>'+gmPackN(G.pack)+'/'+cap+'</b></span>';
+$q('.gauto').textContent='Auto-mine: '+(S.auto?'on':'off');$q('.gauto').classList.toggle('on',S.auto);$q('.gsell').textContent='Sell all (+'+fmtN(packValue())+')';
+const up=$q('.gup');if(!up.children.length)UPS.forEach(([k])=>{const r=document.createElement('div');r.className='gm-up';r.dataset.k=k;r.innerHTML='<div><b></b><small></small></div><button class="sbtn"></button>';up.append(r)});
+UPS.forEach(([k,nm,fx])=>{const r=$('[data-k='+k+']',up),c=gmCost[k](G[k]);$('b',r).textContent=nm+' '+G[k];$('small',r).textContent=fx();const b=$('button',r);b.textContent=fmtN(c);b.disabled=bank.bal<c;b.title='Costs '+c.toLocaleString()+' bolts'});
+const pk=$q('.gpack');const ks=Object.keys(G.pack).sort((a,b)=>GM_BY[a].v-GM_BY[b].v);pk.innerHTML=ks.length?'':'<small>Empty. Start mining!</small>';ks.forEach(k=>{const o=GM_BY[k],r=document.createElement('div');r.className='gm-ore';r.innerHTML='<i></i><span></span><em></em>';$('i',r).style.background=o.c[1];$('i',r).style.boxShadow='inset 0 0 0 2px '+o.c[0];$('span',r).textContent=o.n+' x'+G.pack[k];$('em',r).textContent=fmtN(o.v)+' ea';pk.append(r)});
+const sw=$q('.gsw').getContext('2d');sw.clearRect(0,0,32,32);sw.drawImage(gmSprite('idle',G.hue),0,0);$q('.ghue').value=G.hue;
+mpPanel()}
+bank.subs.add(paintUI);
+$q('.gup').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(r&&e.target.closest('button'))buy(r.dataset.k)});
+$q('.gsell').onclick=sell;
+function toggleAuto(){S.auto=!S.auto;paintUI()}
+$q('.gauto').onclick=toggleAuto;
+$q('.ghue').oninput=e=>{G.hue=+e.target.value;touch();paintUI();if(mode==='mp')mpSend(true)};
+const mineBtn=$q('.gmine');mineBtn.onpointerdown=e=>{S.held=true;mpHeld(true);el.focus()};['pointerup','pointerleave','pointercancel'].forEach(t=>mineBtn.addEventListener(t,()=>{S.held=false;mpHeld(false)}));
+/* ---- art ---- */
+const rockTiles={},SKY=['#8fd0ff','#a4daff','#b8e3ff','#cdecff','#ddf3ff','#eaf8ff'],BANDS=[['#3b3347','#2f2839','#4a4058'],['#3d3a4a','#2e2c38','#52505f'],['#463a3a','#352b2c','#5a4a4a'],['#2f4040','#243030','#415454'],['#42344f','#31263b','#574765']];
+function rockTile(b){if(rockTiles[b])return rockTiles[b];const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),p=BANDS[b];x.fillStyle=p[0];x.fillRect(0,0,32,32);let sd=b*131+7;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};for(let i=0;i<70;i++){x.fillStyle=rnd()<.5?p[1]:p[2];x.fillRect(Math.floor(rnd()*32),Math.floor(rnd()*32),rnd()<.3?2:1,1)}return rockTiles[b]=c}
+const CRACKS=[[7,7],[8,8],[8,9],[9,10],[10,10],[11,11],[7,6],[6,5],[10,9],[11,8],[12,7],[9,11],[8,12],[7,13]];
+function monkey(spr,x,y,flip,alpha){if(alpha!==undefined)ctx.globalAlpha=alpha;if(flip){ctx.save();ctx.translate(Math.round(x)+32,Math.round(y));ctx.scale(-1,1);ctx.drawImage(spr,0,0);ctx.restore()}else ctx.drawImage(spr,Math.round(x),Math.round(y));ctx.globalAlpha=1}
+function label(t,x,y,c){ctx.font='8px monospace';ctx.fillStyle='#000';ctx.fillText(t,Math.round(x)+1,Math.round(y)+1);ctx.fillStyle=c||'#fff';ctx.fillText(t,Math.round(x),Math.round(y))}
+function fx(dt){for(let i=S.parts.length-1;i>=0;i--){const p=S.parts[i];p.l-=dt;if(p.l<=0){S.parts.splice(i,1);continue}p.vy+=240*dt/1000;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000}for(let i=S.texts.length-1;i>=0;i--){const t=S.texts[i];t.l-=dt;t.y-=14*dt/1000;if(t.l<=0)S.texts.splice(i,1)}}
+function drawFx(cx,cy){S.parts.forEach(p=>{ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x-cx),Math.round(p.y-cy),2,2)});S.texts.forEach(t=>{ctx.globalAlpha=Math.min(1,t.l/400);label(t.txt||t.t,t.x-cx-12,t.y-cy,t.c);ctx.globalAlpha=1})}
+/* ---- solo: dig down and to the right ---- */
+function updSolo(dt){const front=G.lv;let mv=0;const K=S.keys;if(K.ArrowLeft||K.a)mv-=1;if(K.ArrowRight||K.d)mv+=1;const want=S.auto||S.held||K[' '];
+if(!mv&&want&&S.pos<front-.01)mv=1;
+S.mining=false;
+if(mv){S.pos=clamp(S.pos+mv*dt/1000*5,0,front);S.fx=mv;S.prog=0}
+else if(S.pos>=front-.01){S.pos=front;if(!S.target)S.target=gmRoll(gmLevel(front),G.lk);
+if(want){S.mining=true;S.fx=1;S.prog+=dt;const ms=gmBlockMs(front,G.sp);if(((S.t/140)|0)!==(((S.t-dt)/140)|0))gmBeep(180+Math.random()*60,.05,'square',.03);
+if(S.prog>=ms){const o=S.target,px=front*16+24,py=(front+1)*16-18;burst(px,py,[o.c[0],o.c[1],'#6a5f78'],10);const got=giveOre(o);pop(px,py-10,got?'+'+o.n:'Pack full!',got?o.c[1]:'#ff6b6b');gmBeep(300,.09,'triangle',.06,520);G.lv++;S.pos=G.lv;S.prog=0;S.target=null;touch();paintUI();saveSoon()}}else S.prog=Math.max(0,S.prog-dt*2)}
+fx(dt)}
+function drawSolo(){const front=G.lv,cx=Math.round(S.pos*16-124),cy=Math.round(S.pos*16-100);
+ctx.fillStyle='#2a2233';ctx.fillRect(0,0,W,H);const tile=rockTile(Math.floor(gmLevel(S.pos)/25)%5),ox=-(((cx%32)+32)%32),oy=-(((cy%32)+32)%32);for(let y=oy;y<H;y+=32)for(let x=ox;x<W;x+=32)ctx.drawImage(tile,x,y);
+const sy=-cy;if(sy>0){for(let k=0;k<12;k++){const y1=sy-24*k;if(y1<=0)break;ctx.fillStyle=SKY[Math.min(5,k)];ctx.fillRect(0,y1-24,W,24)}ctx.fillStyle=SKY[5];ctx.fillRect(0,0,W,Math.max(0,sy-24*6));
+ctx.fillStyle='#fff';[[40,-60],[190,-90],[300,-40]].forEach(([wx,wy])=>{const x=((wx-cx*.3)%360+360)%360-20,y=wy-cy*.9;ctx.fillRect(x,y,26,5);ctx.fillRect(x+5,y-4,14,5)});
+ctx.fillStyle='#4aa13a';ctx.fillRect(0,sy,W,3);ctx.fillStyle='#2f6f28';ctx.fillRect(0,sy+3,W,1)}
+ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,sy+1),W,H);ctx.clip();const i0=Math.max(0,Math.floor(S.pos)-14),i1=Math.min(front,Math.ceil(S.pos)+14);
+for(let i=i0;i<=i1;i++){const x=i*16-8-cx,y=(i+1)*16-32-cy;ctx.fillStyle='#17121f';ctx.fillRect(x,y,32,32);ctx.fillStyle='#241c30';ctx.fillRect(x,y+30,32,2)}
+if(S.target){const bx=front*16+16-cx,by=(front+1)*16-26-cy;ctx.drawImage(gmOreTile(S.target),bx,by);const n=Math.floor(clamp(S.prog/gmBlockMs(front,G.sp),0,1)*CRACKS.length);ctx.fillStyle='#14101a';for(let i=0;i<n;i++)ctx.fillRect(bx+CRACKS[i][0],by+CRACKS[i][1],1,1)}
+ctx.restore();
+const spr=gmSprite(S.mining&&((S.t/140)|0)%2?'mine':'idle',G.hue);monkey(spr,S.pos*16-8-cx,(S.pos+1)*16-32-cy,S.fx<0);
+drawFx(cx,cy);label('Level '+gmLevel(front),4,4,'#ffe27a');if(S.auto)label('AUTO',W-30,4,'#7dffa0');const cap=gmPackN(G.pack)>=gmPackCap(G.pk);if(cap)label('PACK FULL - SELL!',90,H-12,'#ff6b6b')}
+/* ---- multiplayer: shared mine hall, PvP and drops ---- */
+const MPH=900,GROUND=150;let mp=null;
+const mpHeld=v=>{if(mp)mp.held=v};
+function mpOverlay(h){const ov=$q('.gm-ov');ov.hidden=!h;ov.innerHTML=h||''}
+const box=(t,b)=>'<div class="gm-box"><h3>'+t+'</h3>'+b+'</div>';
+async function mpLobbies(){
+if(session.kind!=='acct'||bank.mode!=='cloud'){mpOverlay(box('Multiplayer','<p>Multiplayer needs a Winux account and a connection to the cloud. Sign in with an account (not guest) on Winux 10 Deluxe.</p><button class="sbtn" data-o="close">Close</button>'));return}
+mpOverlay(box('Multiplayer','<p>Loading lobbies...</p>'));let rows=[];
+try{const{M,db}=await gmCloud();const s=await tmo(M.get(gmP(M,db,'gmlobby')),12000),v=s.val()||{},now=Date.now();rows=Object.keys(v).map(id=>({id,n:String(v[id].n||'Lobby').slice(0,24),tier:gmNum(v[id].tier,1000),c:gmNum(v[id].c,99),t:+v[id].t||0})).filter(l=>/^[a-z0-9]{4,30}$/.test(l.id)&&now-l.t<10*60000).sort((a,b)=>b.t-a.t).slice(0,20)}
+catch(e){mpOverlay(box('Multiplayer','<p>Could not load lobbies. Check your connection.</p><button class="sbtn" data-o="refresh">Try again</button> <button class="sbtn" data-o="close">Close</button>'));return}
+const lvl=gmLevel(G.lv),tiers=GM_TIERS.filter(t=>t<=lvl);
+const lst=rows.length?rows.map(l=>'<div class="gm-lob"><div><b></b><small>Level '+l.tier+' mine \u00b7 '+l.c+' playing</small></div><button class="sbtn" data-o="join" data-id="'+l.id+'" data-t="'+l.tier+'"'+(l.tier>lvl?' disabled title="Reach level '+l.tier+' first"':'')+'>Join</button></div>').join(''):'<p><small>No lobbies yet. Create the first one!</small></p>';
+mpOverlay(box('Multiplayer','<p><small>Other players can fight you. If you lose, you drop your bolts, pickaxe upgrades and backpack, and maybe a NuxDrive. You keep your level.</small></p><div class="gm-lobs">'+lst+'</div><div class="gm-new"><input class="gln" maxlength="20" placeholder="Lobby name" aria-label="Lobby name"><select class="glt" aria-label="Mine level">'+tiers.map(t=>'<option value="'+t+'">Level '+t+'</option>').join('')+'</select><button class="btn" data-o="create">Create</button></div><button class="sbtn" data-o="refresh">Refresh</button> <button class="sbtn" data-o="close">Close</button>'));
+$q('.gm-ov').querySelectorAll('.gm-lob').forEach((d,i)=>{$('b',d).textContent=rows[i].n});$q('.gln').value=session.n+"'s mine"}
+$q('.gm-ov').addEventListener('click',async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b.dataset.o;
+if(o==='close')mpOverlay('');else if(o==='refresh')mpLobbies();
+else if(o==='join')mpJoin(b.dataset.id,{n:$('b',b.closest('.gm-lob')).textContent,tier:+b.dataset.t});
+else if(o==='create'){const n=($q('.gln').value||'').trim().slice(0,20)||'Mine',tier=+$q('.glt').value||0,id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+try{const{M,db}=await gmCloud();await tmo(M.set(gmP(M,db,'gmlobby/'+id),{n,tier,host:session.k,t:Date.now(),c:0}),12000);mpJoin(id,{n,tier})}catch(err){msg('Could not create the lobby.')}}});
+function mpNodes(id,tier){let sd=0;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))%100003;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};return Array.from({length:8},(_,i)=>({x:70+i*100+rnd()*30,prog:0,o:null,until:0}))}
+async function mpJoin(id,meta){mpOverlay(box('Multiplayer','<p>Joining...</p>'));
+try{const{M,db}=await gmCloud(),R=p=>gmP(M,db,'gmroom/'+id+'/'+p),me=session.k;
+mp={id,meta,M,db,R,me,P:{x:80+Math.random()*(MPH-160),y:GROUND,vy:0,f:1,hp:100,inv:Date.now()+2000,dead:false,swing:0,cool:0},rp:{},drops:{},seen:new Set(),claim:new Set(),feed:[],nodes:mpNodes(id,meta.tier),unsubs:[],held:false,sendAt:0,sig:'',cam:0,joinWall:Date.now(),respawnAt:0,hurtAt:0,flash:0,panelSig:''};
+try{const hs=await tmo(M.get(R('hit')),8000);hs.forEach(c=>{const h=c.val();if(h&&h.to===me)M.remove(R('hit/'+c.key)).catch(()=>{})})}catch(e){}
+mp.unsubs.push(M.onValue(R('p'),s=>mpPlayers(s.val()||{})));
+mp.unsubs.push(M.onValue(R('drops'),s=>{mp.drops=mpCleanDrops(s.val())}));
+mp.unsubs.push(M.onChildAdded(M.query(R('hit'),M.limitToLast(30)),mpHit));
+mp.unsubs.push(M.onChildAdded(M.query(R('feed'),M.limitToLast(6)),mpFeed));
+try{M.onDisconnect(R('p/'+me)).remove()}catch(e){}
+mode='mp';mpOverlay('');S.keys={};mpSend(true);mp.timer=setInterval(mpBeat,4000);mpBeat();paintUI();msg('A/D walk, W or Space jump, J or click to swing. Mine ore, and watch out for other monkeys.')}
+catch(e){mp=null;mode='solo';mpOverlay(box('Multiplayer','<p>Could not join that lobby.</p><button class="sbtn" data-o="close">Close</button>'))}}
+function mpLeave(){if(!mp)return;const m=mp;mp=null;mode='solo';clearInterval(m.timer);m.unsubs.forEach(u=>{try{u()}catch(e){}});m.M.remove(m.R('p/'+m.me)).catch(()=>{});mpOverlay('');msg('');S.keys={};paintUI()}
+function mpClose(){if(mp)mpLeave()}
+function mpPlayers(v){if(!mp)return;const now=performance.now(),seen={};for(const k of Object.keys(v)){if(k===mp.me)continue;const d=v[k];if(!d||typeof d!=='object'||!chOk(k))continue;const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))continue;let r=mp.rp[k];if(!r)r=mp.rp[k]={x,y,hp:100,seen:now,t:null};
+if(r.t!==d.t){r.t=d.t;r.seen=now}r.tx=clamp(x,0,MPH);r.ty=clamp(y,0,GROUND);r.f=+d.f<0?-1:1;r.a=gmNum(d.a,2);r.hu=gmNum(d.hu,359);r.n=chSafe(String(d.n||k)).slice(0,20);const hp=clamp(+d.hp||0,0,100);if(hp<r.hp-.5){r.flash=250;pop(r.x,r.y-34,'-'+Math.round(r.hp-hp),'#ffb04a')}r.hp=hp;seen[k]=1}
+for(const k of Object.keys(mp.rp))if(!seen[k])delete mp.rp[k]}
+function mpCleanDrops(v){const out={};if(!v||typeof v!=='object')return out;for(const id of Object.keys(v)){const d=v[id];if(!d||typeof d!=='object'||!['b','pk','pack','dr'].includes(d.k)||!isFinite(+d.x)||!d.v||typeof d.v!=='object')continue;let val=null;
+if(d.k==='b'){const b=gmNum(d.v.b,1e12);if(b)val={b}}
+else if(d.k==='pk')val={sp:gmNum(d.v.sp,200),lk:gmNum(d.v.lk,200),pw:gmNum(d.v.pw,200)};
+else if(d.k==='pack'){val={};Object.keys(d.v).forEach(k=>{if(GM_BY[k]){const n=gmNum(d.v[k],100000);if(n)val[k]=n}});if(!Object.keys(val).length)val=null}
+else if(/^[a-z0-9_]{3,60}$/.test(String(d.v.id))&&typeof d.v.dk==='string'&&d.v.dk.length<=64)val={id:String(d.v.id),name:String(d.v.name||'NuxDrive').slice(0,30),cr:String(d.v.cr||d.v.id).slice(0,60),dk:d.v.dk};
+if(val)out[id]={k:d.k,v:val,x:clamp(+d.x,0,MPH),from:String(d.from||''),t:+d.t||0}}return out}
+function mpSend(force){if(!mp)return false;const n=performance.now();if(!force&&n-mp.sendAt<100)return false;mp.sendAt=n;const P=mp.P;mp.M.set(mp.R('p/'+mp.me),{x:Math.round(P.x),y:Math.round(P.y),f:P.f,a:P.dead?2:(P.swing>0?1:0),hu:G.hue,hp:Math.round(P.hp),n:session.n,t:Date.now()}).catch(()=>{});return true}
+function mpBeat(){if(!mp)return;mpSend(true);const n=1+Object.values(mp.rp).filter(r=>performance.now()-r.seen<12000).length;mp.M.update(gmP(mp.M,mp.db,'gmlobby/'+mp.id),{t:Date.now(),c:n}).catch(()=>{})}
+function mpSwing(){const P=mp.P,now=performance.now();P.swing=260;P.cool=380;gmBeep(220,.05,'square',.03);mpSend(true);let tgt=null,best=1e9;
+for(const k of Object.keys(mp.rp)){const r=mp.rp[k];if(now-r.seen>12000||r.a===2)continue;const dx=(r.x-P.x)*P.f;if(dx<-4||dx>30||Math.abs(r.y-P.y)>26)continue;if(dx<best){best=dx;tgt=k}}
+if(tgt){const d=gmDmg(G.pw);const ref=mp.M.push(mp.R('hit'));mp.M.set(ref,{to:tgt,from:mp.me,d,t:Date.now()}).catch(()=>{});return}
+for(const n of mp.nodes){if(n.until>Date.now())continue;const dx=(n.x-P.x)*P.f;if(dx<-8||dx>36)continue;if(!n.o)n.o=gmRoll(mp.meta.tier,G.lk);n.prog+=380;gmBeep(190+Math.random()*50,.05,'square',.03);
+if(n.prog>=gmBlockMs(mp.meta.tier*8,G.sp)){const got=giveOre(n.o);pop(n.x,GROUND-24,got?'+'+n.o.n:'Pack full!',got?n.o.c[1]:'#ff6b6b');burst(n.x,GROUND-8,[n.o.c[0],n.o.c[1]],8);gmBeep(300,.09,'triangle',.06,520);n.until=Date.now()+9000;n.o=null;n.prog=0;paintUI();saveSoon()}break}}
+function mpHit(s){if(!mp)return;const h=s.val();if(!h||h.to!==mp.me||mp.seen.has(s.key))return;mp.seen.add(s.key);mp.M.remove(mp.R('hit/'+s.key)).catch(()=>{});if(!(h.t>mp.joinWall-15000))return;const P=mp.P;if(P.dead||Date.now()<P.inv)return;
+const d=clamp(Math.floor(+h.d)||1,1,80);P.hp-=d;mp.hurtAt=Date.now();mp.flash=250;pop(P.x,P.y-34,'-'+d,'#ff5a5a');gmBeep(120,.12,'sawtooth',.06);if(P.hp<=0)mpDie(String(h.from||''));else mpSend(true)}
+async function mpDie(by){const m=mp,P=m.P;if(P.dead)return;P.dead=true;P.hp=0;m.respawnAt=Date.now()+3500;mpSend(true);gmBeep(110,.4,'sawtooth',.07,50);const items=[];
+try{const b=await bank.takeAll();if(b>0)items.push({k:'b',v:{b}})}catch(e){}
+if(G.sp||G.lk||G.pw){items.push({k:'pk',v:{sp:G.sp,lk:G.lk,pw:G.pw}});G.sp=G.lk=G.pw=0}
+if(gmPackN(G.pack)>0){items.push({k:'pack',v:Object.assign({},G.pack)});G.pack={}}
+let drive=null;if(Math.random()<.4){try{const ds=await drvList();if(ds.length){const d=ds[Math.floor(Math.random()*ds.length)];items.push({k:'dr',v:await drvDropPrep(d),d})}}catch(e){}}
+let driveOk=null;for(const it of items){try{const ref=m.M.push(m.R('drops'));await m.M.set(ref,{k:it.k,v:it.v,x:Math.round(clamp(P.x+(Math.random()-.5)*44,10,MPH-10)),from:m.me,t:Date.now()});if(it.d)driveOk=it.d}catch(e){}}
+if(driveOk){try{await drvGiveUp(driveOk);drive=driveOk}catch(e){}}
+try{const fr=m.M.push(m.R('feed'));await m.M.set(fr,{k:by,v:session.n,t:Date.now(),dr:drive?1:0})}catch(e){}
+touch();saveNow();paintUI();msg(drive?'You were defeated and lost your NuxDrive "'+drive.name+'". Find it in the lobby to get it back.':'You were defeated. You dropped your bolts, pickaxe upgrades and backpack. Your level is safe.')}
+function mpRespawn(){const P=mp.P;P.dead=false;P.hp=100;P.x=60+Math.random()*(MPH-120);P.y=GROUND;P.vy=0;P.inv=Date.now()+2500;mp.hurtAt=Date.now();mpSend(true);paintUI()}
+function mpPickups(){const P=mp.P;if(P.y<GROUND-24)return;for(const id of Object.keys(mp.drops)){const d=mp.drops[id];if(Math.abs(d.x-P.x)>14||mp.claim.has(id))continue;if(d.from===mp.me&&Date.now()-d.t<8000)continue;mp.claim.add(id);mpClaim(id,d)}}
+async function mpClaim(id,d){let r;try{r=await tmo(mp.M.runTransaction(mp.R('drops/'+id),c=>c===null?undefined:null),8000)}catch(e){mp.claim.delete(id);return}if(!r.committed)return;const v=d.v;
+try{if(d.k==='b'){await bank.add(v.b);pop(mp.P.x,mp.P.y-30,'+'+fmtN(v.b)+' bolts','#ffd24a')}
+else if(d.k==='pk'){G.sp=Math.max(G.sp,v.sp);G.lk=Math.max(G.lk,v.lk);G.pw=Math.max(G.pw,v.pw);msg('You picked up a pickaxe. Your upgrades now match its best stats.')}
+else if(d.k==='pack'){Object.keys(v).forEach(k=>{G.pack[k]=(G.pack[k]||0)+v[k]});msg('You picked up a backpack full of ore.')}
+else if(d.k==='dr'){if(await drvTake(v))toast('NuxDrive','You picked up the drive "'+v.name+'". Open NuxDrive to see it.',6000,'Notification');else msg('That drive could not be claimed.')}
+gmBeep(700,.1,'square',.05,1000);touch();saveSoon();paintUI()}catch(e){msg('Could not collect that item.')}}
+function mpFeed(s){if(!mp)return;const f=s.val(),k='f'+s.key;if(!f||mp.seen.has(k)||!(f.t>mp.joinWall-5000))return;mp.seen.add(k);mp.feed.push(chSafe(String(f.k||'Someone')).slice(0,20)+' defeated '+chSafe(String(f.v||'someone')).slice(0,20)+(f.dr?' and took a NuxDrive!':''));if(mp.feed.length>5)mp.feed.shift();mp.panelSig=''}
+async function mpDropDrive(){let ds;try{ds=await drvList()}catch(e){msg('Could not read your drives.');return}if(!ds.length){msg('You do not have a NuxDrive to drop.');return}
+let d=ds[0];if(ds.length>1){d=await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v);w.close()};const dl=mk('<div class="app pane dq"><p style="margin:0">Which drive do you want to drop?</p><div class="gm-dd"></div><div class="row"><button class="sbtn" data-i="-1">Cancel</button></div></div>');ds.forEach((x,i)=>{const b=document.createElement('button');b.className='sbtn';b.dataset.i=i;b.textContent=x.name+' ('+fmtB(x.cap)+')';$('.gm-dd',dl).append(b)});dl.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)fin(ds[+b.dataset.i]||null)});const w=dlgWin('Drop a NuxDrive',dl,360,230,()=>{if(!done){done=true;res(null)}})});if(!d)return}
+if(!mp||!await askYes('Drop NuxDrive','Drop "'+d.name+'" here? Anyone who walks over it can take it, files included. Drop it for a friend, or for the person you took it from.','Drop it'))return;
+try{const info=await drvDropPrep(d),ref=mp.M.push(mp.R('drops'));await mp.M.set(ref,{k:'dr',v:info,x:Math.round(mp.P.x),from:mp.me,t:Date.now()});await drvGiveUp(d);msg('Dropped "'+d.name+'".')}catch(e){msg('Could not drop it.')}}
+function mpPanel(){const b=$q('.gmpb'),i=$q('.gmpi');if(!mp){b.textContent='Multiplayer';if(i.innerHTML)i.innerHTML='';return}b.textContent='Leave lobby';
+const names=Object.values(mp.rp).filter(r=>performance.now()-r.seen<12000).map(r=>r.n),sig=mp.meta.n+'|'+names.join(',')+'|'+mp.feed.join('|');if(sig===mp.panelSig)return;mp.panelSig=sig;i.innerHTML='<small class="gl"></small><div class="gm-pl"></div><button class="sbtn gdrop">Drop a NuxDrive</button><div class="gm-feed"></div>';
+$('.gl',i).textContent=mp.meta.n+' \u00b7 Level '+mp.meta.tier+' mine';$('.gm-pl',i).textContent='Here: you'+(names.length?', '+names.join(', '):'');$('.gm-feed',i).innerHTML=mp.feed.map(()=>'<div></div>').join('');i.querySelectorAll('.gm-feed div').forEach((d,k)=>{d.textContent=mp.feed[k]})}
+$q('.gmpb').onclick=()=>{if(mode==='mp')mpLeave();else mpLobbies()};
+$q('.gmpi').addEventListener('click',e=>{if(e.target.closest('.gdrop'))mpDropDrive()});
+function mpUpdate(dt){const P=mp.P,K=S.keys,now=Date.now();
+for(const k of Object.keys(mp.rp)){const r=mp.rp[k];r.x+=(r.tx-r.x)*Math.min(1,dt/90);r.y+=(r.ty-r.y)*Math.min(1,dt/90);r.flash=Math.max(0,(r.flash||0)-dt)}
+mp.flash=Math.max(0,mp.flash-dt);
+if(P.dead){if(now>=mp.respawnAt)mpRespawn();fx(dt);mpPanel();return}
+let mv=0;if(K.ArrowLeft||K.a)mv--;if(K.ArrowRight||K.d)mv++;if(mv){P.x=clamp(P.x+mv*72*dt/1000,10,MPH-10);P.f=mv}
+if((K.ArrowUp||K.w||K[' '])&&P.y>=GROUND-.1)P.vy=-190;P.vy+=520*dt/1000;P.y+=P.vy*dt/1000;if(P.y>=GROUND){P.y=GROUND;P.vy=0}
+P.swing=Math.max(0,P.swing-dt);P.cool=Math.max(0,P.cool-dt);if((mp.held||K.j||K.z||K.x||S.hit)&&P.cool<=0){S.hit=false;mpSwing()}else if(P.cool>0)S.hit=false;
+if(now-mp.hurtAt>6000&&P.hp<100)P.hp=Math.min(100,P.hp+dt/1000*3);
+mpPickups();const sig=[Math.round(P.x),Math.round(P.y),P.f,P.swing>0?1:0,G.hue,Math.round(P.hp)].join();if(sig!==mp.sig&&mpSend(false))mp.sig=sig;
+mp.cam=clamp(P.x-W/2,0,MPH-W);fx(dt);mpPanel()}
+const DROPCOL={b:['#f5b400','#ffe27a'],pk:['#8a8f99','#c9ced6'],pack:['#8a5a2b','#c98a4b'],dr:['#2d7ff9','#bcd8ff']};
+function drawDrop(d,x,y){const c=DROPCOL[d.k];ctx.fillStyle=c[0];ctx.fillRect(x-5,y-5,10,10);ctx.fillStyle=c[1];ctx.fillRect(x-4,y-4,8,3);if(d.k==='b'){ctx.fillStyle='#7a5a00';ctx.fillRect(x-2,y-1,4,4)}else if(d.k==='pk'){ctx.fillStyle='#5b3a1a';ctx.fillRect(x-1,y-4,2,10)}else if(d.k==='dr'){ctx.fillStyle='#fff';ctx.fillRect(x-3,y-1,6,3)}else{ctx.fillStyle='#5b3a1a';ctx.fillRect(x-4,y+2,8,2)}}
+function drawMP(){const cx=Math.round(mp.cam),band=Math.floor(mp.meta.tier/25)%5,tile=rockTile(band),now=Date.now();
+ctx.fillStyle='#14101a';ctx.fillRect(0,0,W,H);const ox=-(((cx%32)+32)%32);for(let y=0;y<H;y+=32)for(let x=ox;x<W;x+=32)ctx.drawImage(tile,x,y);
+ctx.fillStyle='rgba(8,5,14,.62)';ctx.fillRect(0,28,W,GROUND-28);ctx.fillStyle='rgba(8,5,14,.2)';ctx.fillRect(0,GROUND,W,H-GROUND);ctx.fillStyle='#0b0810';ctx.fillRect(0,GROUND,W,2);ctx.fillStyle='#4a4058';ctx.fillRect(0,GROUND+2,W,1);
+for(let tx=60;tx<MPH;tx+=150){const x=tx-cx;if(x<-10||x>W+10)continue;ctx.fillStyle='#6b4a2a';ctx.fillRect(x,GROUND-52,2,10);ctx.fillStyle=((now/120|0)+tx)%3?'#ffb43a':'#ffe27a';ctx.fillRect(x-1,GROUND-58,4,6);ctx.fillStyle='rgba(255,180,60,.08)';ctx.fillRect(x-30,GROUND-80,62,60)}
+for(const n of mp.nodes){if(n.until>now)continue;if(!n.o)n.o=gmRoll(mp.meta.tier,G.lk);const x=n.x-8-cx;ctx.drawImage(gmOreTile(n.o),x,GROUND-16);const k=Math.floor(clamp(n.prog/gmBlockMs(mp.meta.tier*8,G.sp),0,1)*CRACKS.length);ctx.fillStyle='#14101a';for(let i=0;i<k;i++)ctx.fillRect(x+CRACKS[i][0],GROUND-16+CRACKS[i][1],1,1)}
+const bob=Math.sin(now/260)*2;for(const id of Object.keys(mp.drops)){const d=mp.drops[id];drawDrop(d,d.x-cx,GROUND-10+bob)}
+for(const k of Object.keys(mp.rp)){const r=mp.rp[k];if(performance.now()-r.seen>12000)continue;const fr=r.a===2?'dead':r.a===1?'mine':'idle';monkey(gmSprite(fr,r.hu||120),r.x-16-cx,r.y-32,r.f<0,r.flash>0&&((now/60)|0)%2?.4:1);
+label(r.n,r.x-cx-r.n.length*2.4,r.y-44,'#ffd0d0');if(r.hp<100&&r.a!==2){ctx.fillStyle='#300';ctx.fillRect(r.x-10-cx,r.y-36,20,2);ctx.fillStyle='#e33';ctx.fillRect(r.x-10-cx,r.y-36,Math.round(20*r.hp/100),2)}}
+const P=mp.P,inv=now<P.inv;monkey(gmSprite(P.dead?'dead':P.swing>0?'mine':'idle',G.hue),P.x-16-cx,P.y-32,P.f<0,P.dead?.5:(mp.flash>0||(inv&&((now/90)|0)%2))?.45:1);label(session.n,P.x-cx-session.n.length*2.4,P.y-44,'#c8ffd0');
+drawFx(cx,0);ctx.fillStyle='#300';ctx.fillRect(4,16,60,5);ctx.fillStyle=P.hp>30?'#4ade80':'#ef4444';ctx.fillRect(4,16,Math.round(60*Math.max(0,P.hp)/100),5);label('HP',4,4,'#fff');label(mp.meta.n+' (Level '+mp.meta.tier+')',34,4,'#ffe27a');
+if(P.dead){ctx.fillStyle='rgba(120,0,0,.35)';ctx.fillRect(0,0,W,H);label('DEFEATED - respawning...',96,80,'#fff')}}
+/* ---- input, loop, load ---- */
+el.addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','a','d','w','j','z','x'].includes(k)){S.keys[k]=true;if(k==='j'||k==='z'||k==='x')S.hit=true;e.preventDefault()}});
+el.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;delete S.keys[k]});
+el.addEventListener('blur',()=>{S.keys={}},true);
+cv.addEventListener('pointerdown',e=>{S.held=true;mpHeld(true);el.focus()});
+['pointerup','pointerleave','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{S.held=false;mpHeld(false)}));
+try{new ResizeObserver(()=>el.classList.toggle('narrow',el.clientWidth<560)).observe(el)}catch(e){}
+let raf=0,last=performance.now();
+function frame(now){if(closed)return;raf=requestAnimationFrame(frame);const dt=Math.min(60,now-last);last=now;S.t+=dt;
+if(!ready){ctx.fillStyle='#2a2233';ctx.fillRect(0,0,W,H);label('Loading...',130,86,'#fff');return}
+if(mode==='mp'&&mp){mpUpdate(dt);drawMP()}else{updSolo(dt);drawSolo()}}
+const tick=setInterval(()=>{if(dirty&&ready)saveNow()},5000);
+(async()=>{try{await gmLoadSprites()}catch(e){}
+try{await bank.start()}catch(e){}
+const r=await gmStore.load();G=r.d;mode='solo';store=r.mode;ready=true;S.pos=G.lv;
+if(r.mode==='offline')msg('Could not reach the cloud. Playing offline: progress is kept on this device.');
+else if(session.kind==='acct'&&bank.mode!=='cloud')msg('Bolts are offline right now.');
+paintUI();raf=requestAnimationFrame(frame)})();
+return createWindow({title:'GitMine',icon:'gitmine',w:780,h:540,node:el,onclose:()=>{closed=true;cancelAnimationFrame(raf);clearInterval(tick);bank.subs.delete(paintUI);try{mpClose()}catch(e){}if(ready)saveNow()}})}
+
+/* ---- Bolts app + icons + registration ---- */
+function appBolts(){
+const el=mk(`<div class="app bol"><div class="bol-hero"><span class="gm-nut big"></span><div><small>Your balance</small><b class="bb">0</b></div></div><div class="bol-tabs"><button class="sbtn on" data-t="pay">Pay</button><button class="sbtn" data-t="drv">NuxDrive</button><button class="sbtn" data-t="log">History</button></div><div class="bol-pane" data-p="pay"><label for="bpu">Pay a Winux user</label><input id="bpu" class="bpu" maxlength="20" placeholder="Username" autocomplete="off"><label for="bpa">Amount in bolts</label><input id="bpa" class="bpa" type="number" min="1" step="1" placeholder="100"><button class="btn bpg">Send bolts</button><p class="bpm st"></p></div><div class="bol-pane" data-p="drv" hidden><div class="bdl"></div></div><div class="bol-pane" data-p="log" hidden><div class="bll"></div></div></div>`);
+const $q=s=>$(s,el);let closed=false,busy=false;
+const fmt=n=>Math.floor(n).toLocaleString();
+const paint=()=>{if(closed)return;$q('.bb').textContent=fmt(bank.bal)};
+bank.subs.add(paint);bank.start().then(()=>{paint();dr()});
+const info=t=>{$q('.bpm').textContent=t};
+el.querySelector('.bol-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;el.querySelectorAll('.bol-tabs button').forEach(x=>x.classList.toggle('on',x===b));el.querySelectorAll('.bol-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);if(b.dataset.t==='drv')dr();if(b.dataset.t==='log')lg()});
+const hist=()=>{prefs.bolthist=Array.isArray(prefs.bolthist)?prefs.bolthist:[];return prefs.bolthist};
+const addH=(t)=>{const h=hist();h.unshift({t:Date.now(),x:String(t).slice(0,120)});h.length=Math.min(h.length,40);savePrefs()};
+function lg(){const h=hist(),b=$q('.bll');b.innerHTML=h.length?'':'<small>No payments yet.</small>';h.forEach(r=>{const d=document.createElement('div');d.className='bol-h';d.innerHTML='<span></span><small></small>';$('span',d).textContent=r.x;$('small',d).textContent=new Date(r.t).toLocaleString();b.append(d)})}
+$q('.bpg').onclick=async()=>{if(busy)return;const name=$q('.bpu').value.trim(),amt=Math.floor(+$q('.bpa').value);
+if(session.kind!=='acct'||bank.mode!=='cloud'){info('Paying people needs a Winux account and a cloud connection.');return}
+if(!name){info('Type the username of who you want to pay.');return}if(!(amt>0)){info('Enter a whole number of bolts.');return}
+const key=chKey(name);if(!key||key===session.k){info(key?'You cannot pay yourself.':'That is not a valid username.');return}
+busy=true;$q('.bpg').disabled=true;info('Checking the user...');
+try{const{M,db}=await gmCloud();const u=await tmo(M.get(gmP(M,db,'users/'+key)),12000);if(!u.exists()){info('No user called "'+name+'" exists.');return}
+const nm=chSafe(String((u.val()||{}).n||name)).slice(0,20);
+if(!await bank.spend(amt)){info('You do not have enough bolts.');gmBeep(140,.15,'sawtooth',.05);return}
+try{await tmo(M.runTransaction(gmP(M,db,'gm/'+key+'/b'),c=>Math.floor(+c||0)+amt),12000)}catch(e){await bank.add(amt).catch(()=>{});info('Payment failed. Your bolts were returned.');return}
+addH('Paid '+nm+' '+fmt(amt)+' bolts');info('Sent '+fmt(amt)+' bolts to '+nm+'.');$q('.bpa').value='';play('Notification',.5,0)}
+catch(e){info('Could not reach the server. Nothing was sent.')}
+finally{busy=false;$q('.bpg').disabled=false}};
+async function dr(){const b=$q('.bdl');if(closed)return;if(session.kind!=='acct'||bank.mode!=='cloud'){b.innerHTML='<small>NuxDrive upgrades need a Winux account and a cloud connection.</small>';return}
+b.innerHTML='<small>Loading your drives...</small>';let ds;try{ds=await drvList()}catch(e){b.innerHTML='<small>Could not load your drives.</small>';return}
+if(!ds.length){b.innerHTML='<small>You do not have a NuxDrive. Create one from Files.</small>';return}
+b.innerHTML='';ds.forEach(d=>{const row=document.createElement('div');row.className='bol-d';row.innerHTML='<div class="bh"><b></b><small></small></div><div class="bt"></div>';$('b',row).textContent=d.name;$('small',row).textContent='Current size '+fmtB(d.cap);
+const cur=DRV_TIERS.filter(t=>t.mb*1048576<=d.cap).pop(),base=cur?cur.cost:0,tg=$('.bt',row);
+const nxt=DRV_TIERS.filter(t=>t.mb*1048576>d.cap);if(!nxt.length)tg.innerHTML='<small>Maximum size reached.</small>';
+nxt.forEach(t=>{const c=Math.max(1,t.cost-base),bt=document.createElement('button');bt.className='sbtn';bt.textContent=t.mb+' MB \u00b7 '+fmtN(c);bt.title=c.toLocaleString()+' bolts';bt.disabled=bank.bal<c;bt.onclick=async()=>{if(busy)return;if(!await askYes('Upgrade NuxDrive','Upgrade "'+d.name+'" to '+t.mb+' MB for '+fmt(c)+' bolts?','Upgrade'))return;busy=true;try{if(!await bank.spend(c)){msgBox('Bolts','You do not have enough bolts.');return}try{await drvSetCap(d.id,t.mb*1048576)}catch(e){await bank.add(c).catch(()=>{});msgBox('Bolts','The upgrade failed. Your bolts were returned.');return}addH('Upgraded '+d.name+' to '+t.mb+' MB');play('Battery_Charge',.5,0)}finally{busy=false}dr()};tg.append(bt)});b.append(row)})}
+return createWindow({title:'Bolts',icon:'bolts',w:420,h:460,node:el,onclose:()=>{closed=true;bank.subs.delete(paint)}})}
+Object.assign(IC,{gitmine:'<rect x="1" y="1" width="30" height="30" rx="6" fill="#2a2233"/><image href="'+GM_SPR.idle+'" x="0" y="0" width="32" height="32" style="image-rendering:pixelated"/>',bolts:'<circle cx="16" cy="16" r="14" fill="#f5b400"/><polygon points="16,6 23.5,10.5 23.5,19.5 16,24 8.5,19.5 8.5,10.5" fill="#ffe27a" stroke="#a87800" stroke-width="1.5"/><circle cx="16" cy="15" r="3.6" fill="#a87800"/>'});
+Object.assign(APPMAP,{gitmine:appGitMine,bolts:appBolts});
+
 /* ---------- fullscreen (Deluxe): Esc shuts the PC down ---------- */
 let fsActive=false;
 const curStage=()=>STAGES.find(x=>$('#'+x).classList.contains('on'));
