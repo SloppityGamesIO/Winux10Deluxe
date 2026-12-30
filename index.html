@@ -649,57 +649,64 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 #vrcover{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:600 22px system-ui}#vrcover[hidden]{display:none}#vrcover span{display:block;margin-top:10px;font-weight:400;font-size:15px;color:#9aa}
 .vr-on *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none!important;animation-duration:0s!important}
 [data-vrf]{box-shadow:0 0 0 2px #5b9dff!important;outline:none!important}
-html[data-wtheme=classic]{--panel:#c0c0c0;--panel2:#c0c0c0;--line:#808080;--text:#000;--muted:#404040;--accent:#000080;--accent2:#1084d0;--glass:#c0c0c0;--glass-line:#fff;--bar:34px;--font-ui:Tahoma,'MS Sans Serif','Segoe UI',Arial,sans-serif;--font-display:Tahoma,'MS Sans Serif',Arial,sans-serif}
+html[data-wtheme=classic]{--panel:#c0c0c0;--panel2:#c0c0c0;--line:#808080;--text:#000;--muted:#404040;--accent:#000080;--accent2:#1084d0;--glass:#c0c0c0;--glass-line:#fff;--bar:34px;--font-ui:Tahoma,'MS Sans Serif','Segoe UI',Arial,sans-serif;--font-display:Tahoma,'MS Sans Serif',Arial,sans-serif;--w-face:#c0c0c0;--w-hi:#fff;--w-lt:#dfdfdf;--w-sh:#808080;--w-dk:#0a0a0a;--w-tx:#000;--w-in:#fff}
+html[data-wtheme=classic] #os.dark,html[data-wtheme=classic] .lcard{}
+html[data-wtheme=classic]:has(#os.dark){--panel:#2b2b2b;--panel2:#2b2b2b;--line:#1a1a1a;--text:#e6e6e6;--muted:#a0a0a0;--glass:#2b2b2b;--w-face:#2b2b2b;--w-hi:#5c5c5c;--w-lt:#434343;--w-sh:#151515;--w-dk:#000;--w-tx:#e6e6e6;--w-in:#161616}
 html[data-wtheme=classic] body,html[data-wtheme=classic] button,html[data-wtheme=classic] input,html[data-wtheme=classic] select,html[data-wtheme=classic] textarea{font-family:var(--font-ui)}
-html[data-wtheme=classic] #desktop{background:#008080}
-html[data-wtheme=classic] #wall{display:none}
-html[data-wtheme=classic] .win{border-radius:0;padding:3px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;animation:w95show .2s steps(1,end);min-height:90px}
+html[data-wtheme=classic] #wall,html[data-wtheme=classic] #loginbg{image-rendering:pixelated}
+html[data-wtheme=classic] .win{border-radius:0;padding:3px;background:var(--w-face);box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-lt),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-hi);animation:w95show .2s steps(1,end);min-height:90px}
 html[data-wtheme=classic] .win.max{padding:3px}
 html[data-wtheme=classic] .win.closing{animation:none;visibility:hidden}
 html[data-wtheme=classic] .win.minimizing{animation:none;visibility:hidden}
 html[data-wtheme=classic] .win.restoring{animation:w95show .2s steps(1,end)}
 @keyframes w95show{0%{visibility:hidden}100%{visibility:visible}}
-html[data-wtheme=classic] .titlebar,html[data-wtheme=classic] .win.active .titlebar{height:20px;padding:0 2px 0 3px;gap:4px;background:linear-gradient(90deg,#808080,#b5b5b5);color:#c0c0c0;font-size:12px;font-weight:700}
+html[data-wtheme=classic] .titlebar,html[data-wtheme=classic] .win.active .titlebar{height:20px;padding:0 2px 0 3px;gap:4px;background:linear-gradient(90deg,#808080,#b5b5b5);color:var(--w-face);font-size:12px;font-weight:700}
 html[data-wtheme=classic] .win.active .titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
 html[data-wtheme=classic] .win.pop .titlebar{background:linear-gradient(90deg,#800000,#d04040)!important}
 html[data-wtheme=classic] .ti{display:inline-flex}.ti svg{width:16px;height:16px}
 html[data-wtheme=classic] .tt{flex:1;text-align:left;padding:0;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 html[data-wtheme=classic] .wb{order:0;gap:2px;height:auto;align-items:center}
-html[data-wtheme=classic] .wb button,html[data-wtheme=classic] .wb button:hover{width:16px;height:14px;padding:0;border:0;border-radius:0;background:#c0c0c0;color:#000;font:700 9px/1 Tahoma,Arial,sans-serif;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;display:grid;place-items:center}
+html[data-wtheme=classic] .wb button,html[data-wtheme=classic] .wb button:hover{width:16px;height:14px;padding:0;border:0;border-radius:0;background:var(--w-face);color:var(--w-tx);font:700 9px/1 Tahoma,Arial,sans-serif;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt);display:grid;place-items:center}
 html[data-wtheme=classic] .wb button.x{margin-left:2px;order:3}
 html[data-wtheme=classic] .wb button.mn{order:1}html[data-wtheme=classic] .wb button.wmax{order:2}
-html[data-wtheme=classic] .wb button:active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
-html[data-wtheme=classic] .wbody{background:#c0c0c0}
-html[data-wtheme=classic] .pane,html[data-wtheme=classic] .shield{background:#c0c0c0}
-html[data-wtheme=classic] .btn,html[data-wtheme=classic] .sbtn,html[data-wtheme=classic] .gbtn,html[data-wtheme=classic] .tab,html[data-wtheme=classic] .tb .nb{border:0;border-radius:0;background:#c0c0c0;color:#000;font-weight:400;font-size:12px;padding:4px 10px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;filter:none;transition:none}
-html[data-wtheme=classic] .btn:active,html[data-wtheme=classic] .sbtn:active,html[data-wtheme=classic] .gbtn:active,html[data-wtheme=classic] .tab.on,html[data-wtheme=classic] .tab:active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080;padding:5px 9px 3px 11px}
-html[data-wtheme=classic] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-wtheme=classic] textarea,html[data-wtheme=classic] select{background:#fff;color:#000;border:0;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;padding:3px 4px}
-html[data-wtheme=classic] #taskbar{background:#c0c0c0;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:2px solid #fff;box-shadow:inset 0 1px #dfdfdf;padding:2px 3px;gap:4px}
-html[data-wtheme=classic] #startbtn{width:auto;height:26px;padding:0 6px;border-radius:0;background:#c0c0c0;display:flex;align-items:center;gap:4px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+html[data-wtheme=classic] .wb button:active{box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-dk),inset -2px -2px var(--w-lt),inset 2px 2px var(--w-sh)}
+html[data-wtheme=classic] .wbody{background:var(--w-face)}
+html[data-wtheme=classic] .pane,html[data-wtheme=classic] .shield{background:var(--w-face)}
+html[data-wtheme=classic] .btn,html[data-wtheme=classic] .sbtn,html[data-wtheme=classic] .gbtn,html[data-wtheme=classic] .tab,html[data-wtheme=classic] .tb .nb{border:0;border-radius:0;background:var(--w-face);color:var(--w-tx);font-weight:400;font-size:12px;padding:4px 10px;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt);filter:none;transition:none}
+html[data-wtheme=classic] .btn:active,html[data-wtheme=classic] .sbtn:active,html[data-wtheme=classic] .gbtn:active,html[data-wtheme=classic] .tab.on,html[data-wtheme=classic] .tab:active{box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-dk),inset -2px -2px var(--w-lt),inset 2px 2px var(--w-sh);padding:5px 9px 3px 11px}
+html[data-wtheme=classic] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-wtheme=classic] textarea,html[data-wtheme=classic] select{background:var(--w-in);color:var(--w-tx);border:0;border-radius:0;box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-sh),inset -2px -2px var(--w-lt),inset 2px 2px var(--w-dk);padding:3px 4px}
+html[data-wtheme=classic] #taskbar{background:var(--w-face);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:2px solid var(--w-hi);box-shadow:inset 0 1px var(--w-lt);padding:2px 3px;gap:4px}
+html[data-wtheme=classic] #startbtn{width:auto;height:26px;padding:0 6px;border-radius:0;background:var(--w-face);display:flex;align-items:center;gap:4px;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt)}
 html[data-wtheme=classic] #startbtn svg{width:18px;height:18px}
-html[data-wtheme=classic] #startbtn::after{content:'Start';font:700 12px Tahoma,Arial,sans-serif;color:#000}
-html[data-wtheme=classic] #startbtn:hover,html[data-wtheme=classic] #startbtn.on{background:#c0c0c0}
-html[data-wtheme=classic] #startbtn.on{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
-html[data-wtheme=classic] .task{height:26px;border:0;border-radius:0;background:#c0c0c0;color:#000;font-size:12px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;animation:none}
-html[data-wtheme=classic] .task.active{font-weight:700;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px;box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
-html[data-wtheme=classic] #tray{color:#000;padding:2px 6px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;height:24px}
-html[data-wtheme=classic] #tray *,html[data-wtheme=classic] #clock{color:#000}
-html[data-wtheme=classic] .tbtn{color:#000;border-radius:0}
-html[data-wtheme=classic] #start{background:#c0c0c0;color:#000;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;animation:none;padding:6px}
-html[data-wtheme=classic] #start *{color:#000}
-html[data-wtheme=classic] .sm-item{color:#000;border-radius:0}
+html[data-wtheme=classic] #startbtn::after{content:'Start';font:700 12px Tahoma,Arial,sans-serif;color:var(--w-tx)}
+html[data-wtheme=classic] #startbtn:hover,html[data-wtheme=classic] #startbtn.on{background:var(--w-face)}
+html[data-wtheme=classic] #startbtn.on{box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-dk),inset -2px -2px var(--w-lt),inset 2px 2px var(--w-sh)}
+html[data-wtheme=classic] .task{height:26px;border:0;border-radius:0;background:var(--w-face);color:var(--w-tx);font-size:12px;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt);animation:none}
+html[data-wtheme=classic] .task.active{font-weight:700;background:repeating-conic-gradient(var(--w-face) 0 25%,var(--w-hi) 0 50%) 0 0/2px 2px;box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-dk),inset -2px -2px var(--w-lt),inset 2px 2px var(--w-sh)}
+html[data-wtheme=classic] #tray{color:var(--w-tx);padding:2px 6px;box-shadow:inset -1px -1px var(--w-hi),inset 1px 1px var(--w-sh);height:24px}
+html[data-wtheme=classic] #tray *,html[data-wtheme=classic] #clock{color:var(--w-tx)}
+html[data-wtheme=classic] .tbtn{color:var(--w-tx);border-radius:0}
+html[data-wtheme=classic] #start{background:var(--w-face);color:var(--w-tx);border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-lt),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-hi);animation:none;padding:6px}
+html[data-wtheme=classic] #start *{color:var(--w-tx)}
+html[data-wtheme=classic] .sm-item{color:var(--w-tx);border-radius:0}
 html[data-wtheme=classic] .sm-item:hover{background:#000080}html[data-wtheme=classic] .sm-item:hover *{color:#fff}
-html[data-wtheme=classic] #ctx{background:#c0c0c0;color:#000;border:0;border-radius:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
-html[data-wtheme=classic] #ctx *{color:#000}
+html[data-wtheme=classic] #ctx{background:var(--w-face);color:var(--w-tx);border:0;border-radius:0;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt)}
+html[data-wtheme=classic] #ctx *{color:var(--w-tx)}
 html[data-wtheme=classic] .toast{background:#ffffe1;color:#000;border:1px solid #000;border-radius:0;animation:none}
 html[data-wtheme=classic] .dicon{border-radius:0;text-shadow:none;color:#fff;font-size:11px}
 html[data-wtheme=classic] .dicon:hover,html[data-wtheme=classic] .dicon:focus{border:1px dotted #fff;background:rgba(0,0,128,.35)}
-html[data-wtheme=classic] .lcard{background:#c0c0c0;color:#000;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
-html[data-wtheme=classic] #loginbg{background:#008080!important;background-image:none!important}
+html[data-wtheme=classic] .lcard{background:var(--w-face);color:var(--w-tx);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt)}
 html[data-wtheme=classic] *::-webkit-scrollbar{width:16px;height:16px}
-html[data-wtheme=classic] *::-webkit-scrollbar-track{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
-html[data-wtheme=classic] *::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+html[data-wtheme=classic] *::-webkit-scrollbar-track{background:repeating-conic-gradient(var(--w-face) 0 25%,var(--w-hi) 0 50%) 0 0/2px 2px}
+html[data-wtheme=classic] *::-webkit-scrollbar-thumb{background:var(--w-face);box-shadow:inset -1px -1px var(--w-dk),inset 1px 1px var(--w-hi),inset -2px -2px var(--w-sh),inset 2px 2px var(--w-lt)}
 .w95g{position:absolute;border:2px solid #fff;mix-blend-mode:difference;pointer-events:none;z-index:99999;box-sizing:border-box}
+
+html[data-wtheme=classic] .wbody,html[data-wtheme=classic] .app{color:var(--w-tx)}
+html[data-wtheme=classic] .dicon img,html[data-wtheme=classic] .sm-item img{width:32px;height:32px}
+html[data-wtheme=classic] img[data-w95]{image-rendering:pixelated;display:block;flex:none}
+html[data-wtheme=classic] *:not(.spin):not(.ld),html[data-wtheme=classic] *::before,html[data-wtheme=classic] *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}
+html[data-wtheme=classic] .win.active .titlebar{background:linear-gradient(90deg,#000080,#1084d0)}
+html[data-wtheme=classic]:has(#os.dark) .win:not(.active) .titlebar{background:linear-gradient(90deg,#3a3a3a,#5a5a5a)}
 </style>
 <div id="os">
 <section id="power" class="stage on"><a class="backbtn" href="https://sites.google.com/view/sloppitygamesio/gameselection" target="_blank" rel="noopener noreferrer">&larr; Back</a><div class="deluxebox" id="deluxebox" hidden><a class="btn" id="deluxe" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Play Winux 10 Deluxe</a><small>More features: fullscreen mode and real web pages inside the Real Browser. This version still works, but Google Sites limits it.</small></div><div><button class="pbtn" id="pbtn" aria-label="Power on"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><p>Press to power on <b>Winux 10</b></p><small>Sound on for the full experience. Everything here is pretend.</small></div></section>
@@ -33233,7 +33240,7 @@ sun:'<circle cx="16" cy="16" r="5.5" fill="currentColor"/><g stroke="currentColo
 battery:'<rect x="3" y="9" width="23" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="27" y="13" width="2.6" height="6" rx="1.2" fill="currentColor"/><rect class="bf" x="5.5" y="11.5" width="18" height="9" rx="1.8" fill="currentColor"/>',
 lock:'<rect x="6" y="14" width="20" height="14" rx="3.5" fill="currentColor"/><path d="M10.5 14v-3.5a5.5 5.5 0 0111 0V14" fill="none" stroke="currentColor" stroke-width="2.6"/>'
 });
-const svg=(n,s)=>`<svg viewBox="0 0 32 32" width="${s||32}" height="${s||32}" aria-hidden="true">${IC[n]||IC.exe}</svg>`;
+const svg=(n,s)=>`<svg data-ic="${n}" viewBox="0 0 32 32" width="${s||32}" height="${s||32}" aria-hidden="true">${IC[n]||IC.exe}</svg>`;
 const logo=s=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="#5b7cff"/><path d="M18 22l6 20 8-14 8 14 6-20" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 $$('[data-logo]').forEach(e=>e.innerHTML=logo(+e.dataset.logo));
 /* wallpapers */
@@ -33242,7 +33249,8 @@ const WALLS=[
 {n:'Aurora',css:'radial-gradient(60% 50% at 20% 20%,rgba(90,140,255,.55),transparent 60%),radial-gradient(50% 45% at 80% 30%,rgba(160,90,255,.5),transparent 60%),radial-gradient(70% 60% at 50% 100%,rgba(40,200,170,.45),transparent 65%),#0b1230'},
 {n:'Dusk',css:'radial-gradient(circle at 70% 62%,#ffd7a1 0 7%,rgba(255,150,90,.55) 8%,transparent 34%),linear-gradient(180deg,#27235c 0%,#8b3f8f 48%,#f08a5d 100%)'},
 {n:'Meadow',css:'radial-gradient(120% 60% at 30% 112%,#2f9e57 0 55%,transparent 56%),radial-gradient(110% 55% at 85% 115%,#228a4a 0 55%,transparent 56%),linear-gradient(180deg,#5db7ff,#cfeeff 70%)'},
-{n:'Ocean',css:'radial-gradient(60% 50% at 70% 10%,#67e8f9 0,transparent 65%),radial-gradient(70% 60% at 20% 100%,#0ea5e9 0,transparent 70%),linear-gradient(180deg,#0b3b73,#0a1f4d)'}];
+{n:'Ocean',css:'radial-gradient(60% 50% at 70% 10%,#67e8f9 0,transparent 65%),radial-gradient(70% 60% at 20% 100%,#0ea5e9 0,transparent 70%),linear-gradient(180deg,#0b3b73,#0a1f4d)'},
+{n:'Classic Teal',css:'#008080',classic:true},{n:'Classic Navy',css:'#000080',classic:true},{n:'Classic Dither',css:'repeating-conic-gradient(#008080 0 25%,#006666 0 50%) 0 0/4px 4px',classic:true}];
 const ACCENTS=[['Blue','#3b82f6','#7c5cff'],['Teal','#14b8a6','#3b82f6'],['Rose','#f43f5e','#a855f7'],['Amber','#f59e0b','#ef4444']];
 function setWall(i,nosave){state.wall=i;if(!nosave){prefs.wall=WALLS[i].custom?WALLS[i].id:i;savePrefs()}$('#wall').style.background=WALLS[i].css;$('#loginbg').style.background=WALLS[i].css}
 function setAccent(i,nosave){if(!nosave){prefs.accent=i;savePrefs()}document.documentElement.style.setProperty('--accent',ACCENTS[i][1]);document.documentElement.style.setProperty('--accent2',ACCENTS[i][2])}
@@ -33253,7 +33261,7 @@ const wm={z:20,list:[],active:null};
 function taskDelta(w){if(!w.tb)return;const a=w.el.getBoundingClientRect(),b=w.tb.getBoundingClientRect();w.el.style.setProperty('--tx',(b.left+b.width/2-a.left-a.width/2)+'px');w.el.style.setProperty('--ty',(b.top+b.height/2-a.top-a.height/2)+'px')}
 function minWin(w){if(w.minimized||!w.tb)return;w95g(w,true);w.minimized=true;taskDelta(w);w.el.classList.add('minimizing');w.tb.classList.remove('active');wm.active=null;setTimeout(()=>{if(w.minimized&&!w.closed){w.el.classList.remove('minimizing');w.el.classList.add('min')}},250);const top=wm.list.filter(q=>!q.minimized).sort((a,b)=>b.z-a.z)[0];if(top)focusWin(top)}
 function focusWin(w){if(w.minimized){w95g(w,false);w.minimized=false;w.el.classList.remove('min','minimizing');taskDelta(w);w.el.classList.remove('restoring');void w.el.offsetWidth;w.el.classList.add('restoring');setTimeout(()=>w.el.classList.remove('restoring'),280)}w.z=++wm.z;w.el.style.zIndex=w.z;wm.list.forEach(x=>{x.el.classList.toggle('active',x===w);x.tb&&x.tb.classList.toggle('active',x===w)});wm.active=w}
-function toggleMax(w,f,quiet){w.max=f===undefined?!w.max:f;if(!quiet){w.el.classList.add('anim');clearTimeout(w.at);w.at=setTimeout(()=>w.el.classList.remove('anim'),260)}w.el.classList.toggle('max',w.max)}
+function toggleMax(w,f,quiet){const r0=w.el.getBoundingClientRect();w.max=f===undefined?!w.max:f;if(!quiet)setTimeout(()=>w95m(w,r0),0);if(!quiet){w.el.classList.add('anim');clearTimeout(w.at);w.at=setTimeout(()=>w.el.classList.remove('anim'),260)}w.el.classList.toggle('max',w.max)}
 function createWindow(o){
 const area=$('#wins'),aw=area.clientWidth||1024,ah=area.clientHeight||600;
 const W=Math.min(o.w||640,aw-12),H=Math.min(o.h||440,ah-12),k=wm.list.length%7;
@@ -33365,9 +33373,9 @@ const w=createWindow({title:'Terminal',icon:'terminal',w:560,h:360,node:el});set
 function appSettings(){
 const el=mk(`<div class="app pane"><div><h3>Theme</h3><div class="setrow"><select id="thm" aria-label="Theme"><option value="enhanced">Enhanced Winux 10 (liquid glass)</option><option value="legacy">Legacy Winux 10 (the original look)</option><option value="classic">Classic Winux (Windows 95 style)</option></select><p id="thn"></p></div></div><div id="vrsec"><h3>VR (Meta Quest, PCVR)</h3><div class="vrbox"><p class="st" id="vrstat"></p><label>360 wallpaper <select id="vrsky"></select></label><div><button class="sbtn" id="vrpick">Choose a 360 picture from Files</button> <small id="vrpn"></small></div><label><input type="checkbox" id="vrst"> 3D 360 picture (over/under, top and bottom)</label><label><input type="checkbox" id="vrps"> Passthrough (see your room)</label><div><button class="sbtn" id="vrgo" hidden>Enter VR</button></div><small>In VR: the Y button on the left controller opens the Start menu.</small></div></div><div><h3>Appearance</h3><div class="setrow"><label class="switch"><input type="checkbox" id="dk"> Dark mode</label><p>Also on the moon button in the taskbar.</p></div></div><div><h3>Wallpaper</h3><div class="sw" id="sw1"></div><p class="st" style="margin-top:6px">Pick any picture from your Winux files. To bring one from your PC, upload it in Files first. Nothing is sent anywhere.</p><input type="file" accept="image/*" hidden id="wup"></div><div><h3>Accent color</h3><div class="sw ac" id="sw2"></div></div><div><h3>Sound</h3><label><input type="checkbox" id="mut"> Mute system sounds</label> <button class="sbtn" id="pl">Play startup sound</button></div><div><h3>Devices &amp; power</h3><p class="st" id="batst"></p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="sbtn" data-s="usbc">Plug in USB drive</button><button class="sbtn" data-s="usbd">Remove USB drive</button><button class="sbtn" data-s="usbe">Faulty USB</button><button class="sbtn" data-s="chg">Plug in charger</button><button class="sbtn" data-s="bl">Low battery</button><button class="sbtn" data-s="bvl">Very low battery</button></div></div><div><h3>Account</h3><div id="acbox"></div></div><div><h3>Secret apps</h3><div class="setrow"><label class="switch"><input type="checkbox" id="sec"> Enable the secret Real Browser</label><p>Off by default. Opens real websites in new tabs and keeps bookmarks in this browser.</p></div></div><div><h3>About</h3><p style="margin:0;color:var(--muted)">${EDITION} "Penguin". 64 GB RAM (pretend). Runs entirely inside this page.${DELUXE?"":'<br>This is the Google Sites version, which is limited. <a href="'+esc(DELUXE_URL)+'" target="_blank" rel="noopener noreferrer">Try Winux 10 Deluxe</a> for more.'}</p></div></div>`);
 const p1=$('#sw1',el),p2=$('#sw2',el);
-function paint(){p1.innerHTML=WALLS.map((w,i)=>`<button class="${i===state.wall?'on':''}${w.custom?' cw':''}" data-w="${i}" style="background:${w.css}">${w.n}${w.custom?'<i data-rm="'+i+'" title="Remove" aria-label="Remove wallpaper">\u00d7</i>':''}</button>`).join('')+'<button class="up" data-up="1">Upload your own</button>';
+function paint(){p1.innerHTML=WALLS.map((w,i)=>(w.classic&&document.documentElement.dataset.wtheme!=='classic')?'':`<button class="${i===state.wall?'on':''}${w.custom?' cw':''}" data-w="${i}" style="background:${w.css}">${w.n}${w.custom?'<i data-rm="'+i+'" title="Remove" aria-label="Remove wallpaper">\u00d7</i>':''}</button>`).join('')+'<button class="up" data-up="1">Upload your own</button>';
 p2.innerHTML=ACCENTS.map((a,i)=>`<button data-a="${i}" aria-label="${a[0]}" style="background:linear-gradient(135deg,${a[1]},${a[2]})"></button>`).join('')}
-el.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){removeWall(+rm.dataset.rm).then(paint);return}if(e.target.closest('[data-up]')){pickImg().then(async n=>{if(!n)return;const i=await addWallFromBlob(n.b);if(i>=0){paint();toast('Wallpaper set','Saved in this browser only.',3200,'Notification')}});return}const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]');if(w){setWall(+w.dataset.w);paint()}if(a)setAccent(+a.dataset.a);if(e.target.id==='pl')chime();const sb=e.target.closest('[data-s]');if(sb)({usbc:()=>{play('USBConnect');toast('USB drive','Connected: PRETEND_DRIVE (E:)')},usbd:()=>{play('USBDisconnect');toast('USB drive','Safely removed.')},usbe:()=>{play('USBError');toast('USB drive','The device malfunctioned. Try turning it around. Then around again.')},chg:()=>{play('Battery_Charge');toast('Battery','Charger connected. Now charging.')},bl:()=>{play('battery_low');toast('Battery','20% remaining. Plug in your imagination.')},bvl:()=>{play('battery_very_low');toast('Battery','5% remaining. Save your pretend work.')}})[sb.dataset.s]()});
+themeSubs.add(paint);new MutationObserver(()=>{if(!el.isConnected)themeSubs.delete(paint)}).observe(document.body,{childList:true,subtree:true});el.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){removeWall(+rm.dataset.rm).then(paint);return}if(e.target.closest('[data-up]')){pickImg().then(async n=>{if(!n)return;const i=await addWallFromBlob(n.b);if(i>=0){paint();toast('Wallpaper set','Saved in this browser only.',3200,'Notification')}});return}const w=e.target.closest('[data-w]'),a=e.target.closest('[data-a]');if(w){setWall(+w.dataset.w);paint()}if(a)setAccent(+a.dataset.a);if(e.target.id==='pl')chime();const sb=e.target.closest('[data-s]');if(sb)({usbc:()=>{play('USBConnect');toast('USB drive','Connected: PRETEND_DRIVE (E:)')},usbd:()=>{play('USBDisconnect');toast('USB drive','Safely removed.')},usbe:()=>{play('USBError');toast('USB drive','The device malfunctioned. Try turning it around. Then around again.')},chg:()=>{play('Battery_Charge');toast('Battery','Charger connected. Now charging.')},bl:()=>{play('battery_low');toast('Battery','20% remaining. Plug in your imagination.')},bvl:()=>{play('battery_very_low');toast('Battery','5% remaining. Save your pretend work.')}})[sb.dataset.s]()});
 $('#mut',el).checked=state.muted;$('#mut',el).onchange=e=>{state.muted=e.target.checked;updateTray()};
 paint();
 acBoxInit(el);thmInit(el);vrSetInit(el);const dk=$('#dk',el),sec=$('#sec',el),bs=$('#batst',el),wup=$('#wup',el);dk.checked=!!prefs.dark;sec.checked=!!prefs.secret;
@@ -34885,7 +34893,7 @@ const guestCard=t=>'<div class="ct-card"><h3>'+esc(t)+'</h3><p>'+GUEST_MSG+'</p>
 /* ---- themes ---- */
 const themeSubs=new Set();
 function applyTheme(t){t=t==='legacy'||t==='classic'?t:'enhanced';document.documentElement.dataset.wtheme=t;const g=document.getElementById('th-glass');if(g)g.disabled=t!=='enhanced';return t}
-function thVr(t){if(t==='classic'){if(prefs.vrSky!=='custom')prefs.vrSky='classic'}else if(prefs.vrSky==='classic')prefs.vrSky='dusk'}
+function thVr(t){try{if(t!=='classic'&&WALLS[state.wall]&&WALLS[state.wall].classic)setWall(0)}catch(e){}try{w95refresh()}catch(e){}if(t==='classic'){if(prefs.vrSky!=='custom')prefs.vrSky='classic'}else if(prefs.vrSky==='classic')prefs.vrSky='dusk'}
 async function setTheme(t){t=applyTheme(t);prefs.theme=t;thVr(t);savePrefs();try{vrSkyLoad()}catch(e){}themeSubs.forEach(f=>f());
 if(session.kind==='acct'){try{const{M,db}=await gmCloud();await tmo(M.set(gmP(M,db,'settings/'+session.k+'/theme'),t),10000)}catch(e){toast('Theme','Saved on this device, but could not save to your account.',4200,'USBError')}}}
 let thTok=0;
@@ -35208,6 +35216,20 @@ for(const k of ['a','d','w','j']){if(want[k]&&!VR.gk[k]){VR.gk[k]=1;if(g)g.dispa
 vrDetect();
 
 function w95g(w,mini){try{if(document.documentElement.dataset.wtheme!=='classic'||!w.tb||VR.on)return;const area=$('#wins').getBoundingClientRect(),r=w.el.getBoundingClientRect(),t=w.tb.getBoundingClientRect();if(!r.width||!t.width)return;const A=mini?r:t,B=mini?t:r,f=q=>({left:(q.left-area.left)+'px',top:(q.top-area.top)+'px',width:q.width+'px',height:q.height+'px'});const g=document.createElement('div');g.className='w95g';Object.assign(g.style,f(A));$('#wins').append(g);g.animate([f(A),f(B)],{duration:200,easing:'steps(6,end)'}).onfinish=()=>g.remove()}catch(e){}}
+
+/* ---- Classic (Windows 95) icons: 16-colour palette, ordered dither ---- */
+const W95PAL=[[0,0,0],[128,0,0],[0,128,0],[128,128,0],[0,0,128],[128,0,128],[0,128,128],[192,192,192],[128,128,128],[255,0,0],[0,255,0],[255,255,0],[0,0,255],[255,0,255],[0,255,255],[255,255,255]];
+const W95B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],W95C=new Map();let w95gm=null;
+function w95make(name,g){const k=name+'|'+g;if(W95C.has(k))return W95C.get(k);const pr=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=g;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,g,g);const d=x.getImageData(0,0,g,g),a=d.data;for(let y=0;y<g;y++)for(let X=0;X<g;X++){const i=(y*g+X)*4;if(a[i+3]<110){a[i+3]=0;continue}const o=(W95B[(y%4)*4+X%4]/15-.5)*56;let bd=1e9,bp=W95PAL[0];const r=a[i]+o,gg=a[i+1]+o,b=a[i+2]+o;for(const p of W95PAL){const e=(p[0]-r)**2+(p[1]-gg)**2+(p[2]-b)**2;if(e<bd){bd=e;bp=p}}a[i]=bp[0];a[i+1]=bp[1];a[i+2]=bp[2];a[i+3]=255}x.putImageData(d,0,0);res(c.toDataURL())}catch(e){res(null)}};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" width="'+g+'" height="'+g+'">'+(IC[name]||IC.exe)+'</svg>')});W95C.set(k,pr);return pr}
+let w95t=0;
+function w95refresh(){clearTimeout(w95t);w95t=setTimeout(w95run,30)}
+function w95on(){return document.documentElement.dataset.wtheme==='classic'}
+async function w95run(){const on=w95on();if(w95gm===null)w95gm=IC.gitmine;const bg=w95gm,nobg=bg.replace(/<rect[^>]*rx="6"[^>]*\/>/,'');IC.gitmine=on?nobg:bg;
+if(on){for(const s of $$('svg[data-ic]')){const n=s.dataset.ic;if(s.closest('#vrcover'))continue;const sz=parseInt(s.getAttribute('width'))||32;if(n==='gitmine'){const t=document.createElement('div');t.innerHTML=svg('gitmine',sz);s.replaceWith(t.firstChild);continue}const grid=sz<=24?16:32,url=await w95make(n,grid);if(!url||!s.isConnected)continue;const im=document.createElement('img');im.src=url;im.dataset.w95=n;im.dataset.sz=sz;im.alt='';im.setAttribute('aria-hidden','true');const dsp=sz<=24?16:32;im.style.cssText='width:'+dsp+'px;height:'+dsp+'px';s.replaceWith(im)}}
+else{for(const im of $$('img[data-w95]')){const t=document.createElement('div');t.innerHTML=svg(im.dataset.w95,+im.dataset.sz||32);im.replaceWith(t.firstChild)}for(const s of $$('svg[data-ic=gitmine]')){const sz=parseInt(s.getAttribute('width'))||32,t=document.createElement('div');t.innerHTML=svg('gitmine',sz);s.replaceWith(t.firstChild)}}}
+new MutationObserver(()=>{if(w95on())w95refresh()}).observe(document.body,{childList:true,subtree:true});
+function w95m(w,r0){try{if(!w95on()||VR.on)return;const area=$('#wins').getBoundingClientRect(),r1=w.el.getBoundingClientRect(),f=q=>({left:(q.left-area.left)+'px',top:(q.top-area.top)+'px',width:q.width+'px',height:q.height+'px'});const g=document.createElement('div');g.className='w95g';Object.assign(g.style,f(r0));$('#wins').append(g);g.animate([f(r0),f(r1)],{duration:200,easing:'steps(6,end)'}).onfinish=()=>g.remove()}catch(e){}}
+w95refresh();
 
 /* ---------- fullscreen (Deluxe): Esc shuts the PC down ---------- */
 let fsActive=false;
